@@ -1,0 +1,13 @@
+{
+  "name": "@facet/core",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Temas y tokens de Facet: fuente única para CSS, Ant Design, shadcn y Tailwind.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./facet.css": "./dist/facet.css",
+    "./themes.css": "./dist/themes.css",
+    "./tailwind.css": "./dist/tailwind.css"
+  },
+  "files": ["src", "dist"]
+}
