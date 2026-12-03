@@ -31,6 +31,10 @@ const GEIST = '"Geist Variable", Geist, system-ui, sans-serif';
 const SPRING = "cubic-bezier(0.22, 1, 0.36, 1)";
 const none = "none";
 
+/** Mancha de color circular con caída suave (varias paradas): sin borde visible ni óvalos aunque el contenedor sea alto o ancho. */
+const blob = (rgb: string, a: number, r: number, at: string) =>
+  `radial-gradient(circle ${r}px at ${at}, ${[[0, 1], [28, 0.62], [52, 0.34], [72, 0.14], [88, 0.04], [100, 0]].map(([p, k]) => `rgba(${rgb},${+(a * k).toFixed(3)}) ${p}%`).join(", ")})`;
+
 export const themes: Theme[] = [
   {
     id: "aurora", name: "Aurora", tagline: "Glass violeta con glow. La identidad de VORTEX.", scheme: "dark",
@@ -38,7 +42,7 @@ export const themes: Theme[] = [
     shape: { rCard: "22px", rCtl: "14px", rPill: "999px", bw: "1px", sw: { w: "44px", h: "26px" } },
     font: { sans: INTER, display: INTER, mono: MONO, displayWeight: "650", tracking: "-0.025em", labelCase: none, btnTracking: "0" },
     density: { ctlH: "40px", pad: "16px", fs: "14px" },
-    fx: { blur: "18px", sheen: "linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0) 42%)", edge: "inset 0 1px 0 rgba(255,255,255,0.08)", shadow: "0 1px 2px rgba(0,0,0,.3), 0 18px 40px -16px rgba(0,0,0,.6)", shadowSm: "0 1px 2px rgba(0,0,0,.3), 0 6px 14px -6px rgba(0,0,0,.45)", btnShadow: "0 8px 20px -8px rgba(139,92,246,.55)", hover: "brightness(1.12)", lift: "translateY(-1px)", press: "scale(.97)", bgImage: "radial-gradient(60% 50% at 12% 0%, rgba(139,92,246,.24), transparent 70%), radial-gradient(50% 45% at 92% 8%, rgba(79,140,255,.18), transparent 70%)", primaryBg: "linear-gradient(135deg,#7a55f0,#5b5ee8)", primaryBd: "rgba(255,255,255,.18)", islandBg: "#000" },
+    fx: { blur: "18px", sheen: "linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0) 42%)", edge: "inset 0 1px 0 rgba(255,255,255,0.08)", shadow: "0 1px 2px rgba(0,0,0,.3), 0 18px 40px -16px rgba(0,0,0,.6)", shadowSm: "0 1px 2px rgba(0,0,0,.3), 0 6px 14px -6px rgba(0,0,0,.45)", btnShadow: "0 8px 20px -8px rgba(139,92,246,.55)", hover: "brightness(1.12)", lift: "translateY(-1px)", press: "scale(.97)", bgImage: [blob("139,92,246", .24, 620, "12% 0%"), blob("79,140,255", .18, 520, "92% 8%")].join(", "), primaryBg: "linear-gradient(135deg,#7a55f0,#5b5ee8)", primaryBd: "rgba(255,255,255,.18)", islandBg: "#000" },
     motion: { ease: SPRING, dur: "220ms" },
   },
   {
@@ -74,7 +78,7 @@ export const themes: Theme[] = [
     shape: { rCard: "30px", rCtl: "20px", rPill: "999px", bw: "1px", sw: { w: "51px", h: "31px" } },
     font: { sans: INTER, display: INTER, mono: MONO, displayWeight: "700", tracking: "-0.035em", labelCase: none, btnTracking: "0" },
     density: { ctlH: "44px", pad: "18px", fs: "14.5px" },
-    fx: { blur: "40px saturate(180%)", sheen: "linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0) 38%)", edge: "inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 0 rgba(255,255,255,.08)", shadow: "0 24px 60px -20px rgba(0,0,0,.6)", shadowSm: "0 10px 24px -10px rgba(0,0,0,.5)", btnShadow: "0 10px 24px -8px rgba(10,100,214,.7), inset 0 1px 0 rgba(255,255,255,.35)", hover: "brightness(1.12)", lift: "translateY(-1px) scale(1.01)", press: "scale(.96)", bgImage: "radial-gradient(45% 40% at 15% 10%, rgba(10,132,255,.55), transparent 70%), radial-gradient(40% 40% at 85% 20%, rgba(191,90,242,.45), transparent 70%), radial-gradient(50% 45% at 50% 100%, rgba(52,199,189,.4), transparent 70%)", primaryBg: "linear-gradient(180deg,#2f86f0,#0a64d6)", primaryBd: "rgba(255,255,255,.3)", islandBg: "#000" },
+    fx: { blur: "40px saturate(180%)", sheen: "linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0) 38%)", edge: "inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 0 rgba(255,255,255,.08)", shadow: "0 24px 60px -20px rgba(0,0,0,.6)", shadowSm: "0 10px 24px -10px rgba(0,0,0,.5)", btnShadow: "0 10px 24px -8px rgba(10,100,214,.7), inset 0 1px 0 rgba(255,255,255,.35)", hover: "brightness(1.12)", lift: "translateY(-1px) scale(1.01)", press: "scale(.96)", bgImage: [blob("10,132,255", .55, 560, "15% 10%"), blob("191,90,242", .45, 480, "85% 20%"), blob("52,199,189", .4, 600, "50% 100%")].join(", "), primaryBg: "linear-gradient(180deg,#2f86f0,#0a64d6)", primaryBd: "rgba(255,255,255,.3)", islandBg: "#000" },
     motion: { ease: "cubic-bezier(0.34, 1.4, 0.64, 1)", dur: "320ms" },
   },
   {
@@ -83,7 +87,7 @@ export const themes: Theme[] = [
     shape: { rCard: "18px", rCtl: "12px", rPill: "999px", bw: "1px", sw: { w: "44px", h: "26px" } },
     font: { sans: INTER, display: SPACE, mono: MONO, displayWeight: "700", tracking: "-0.035em", labelCase: none, btnTracking: "0" },
     density: { ctlH: "40px", pad: "16px", fs: "14px" },
-    fx: { blur: "10px", sheen: none, edge: "inset 0 1px 0 rgba(255,255,255,.9)", shadow: "0 2px 4px rgba(10,37,64,.04), 0 24px 48px -24px rgba(50,50,93,.3)", shadowSm: "0 1px 3px rgba(10,37,64,.08), 0 6px 14px -6px rgba(50,50,93,.2)", btnShadow: "0 6px 16px -6px rgba(99,91,255,.6)", hover: "brightness(1.08)", lift: "translateY(-1px)", press: "scale(.97)", bgImage: "radial-gradient(50% 45% at 8% 0%, rgba(99,91,255,.22), transparent 70%), radial-gradient(45% 40% at 95% 5%, rgba(0,213,255,.2), transparent 70%), radial-gradient(40% 40% at 70% 100%, rgba(255,128,177,.18), transparent 70%)", primaryBg: "linear-gradient(135deg,#635bff,#8a5bff)", primaryBd: "transparent", islandBg: "#0a2540" },
+    fx: { blur: "10px", sheen: none, edge: "inset 0 1px 0 rgba(255,255,255,.9)", shadow: "0 2px 4px rgba(10,37,64,.04), 0 24px 48px -24px rgba(50,50,93,.3)", shadowSm: "0 1px 3px rgba(10,37,64,.08), 0 6px 14px -6px rgba(50,50,93,.2)", btnShadow: "0 6px 16px -6px rgba(99,91,255,.6)", hover: "brightness(1.08)", lift: "translateY(-1px)", press: "scale(.97)", bgImage: [blob("99,91,255", .22, 560, "8% 0%"), blob("0,213,255", .2, 480, "95% 5%"), blob("255,128,177", .18, 460, "70% 100%")].join(", "), primaryBg: "linear-gradient(135deg,#635bff,#8a5bff)", primaryBd: "transparent", islandBg: "#0a2540" },
     motion: { ease: SPRING, dur: "200ms" },
   },
   {
