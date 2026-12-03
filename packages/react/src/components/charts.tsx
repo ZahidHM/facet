@@ -18,7 +18,7 @@ export function AreaChart({ data, height = 120, label }: { data: number[]; heigh
 export function BarChart({ data, height = 140, label }: { data: { label: string; value: number }[]; height?: number; label: string }) {
   const max = Math.max(...data.map((d) => d.value)), H = height, bw = W / data.length;
   return (
-    <svg className="fx-chart" viewBox={`0 0 ${W} ${H + 18}`} role="img" aria-label={label}>
+    <svg className="fx-chart fx-chart--bars" viewBox={`0 0 ${W} ${H + 18}`} role="img" aria-label={label}>
       {data.map((d, i) => {
         const h = (d.value / max) * (H - 6), last = i === data.length - 1;
         return (

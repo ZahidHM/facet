@@ -13,7 +13,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   const [theme, set] = useState(read);
   // al cambiar de tema se apagan las transiciones un instante: todo el sitio cambia a la vez, sin que unos elementos se animen y otros no
   const setTheme = (t: string) => { const d = document.documentElement; d.dataset.fxSwitch = "1"; set(t); requestAnimationFrame(() => requestAnimationFrame(() => delete d.dataset.fxSwitch)); try { localStorage.setItem(KEY, t); } catch { /* sin almacenamiento: el tema vive solo en memoria */ } };
-  // movimiento: sigue al sistema (prefers-reduced-motion en CSS) y se puede reducir además desde la isla
+  // movimiento: por defecto completo (aunque el sistema lo reduzca); se puede reducir desde la isla
   const [reduced, setR] = useState(() => { try { return localStorage.getItem(MKEY) === "reduced"; } catch { return false; } });
   const setReduced = (r: boolean) => { setR(r); try { localStorage.setItem(MKEY, r ? "reduced" : "full"); } catch { /* sin almacenamiento */ } };
   useEffect(() => { document.documentElement.dataset.fxMotion = reduced ? "reduced" : "full"; }, [reduced]);

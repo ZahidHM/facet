@@ -30,7 +30,7 @@ export function Demo() {
   const device = parts[3] === "movil" ? "movil" : "web";
   // al cambiar de pantalla, fundido corto del navegador (View Transitions); sin él o con movimiento reducido, cambio directo
   const go = (s: string) => {
-    const to = demoHref(s, device, tpl.id), calm = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.fxMotion === "reduced";
+    const to = demoHref(s, device, tpl.id), calm = document.documentElement.dataset.fxMotion === "reduced";
     if (!document.startViewTransition || calm) { location.hash = to; return; }
     document.startViewTransition(() => new Promise<void>((done) => { addEventListener("hashchange", () => setTimeout(done, 40), { once: true }); location.hash = to; }));
   };

@@ -162,6 +162,7 @@
 @keyframes fx-grow { from { transform: scaleY(0); } }
 .fx-chart .fx-dash { stroke-dasharray: var(--v) var(--c); animation: fx-dash calc(var(--fx-dur) * 5) var(--fx-ease) both; }
 @keyframes fx-dash { from { stroke-dasharray: 0 var(--c); } }
+.fx-chart--bars { max-height: 220px; }
 .fx-chart .fx-grid { stroke: var(--fx-line); stroke-width: 1; }
 
 /* ── Island (isla dinámica) ──
@@ -180,7 +181,8 @@
 .fx-island { touch-action: none; }
 @media (pointer: coarse) { .fx-island { --h: 44px; } }
 
-@media (prefers-reduced-motion: reduce) { .fx-root *, .fx-root *::before, .fx-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+/* sin atributo data-fx-motion en <html> se respeta el sistema; el sitio lo fija siempre ("full" por defecto) */
+@media (prefers-reduced-motion: reduce) { html:not([data-fx-motion]) .fx-root *, html:not([data-fx-motion]) .fx-root *::before, html:not([data-fx-motion]) .fx-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 /* Preferencia propia del sitio: <html data-fx-motion="reduced"> apaga el movimiento aunque el sistema no lo pida */
 html[data-fx-motion="reduced"] .fx-root *, html[data-fx-motion="reduced"] .fx-root *::before, html[data-fx-motion="reduced"] .fx-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 

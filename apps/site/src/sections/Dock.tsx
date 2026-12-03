@@ -108,10 +108,10 @@ export function Dock() {
         expanded={
           <div className="s-dock__e" style={{ position: "relative" }}>
             <div className="s-dock__head" data-drag title="Arrastra para mover · doble clic para restablecer la posición" onDoubleClick={reset}>
-              {inDemo ? <a className="s-dock__exit" href="#/plantillas" aria-label="Salir de la demo"><ArrowLeft size={15} aria-hidden /> Salir</a> : <span />}
+              {inDemo ? <a className="s-dock__exit" href="#/plantillas" aria-label="Salir de la demo" title="Salir de la demo y volver a las plantillas"><ArrowLeft size={15} aria-hidden /> Salir</a> : <span />}
               <span className="s-dock__title">{inDemo ? (
                 <span className="s-dock__pick">
-                  <button type="button" className="s-dock__sel" aria-haspopup="listbox" aria-expanded={vopen} aria-label={`Plantilla ${templateById(tpl).name}. Cambiar variante`} onClick={() => setVopen(!vopen)}><b>{templateById(tpl).name}</b><ChevronDown size={14} aria-hidden /></button>
+                  <button type="button" className="s-dock__sel" aria-haspopup="listbox" aria-expanded={vopen} aria-label={`Plantilla ${templateById(tpl).name}. Cambiar variante`} title="Cambiar de variante de plantilla" onClick={() => setVopen(!vopen)}><b>{templateById(tpl).name}</b><ChevronDown size={14} aria-hidden /></button>
                   {vopen && (
                     <ul className="s-dock__list" role="listbox" aria-label="Variante de la plantilla" onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); setVopen(false); } }}>
                       {fam.map((t) => (
@@ -124,21 +124,21 @@ export function Dock() {
                 </span>
               ) : <><Palette size={14} aria-hidden /> Plantilla <b>{cur.name}</b></>}</span>
               <span className="s-dock__r">
-                <button type="button" className="s-dock__close" aria-pressed={reduced} onClick={() => setReduced(!reduced)} aria-label="Reducir movimiento" title={reduced ? "Movimiento reducido (activar)" : "Reducir movimiento"}>{reduced ? <ZapOff size={16} /> : <Zap size={16} />}</button>
-                <button type="button" className="s-dock__close" onClick={() => setOpen(false)} aria-label="Cerrar"><X size={16} /></button>
+                <button type="button" className="s-dock__close" aria-pressed={reduced} onClick={() => setReduced(!reduced)} aria-label="Reducir movimiento" title={reduced ? "Movimiento reducido: toca para activar las animaciones" : "Reducir movimiento: apaga las animaciones"}>{reduced ? <ZapOff size={16} /> : <Zap size={16} />}</button>
+                <button type="button" className="s-dock__close" onClick={() => setOpen(false)} aria-label="Cerrar" title="Cerrar"><X size={16} /></button>
               </span>
             </div>
             {inDemo && (<>
               <p className="s-dock__lbl">Versión</p>
               <div className="s-dock__seg" role="group" aria-label="Versión">
-                <button type="button" aria-pressed={device === "web"} onClick={() => { location.hash = demoHref(screen, "web", tpl); }}><Monitor size={15} aria-hidden /> Web</button>
-                <button type="button" aria-pressed={device === "movil"} onClick={() => { location.hash = demoHref(screen, "movil", tpl); }}><Smartphone size={15} aria-hidden /> Móvil</button>
+                <button type="button" title="Ver la versión web" aria-pressed={device === "web"} onClick={() => { location.hash = demoHref(screen, "web", tpl); }}><Monitor size={15} aria-hidden /> Web</button>
+                <button type="button" title="Ver la versión móvil" aria-pressed={device === "movil"} onClick={() => { location.hash = demoHref(screen, "movil", tpl); }}><Smartphone size={15} aria-hidden /> Móvil</button>
               </div>
             </>)}
             <p className="s-dock__lbl">Tema</p>
             <div className="s-dock__grid" role="group" aria-label="Plantillas de diseño">
               {themes.map((t) => (
-                <button key={t.id} type="button" aria-pressed={t.id === theme} onClick={() => setTheme(t.id)}
+                <button key={t.id} type="button" title={`Tema ${t.name}`} aria-pressed={t.id === theme} onClick={() => setTheme(t.id)}
                   style={{ background: t.color.bg, color: t.color.fg, fontFamily: t.font.display, fontWeight: t.font.displayWeight, borderColor: t.color.lineStrong }}>
                   <i style={{ background: t.color.accent }} /><span>{t.name}</span>
                 </button>

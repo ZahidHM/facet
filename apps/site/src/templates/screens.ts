@@ -10,7 +10,7 @@ export type TemplateMeta = {
  * Plantillas: cada una es una aplicación completa con varias pantallas y una ESTRUCTURA propia
  * (barra lateral, navegación superior, riel + tablero, tres paneles, página larga), no solo otros colores.
  */
-export const templates: TemplateMeta[] = [
+const raw: TemplateMeta[] = [
   {
     id: "atlas", family: "atlas", variant: "Clásico", name: "Atlas", kind: "Panel de administración", layout: "Barra lateral · pestañas en móvil", thumb: { web: "resumen", phone: "clientes" },
     desc: "El panel clásico de un SaaS: indicadores, analítica, clientes con alta y edición, facturación con cambio de plan, ajustes y el kit de componentes.",
@@ -61,7 +61,7 @@ export const templates: TemplateMeta[] = [
     ],
   },
   {
-    id: "meridian", family: "atlas", variant: "Meridian", name: "Meridian", kind: "Panel de administración", layout: "Rail de iconos · cuadrícula bento · paleta de comandos", thumb: { web: "panel", phone: "equipo" },
+    id: "meridian", family: "atlas", variant: "Meridian", name: "Meridian", kind: "Panel de producto", layout: "Rail de iconos · cuadrícula bento · paleta de comandos", thumb: { web: "panel", phone: "equipo" },
     desc: "Panel de producto estilo Vercel/Linear: rail compacto, paleta de comandos (⌘K) y un tablero bento de módulos.",
     screens: [
       { id: "panel", name: "Panel", desc: "Módulos bento con métricas vivas.", Icon: LayoutDashboard },
@@ -70,7 +70,7 @@ export const templates: TemplateMeta[] = [
     ],
   },
   {
-    id: "cobalt", family: "atlas", variant: "Cobalt", name: "Cobalt", kind: "Panel de administración", layout: "Dos niveles de navegación · tablas densas", thumb: { web: "pagos", phone: "balance" },
+    id: "cobalt", family: "atlas", variant: "Cobalt", name: "Cobalt", kind: "Panel financiero", layout: "Dos niveles de navegación · tablas densas", thumb: { web: "pagos", phone: "balance" },
     desc: "Panel financiero estilo Stripe/Metronic: barra lateral con submenú contextual, pestañas internas, gráfico principal y tablas densas con detalle.",
     screens: [
       { id: "pagos", name: "Pagos", desc: "Cobros con filtros, estado y detalle.", Icon: CreditCard },
@@ -79,7 +79,7 @@ export const templates: TemplateMeta[] = [
     ],
   },
   {
-    id: "kiosko", family: "bazar", variant: "Kiosko", name: "Kiosko", kind: "Administración de tienda", layout: "Catálogo táctil + ticket lateral", thumb: { web: "cobro", phone: "catalogo" },
+    id: "kiosko", family: "bazar", variant: "Kiosko", name: "Kiosko", kind: "Punto de venta", layout: "Catálogo táctil + ticket lateral", thumb: { web: "cobro", phone: "catalogo" },
     desc: "Punto de venta estilo Square/Lightspeed: catálogo en mosaico, ticket de cobro, descuentos y cierre de turno.",
     screens: [
       { id: "cobro", name: "Cobro", desc: "Catálogo, ticket y cobro con cambio.", Icon: ShoppingCart },
@@ -88,7 +88,7 @@ export const templates: TemplateMeta[] = [
     ],
   },
   {
-    id: "inventario", family: "bazar", variant: "Inventario", name: "Inventario", kind: "Administración de tienda", layout: "Filtros laterales · tabla/cuadrícula", thumb: { web: "existencias", phone: "entradas" },
+    id: "inventario", family: "bazar", variant: "Inventario", name: "Inventario", kind: "Inventario", layout: "Filtros laterales · tabla/cuadrícula", thumb: { web: "existencias", phone: "entradas" },
     desc: "Inventario estilo Shopify/Airtable: filtros por faceta a la izquierda, vista tabla o cuadrícula, ajustes de stock y alertas.",
     screens: [
       { id: "existencias", name: "Existencias", desc: "Filtros, vista dual y ajuste de stock.", Icon: Boxes },
@@ -97,7 +97,7 @@ export const templates: TemplateMeta[] = [
     ],
   },
   {
-    id: "cronos", family: "sprint", variant: "Cronos", name: "Cronos", kind: "Gestión de proyectos", layout: "Cronograma horizontal tipo Gantt", thumb: { web: "cronograma", phone: "carga" },
+    id: "cronos", family: "sprint", variant: "Cronos", name: "Cronos", kind: "Cronograma", layout: "Cronograma horizontal tipo Gantt", thumb: { web: "cronograma", phone: "carga" },
     desc: "Línea de tiempo estilo Asana/ClickUp: barras por tarea sobre un calendario con desplazamiento, hitos y dependencias.",
     screens: [
       { id: "cronograma", name: "Cronograma", desc: "Barras por tarea, hoy y dependencias.", Icon: GanttChart },
@@ -106,7 +106,7 @@ export const templates: TemplateMeta[] = [
     ],
   },
   {
-    id: "hoja", family: "sprint", variant: "Hoja", name: "Hoja", kind: "Gestión de proyectos", layout: "Base de datos tipo hoja · grupos", thumb: { web: "tabla", phone: "galeria" },
+    id: "hoja", family: "sprint", variant: "Hoja", name: "Hoja", kind: "Base de datos", layout: "Base de datos tipo hoja · grupos", thumb: { web: "tabla", phone: "galeria" },
     desc: "Tabla viva estilo Notion/Monday/Airtable: grupos plegables, celdas editables en línea, estados y vista galería.",
     screens: [
       { id: "tabla", name: "Tabla", desc: "Grupos, edición en línea y orden.", Icon: Table2 },
@@ -115,7 +115,7 @@ export const templates: TemplateMeta[] = [
     ],
   },
   {
-    id: "charla", family: "relay", variant: "Charla", name: "Charla", kind: "Bandeja de mensajes", layout: "Canales · conversación · composer", thumb: { web: "canales", phone: "directos" },
+    id: "charla", family: "relay", variant: "Charla", name: "Charla", kind: "Mensajería de equipo", layout: "Canales · conversación · composer", thumb: { web: "canales", phone: "directos" },
     desc: "Mensajería de equipo estilo Slack/Discord: canales y directos, flujo de mensajes con reacciones y composer con adjuntos.",
     screens: [
       { id: "canales", name: "Canales", desc: "Conversación por canal con reacciones.", Icon: Hash },
@@ -124,7 +124,7 @@ export const templates: TemplateMeta[] = [
     ],
   },
   {
-    id: "soporte", family: "relay", variant: "Soporte", name: "Soporte", kind: "Bandeja de mensajes", layout: "Cola · ticket · contexto del cliente", thumb: { web: "cola", phone: "metricas" },
+    id: "soporte", family: "relay", variant: "Soporte", name: "Soporte", kind: "Mesa de ayuda", layout: "Cola · ticket · contexto del cliente", thumb: { web: "cola", phone: "metricas" },
     desc: "Mesa de ayuda estilo Zendesk/Intercom: cola con SLA, ticket con respuestas rápidas y ficha del cliente a la derecha.",
     screens: [
       { id: "cola", name: "Cola", desc: "Tickets con prioridad y SLA.", Icon: LifeBuoy },
@@ -133,7 +133,7 @@ export const templates: TemplateMeta[] = [
     ],
   },
   {
-    id: "dossier", family: "lumen", variant: "Dossier", name: "Dossier", kind: "Sitio de marketing", layout: "Documentación · árbol + contenido + índice", thumb: { web: "guia", phone: "referencia" },
+    id: "dossier", family: "lumen", variant: "Dossier", name: "Dossier", kind: "Documentación", layout: "Documentación · árbol + contenido + índice", thumb: { web: "guia", phone: "referencia" },
     desc: "Documentación estilo Stripe/Mintlify: árbol de navegación, contenido con bloques de código copiables y tabla de contenidos que sigue el scroll.",
     screens: [
       { id: "guia", name: "Guía", desc: "Inicio rápido con código copiable.", Icon: BookOpen },
@@ -142,7 +142,7 @@ export const templates: TemplateMeta[] = [
     ],
   },
   {
-    id: "folio", family: "lumen", variant: "Folio", name: "Folio", kind: "Sitio de marketing", layout: "Editorial · tipografía grande · casos", thumb: { web: "portada", phone: "proyectos" },
+    id: "folio", family: "lumen", variant: "Folio", name: "Folio", kind: "Portafolio", layout: "Editorial · tipografía grande · casos", thumb: { web: "portada", phone: "proyectos" },
     desc: "Portafolio de estudio estilo Framer/Awwwards: tipografía de gran tamaño, cuadrícula de casos y página de caso.",
     screens: [
       { id: "portada", name: "Portada", desc: "Manifiesto, casos y clientes.", Icon: Sparkles },
@@ -151,6 +151,10 @@ export const templates: TemplateMeta[] = [
     ],
   },
 ];
+
+// agrupadas por familia (la clásica primero), en el orden en que aparecen las familias
+const famOrder = [...new Set(raw.map((t) => t.family))];
+export const templates: TemplateMeta[] = [...raw].sort((a, b) => famOrder.indexOf(a.family) - famOrder.indexOf(b.family));
 
 export const templateById = (id?: string) => templates.find((t) => t.id === id) ?? templates[0];
 export const TEMPLATE_ID = templates[0].id;
