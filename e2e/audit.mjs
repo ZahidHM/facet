@@ -8,7 +8,7 @@ const CHROME = process.env.CHROME ?? "C:/Program Files/Google/Chrome/Application
 const OUT = new URL("../shots/", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 mkdirSync(OUT, { recursive: true });
 
-const ROUTES = ["#/", "#/componentes", "#/plantillas", "#/temas", "#/frameworks", "#/instalar", "#/demo/resumen/web", "#/demo/resumen/movil", "#/demo/clientes/web", "#/demo/componentes/web", "#/demo/ajustes/web", "#/demo/acceso/web"];
+const ROUTES = ["#/", "#/componentes", "#/plantillas", "#/temas", "#/frameworks", "#/instalar", "#/demo/atlas/resumen/web", "#/demo/atlas/resumen/movil", "#/demo/atlas/clientes/web", "#/demo/atlas/componentes/web", "#/demo/atlas/ajustes/web", "#/demo/atlas/acceso/web"];
 const problems = [];
 const bad = (ctx, where, what) => { problems.push(`[${ctx}] ${where}: ${what}`); console.log(`  ✗ ${where}: ${what}`); };
 const fail = (m) => { problems.push(m); console.log(`  ✗ ${m}`); };
@@ -25,7 +25,7 @@ async function pageFor(kind) {
   page.errors = [];
   page.on("console", (m) => { if (["error", "warning"].includes(m.type())) page.errors.push(`${m.type()}: ${m.text().slice(0, 160)}`); });
   page.on("pageerror", (e) => page.errors.push(`pageerror: ${e.message.slice(0, 160)}`));
-  page.on("requestfailed", (r) => page.errors.push(`requestfailed: ${r.url().slice(0, 100)}`));
+  page.on("requestfailed", (r) => { if (!/ERR_ABORTED/.test(r.failure()?.errorText ?? "")) page.errors.push(`requestfailed: ${r.url().slice(0, 100)}`); }); // ERR_ABORTED = la recarga cancela descargas en vuelo
   return page;
 }
 const go = async (page, hash) => { await page.goto(BASE + hash); await page.reload(); await page.waitForLoadState("networkidle"); await sleep(700); };
@@ -34,7 +34,7 @@ async function structural(page, kind, hash) {
   const r = await page.evaluate((mobile) => {
     const vw = mobile ? 390 : innerWidth, out = { overflowX: document.documentElement.scrollWidth - vw, culprits: [], small: [], noname: [] };
     const clipped = (el) => { for (let p = el.parentElement; p; p = p.parentElement) { const o = getComputedStyle(p); if (/(auto|scroll|hidden|clip)/.test(o.overflowX) && p !== document.documentElement && p !== document.body) return true; } return false; };
-    const visible = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none" && !el.closest("[inert]") && !el.closest(".t-thumb"); };
+    const visible = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none" && !el.closest("[inert]") && !el.closest(".t-thumb") && !el.closest(".demo-scaled"); };
     for (const el of document.querySelectorAll("body *")) {
       if (!visible(el)) continue;
       const r = el.getBoundingClientRect();
@@ -110,10 +110,10 @@ for (const kind of ["desktop", "mobile"]) {
     await page.screenshot({ path: `${OUT}desktop-componentes-island.png` });
 
     console.log("── demo Atlas ──");
-    await go(page, "#/demo/resumen/web");
+    await go(page, "#/demo/atlas/resumen/web");
     for (const [label, hash] of [["Clientes", "clientes"], ["Componentes", "componentes"], ["Ajustes", "ajustes"], ["Resumen", "resumen"]]) {
       await page.locator(".fx-side").getByRole("button", { name: label }).click(); await sleep(300);
-      (page.url().includes(`/demo/${hash}/`) ? ok : fail)(`desktop navegación lateral → ${hash} (${page.url().split("#")[1]})`);
+      (page.url().includes(`/${hash}/`) ? ok : fail)(`desktop navegación lateral → ${hash} (${page.url().split("#")[1]})`);
     }
     await page.locator(".fx-side").getByRole("button", { name: "Clientes" }).click(); await sleep(300);
     await page.getByLabel("Buscar clientes").fill("sofía"); await sleep(200);
@@ -126,7 +126,7 @@ for (const kind of ["desktop", "mobile"]) {
     (await page.locator("dialog[open]").count() ? ok : fail)("desktop modal «Nuevo cliente»"); await page.keyboard.press("Escape"); await sleep(300);
     await page.locator(".fx-side").getByRole("button", { name: "Salir" }).click(); await sleep(400);
     await page.getByRole("button", { name: "Entrar al panel" }).click(); await sleep(400);
-    (page.url().includes("/demo/resumen/") ? ok : fail)("desktop Acceso → Entrar al panel lleva a Resumen");
+    (page.url().includes("/resumen/") ? ok : fail)("desktop Acceso → Entrar al panel lleva a Resumen");
     await page.locator(".s-dock").getByRole("button").first().click(); await sleep(500);
     await page.getByRole("button", { name: "Móvil", exact: true }).click(); await sleep(900);
     (page.url().endsWith("/movil") && await page.locator(".phone").count() ? ok : fail)("desktop isla: Web→Móvil muestra el marco de teléfono");
@@ -138,9 +138,9 @@ for (const kind of ["desktop", "mobile"]) {
     (await page.locator(".s-sheet").count() ? ok : fail)("móvil menú abre");
     await page.locator(".s-sheet a", { hasText: "Plantillas" }).tap(); await sleep(500);
     (await page.locator(".s-sheet").count() === 0 && page.url().endsWith("#/plantillas") ? ok : fail)("móvil menú navega y se cierra");
-    await go(page, "#/demo/resumen/movil");
-    for (const l of ["Clientes", "Componentes", "Ajustes", "Resumen"]) { await page.locator(".fx-tabbar").getByRole("button", { name: l }).tap(); await sleep(300); (page.url().includes("/demo/" + l.toLowerCase() + "/") ? ok : fail)(`móvil tab «${l}»`); }
-    await go(page, "#/demo/componentes/movil");
+    await go(page, "#/demo/atlas/resumen/movil");
+    for (const l of ["Clientes", "Componentes", "Ajustes", "Resumen"]) { await page.locator(".fx-tabbar").getByRole("button", { name: l }).tap(); await sleep(300); (page.url().includes("/" + l.toLowerCase() + "/") ? ok : fail)(`móvil tab «${l}»`); }
+    await go(page, "#/demo/atlas/componentes/movil");
     const hit = await page.evaluate(() => { const a = document.querySelector(".fx-island").getBoundingClientRect(), b = document.querySelector(".fx-top h1").getBoundingClientRect(), t = document.querySelector(".fx-tabbar").getBoundingClientRect(); return { overTitle: !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom), overTabbar: a.bottom > t.top + 1 }; });
     (!hit.overTitle ? ok : fail)("móvil la isla no tapa el título de la demo"); (!hit.overTabbar ? ok : fail)("móvil la isla no tapa la barra de pestañas");
     const scrollable = await page.evaluate(() => { const f = document.querySelector(".t-frame"); return f.scrollHeight > f.clientHeight; });

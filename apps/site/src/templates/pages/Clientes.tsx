@@ -20,7 +20,7 @@ export function Clientes() {
       <div className="fx-row" style={{ flexWrap: "wrap" }}>
         <div className="fx-input-wrap" style={{ flex: "1 1 200px" }}><Search aria-hidden /><Input value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} placeholder="Buscar por nombre o correo" aria-label="Buscar clientes" /></div>
         <Select aria-label="Filtrar por estado" value={st} onChange={(e) => { setSt(e.target.value); setPage(1); }} style={{ width: 170 }}>
-          <option value="all">Todos los estados</option><option value="ok">Activos</option><option value="warn">Pendientes</option><option value="bad">Suspendidos</option>
+          <option value="all">Todos</option><option value="ok">Activos</option><option value="warn">Pendientes</option><option value="bad">Suspendidos</option>
         </Select>
         <Button onClick={() => setOpen(true)}><Plus size={16} /> Nuevo cliente</Button>
       </div>

@@ -2,14 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Theme } from "@facet/react";
 import { Atlas } from "./Atlas";
 
-export const templates = [
-  { id: "resumen", name: "Resumen", desc: "Panel con indicadores, gráficos y pedidos recientes." },
-  { id: "clientes", name: "Clientes", desc: "Tabla con búsqueda, filtros, paginación y alta en modal." },
-  { id: "componentes", name: "Componentes", desc: "El kit completo, navegable dentro de la propia app." },
-  { id: "ajustes", name: "Ajustes", desc: "Perfil, avisos y zona de riesgo con confirmación." },
-  { id: "acceso", name: "Acceso", desc: "Inicio de sesión y registro." },
-] as const;
-export type Section = (typeof templates)[number]["id"];
+export { SCREENS, templates, TEMPLATE_ID, demoHref } from "./screens";
 
 /** Atlas renderizado en vivo en un tema concreto. Los temas son por contenedor: no hace falta iframe. */
 export function Screen({ section, theme, onSection, height = "100%" }: { section: string; theme: string; onSection?: (s: string) => void; height?: number | string }) {

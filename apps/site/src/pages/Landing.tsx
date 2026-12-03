@@ -1,9 +1,9 @@
 import { themes } from "@facet/core";
 import { Button, Theme } from "@facet/react";
-import { ArrowRight, Check, Copy, Terminal } from "lucide-react";
+import { ArrowRight, Check, Copy, Monitor, Smartphone, Terminal } from "lucide-react";
 import { useCopy, useSite } from "../lib/site";
 import { Code } from "../sections/Shared";
-import { Thumb, templates } from "../templates";
+import { SCREENS, Thumb, demoHref, templates } from "../templates";
 import { Sample } from "./Themes";
 
 function Hero() {
@@ -16,13 +16,13 @@ function Hero() {
       <div className="s-hero__row">
         <p className="s-lead">Facet reúne componentes y una aplicación de ejemplo completa en nueve plantillas. Un atributo HTML cambia la forma, la tipografía, la densidad y el movimiento de toda la interfaz.</p>
         <div className="s-cta">
-          <a href="#/demo/resumen/web"><Button size="lg">Abrir la demo <ArrowRight size={16} /></Button></a>
+          <a href={demoHref()}><Button size="lg">Abrir la demo <ArrowRight size={16} /></Button></a>
           <button type="button" className="s-cmd" onClick={() => copy(cmd)} aria-label={`Copiar ${cmd}`}><Terminal size={15} aria-hidden /><code>{cmd}</code>{done === cmd ? <Check size={15} /> : <Copy size={15} />}</button>
         </div>
       </div>
       <div className="s-stage" aria-label="Vista previa de la demo en escritorio y móvil">
-        <a href="#/demo/resumen/web" className="s-stage__web" aria-label="Abrir la demo web"><Thumb section="resumen" theme={theme} /></a>
-        <a href="#/demo/resumen/movil" className="s-stage__phone" aria-label="Abrir la demo móvil"><Thumb section="resumen" theme={theme} device="phone" /></a>
+        <a href={demoHref()} className="s-stage__web" aria-label="Abrir la demo web"><Thumb section="resumen" theme={theme} /></a>
+        <a href={demoHref("resumen", "movil")} className="s-stage__phone" aria-label="Abrir la demo móvil"><Thumb section="resumen" theme={theme} device="phone" /></a>
       </div>
     </section>
   );
@@ -50,21 +50,20 @@ function Worlds() {
 
 function Showcase() {
   const { theme } = useSite();
-  const rows = templates.filter((t) => ["resumen", "clientes", "acceso"].includes(t.id));
+  const t = templates[0];
   return (
     <section className="s-section s-wrap" aria-labelledby="apps">
-      <div className="s-sec-head"><h2 id="apps" className="fx-display s-h2">Una aplicación real, no una captura.</h2><p className="s-lead">Atlas tiene sesión, panel, tabla con filtros, ajustes y el kit completo. En escritorio usa barra lateral; en el teléfono, barra de pestañas inferior.</p></div>
-      <div className="s-apps">
-        {rows.map((t) => (
-          <article key={t.id} className="s-app-row">
-            <div className="s-app-row__txt"><h3 className="fx-display s-h3">{t.name}</h3><p className="fx-muted">{t.desc}</p>
-              <div className="s-cta"><a href={`#/demo/${t.id}/web`}><Button variant="outline" size="sm">Web</Button></a><a href={`#/demo/${t.id}/movil`}><Button variant="outline" size="sm">Móvil</Button></a></div></div>
-            <a href={`#/demo/${t.id}/web`} className="s-app-row__web" aria-label={`Abrir ${t.name} en versión web`}><Thumb section={t.id} theme={theme} /></a>
-            <a href={`#/demo/${t.id}/movil`} className="s-app-row__phone" aria-label={`Abrir ${t.name} en versión móvil`}><Thumb section={t.id} theme={theme} device="phone" /></a>
-          </article>
-        ))}
-      </div>
-      <p style={{ marginTop: 28 }}><a href="#/plantillas"><Button variant="soft">Ver las cinco pantallas <ArrowRight size={16} /></Button></a></p>
+      <div className="s-sec-head"><h2 id="apps" className="fx-display s-h2">Una aplicación real, no una captura.</h2><p className="s-lead">{t.desc}</p></div>
+      <article className="s-app-row">
+        <div className="s-app-row__txt">
+          <h3 className="fx-display s-h3">{t.name} <span className="fx-muted">· {t.kind}</span></h3>
+          <p className="fx-muted">{SCREENS.length} pantallas en una sola plantilla:</p>
+          <ul className="s-chips">{SCREENS.map((s) => <li key={s.id}><a href={demoHref(s.id, "web")}><s.Icon size={14} aria-hidden />{s.name}</a></li>)}</ul>
+          <div className="s-cta"><a href={demoHref("resumen", "web")}><Button size="sm"><Monitor size={14} /> Abrir web</Button></a><a href={demoHref("resumen", "movil")}><Button variant="outline" size="sm"><Smartphone size={14} /> Abrir móvil</Button></a></div>
+        </div>
+        <a href={demoHref("resumen", "web")} className="s-app-row__web" aria-label={`Abrir ${t.name} en versión web`}><Thumb section="resumen" theme={theme} /></a>
+        <a href={demoHref("resumen", "movil")} className="s-app-row__phone" aria-label={`Abrir ${t.name} en versión móvil`}><Thumb section="clientes" theme={theme} device="phone" /></a>
+      </article>
     </section>
   );
 }
