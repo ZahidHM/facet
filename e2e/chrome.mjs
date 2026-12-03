@@ -82,7 +82,7 @@ await page.locator(".s-sheet .s-find").tap(); await sleep(400);
 check(await page.locator("dialog.s-pal[open]").count() === 1, "móvil: buscar desde la hoja");
 await page.keyboard.press("Escape"); await sleep(200);
 await go(page, "#/plantillas");
-check(await page.locator(".s-tpl").count() === 5, "Plantillas: una tarjeta por plantilla (5)");
+check(await page.locator(".s-tpl").count() === 15, "Plantillas: una tarjeta por plantilla (15)");
 check(await page.locator(".s-tpl").first().locator(".s-tpl__screens li").count() === 7, "…Atlas con sus 7 pantallas dentro");
 await page.screenshot({ path: OUT + "m-plantillas.png", fullPage: true });
 // versión web en el teléfono

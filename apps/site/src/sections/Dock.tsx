@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent } from "react";
 import { themes, themeById } from "@facet/core";
 import { Island } from "@facet/react";
-import { ArrowLeft, Monitor, Palette, Smartphone, X } from "lucide-react";
+import { ArrowLeft, Monitor, Palette, Smartphone, X, Zap, ZapOff } from "lucide-react";
 import { useNarrow, useRoute, useSite } from "../lib/site";
-import { demoHref, templateById } from "../templates";
+import { demoHref, templateById, templates } from "../templates";
 
 const KEY = "facet-dock", M = 10, TAP = 6;
 type Pos = { fx: number; fy: number } | null;
@@ -22,7 +22,7 @@ export function Dock() {
   const inDemo = page === "demo";
   const tpl = templateById(parts[1]).id, device = parts[3] === "movil" ? "movil" : "web";
   const screen = templateById(tpl).screens.some((s) => s.id === parts[2]) ? parts[2] : templateById(tpl).screens[0].id;
-  const cur = themeById(theme);
+  const cur = themeById(theme), fam = templates.filter((t) => t.family === templateById(tpl).family);
   const coarse = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches;
 
   const [open, setOpen] = useState(false);
@@ -108,15 +108,24 @@ export function Dock() {
           <div className="s-dock__e">
             <div className="s-dock__head" data-drag title="Arrastra para mover · doble clic para restablecer la posición" onDoubleClick={reset}>
               {inDemo ? <a className="s-dock__exit" href="#/plantillas" aria-label="Salir de la demo"><ArrowLeft size={15} aria-hidden /> Salir</a> : <span />}
-              <span className="s-dock__title"><Palette size={14} aria-hidden /> Plantilla <b>{cur.name}</b></span>
-              <button type="button" className="s-dock__close" onClick={() => setOpen(false)} aria-label="Cerrar"><X size={16} /></button>
+              <span className="s-dock__title">{inDemo ? <><b>{templateById(tpl).name}</b></> : <><Palette size={14} aria-hidden /> Plantilla <b>{cur.name}</b></>}</span>
+              <span className="s-dock__r">
+                <button type="button" className="s-dock__close" aria-pressed={reduced} onClick={() => setReduced(!reduced)} aria-label="Reducir movimiento" title={reduced ? "Movimiento reducido (activar)" : "Reducir movimiento"}>{reduced ? <ZapOff size={16} /> : <Zap size={16} />}</button>
+                <button type="button" className="s-dock__close" onClick={() => setOpen(false)} aria-label="Cerrar"><X size={16} /></button>
+              </span>
             </div>
-            {inDemo && (
+            {inDemo && (<>
+              <p className="s-dock__lbl">Variante</p>
+              <div className="s-dock__seg s-dock__var" role="group" aria-label="Variante de la plantilla" style={{ gridTemplateColumns: `repeat(${fam.length}, 1fr)` }}>
+                {fam.map((t) => <button key={t.id} type="button" aria-pressed={t.id === tpl} onClick={() => { location.hash = demoHref(t.screens.some((x) => x.id === screen) ? screen : t.screens[0].id, device, t.id); }}>{t.name}</button>)}
+              </div>
+              <p className="s-dock__lbl">Versión</p>
               <div className="s-dock__seg" role="group" aria-label="Versión">
                 <button type="button" aria-pressed={device === "web"} onClick={() => { location.hash = demoHref(screen, "web", tpl); }}><Monitor size={15} aria-hidden /> Web</button>
                 <button type="button" aria-pressed={device === "movil"} onClick={() => { location.hash = demoHref(screen, "movil", tpl); }}><Smartphone size={15} aria-hidden /> Móvil</button>
               </div>
-            )}
+            </>)}
+            <p className="s-dock__lbl">Tema</p>
             <div className="s-dock__grid" role="group" aria-label="Plantillas de diseño">
               {themes.map((t) => (
                 <button key={t.id} type="button" aria-pressed={t.id === theme} onClick={() => setTheme(t.id)}
@@ -125,7 +134,6 @@ export function Dock() {
                 </button>
               ))}
             </div>
-            <label className="s-dock__motion"><input type="checkbox" checked={reduced} onChange={(e) => setReduced(e.target.checked)} /> Reducir movimiento</label>
           </div>
         } />
     </div>

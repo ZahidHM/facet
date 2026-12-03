@@ -50,7 +50,7 @@ function Explore({ close }: { close: () => void }) {
       </section>
       <section aria-labelledby="ex-t">
         <h2 id="ex-t"><a href="#/plantillas" onClick={close}>Plantillas <span>{templates.length}</span></a></h2>
-        <ul>{templates.map((t) => { const Icon = t.screens[0].Icon; return <li key={t.id}><a href={demoHref(t.thumb.web, "web", t.id)} onClick={close}><Icon size={14} aria-hidden />{t.name}<span>{t.kind}</span></a></li>; })}</ul>
+        <ul>{templates.filter((t) => t.id === t.family).map((t) => { const Icon = t.screens[0].Icon; return <li key={t.id}><a href={demoHref(t.thumb.web, "web", t.id)} onClick={close}><Icon size={14} aria-hidden />{t.name}<span>{t.kind}</span></a></li>; })}</ul>
       </section>
       <section aria-labelledby="ex-p">
         <h2 id="ex-p"><a href="#/temas" onClick={close}>Temas <span>{themes.length}</span></a></h2>
