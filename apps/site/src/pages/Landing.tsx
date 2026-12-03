@@ -55,9 +55,9 @@ function Showcase() {
   const { theme } = useSite();
   return (
     <section id="sec-atlas" className="s-section s-wrap" aria-labelledby="apps">
-      <div className="s-sec-head"><h2 id="apps" className="fx-display s-h2">Cinco aplicaciones reales, no capturas.</h2><p className="s-lead">Cada plantilla es una aplicación completa con su propia estructura —barra lateral, navegación superior, tablero, tres paneles o sitio de marketing— y funciona: formularios con validación, tablas con filtros, arrastrar y soltar, descargas.</p></div>
+      <div className="s-sec-head"><h2 id="apps" className="fx-display s-h2">Quince aplicaciones reales, no capturas.</h2><p className="s-lead">Cinco familias —panel, tienda, proyectos, mensajes y sitio— con tres variantes cada una, y cada variante con su propia estructura. Funcionan: formularios con validación, tablas con filtros, arrastrar y soltar, descargas.</p></div>
       <ul className="s-cards">
-        {templates.map((t) => (
+        {templates.filter((t) => t.id === t.family).map((t) => (
           <li key={t.id} className="s-tcard">
             <a href={demoHref(t.thumb.web, "web", t.id)} className="s-tcard__shot" aria-label={`Abrir ${t.name} en versión web`}><Thumb template={t.id} section={t.thumb.web} theme={theme} /></a>
             <div className="s-tcard__txt"><h3 className="fx-display s-h3">{t.name} <span className="fx-muted">· {t.kind}</span></h3><p className="fx-muted">{t.layout}</p>
@@ -65,7 +65,7 @@ function Showcase() {
           </li>
         ))}
       </ul>
-      <p style={{ marginTop: 28 }}><a href="#/plantillas"><Button variant="soft">Ver todas las pantallas <ArrowRight size={16} /></Button></a></p>
+      <p style={{ marginTop: 28 }}><a href="#/plantillas"><Button variant="soft">Ver las {templates.length} plantillas <ArrowRight size={16} /></Button></a></p>
     </section>
   );
 }

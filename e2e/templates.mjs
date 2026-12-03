@@ -14,6 +14,8 @@ const DEV = { desktop: { viewport: { width: 1440, height: 900 } }, mobile: { vie
 const SCREENS = {
   atlas: ["resumen", "analitica", "clientes", "facturacion", "componentes", "ajustes", "acceso"], bazar: ["pedidos", "productos", "ventas"],
   sprint: ["tablero", "lista", "ciclo"], relay: ["bandeja", "destacados", "enviados"], lumen: ["inicio", "precios", "contacto"],
+  meridian: ["panel", "equipo", "integraciones"], cobalt: ["pagos", "clientes", "balance"], kiosko: ["cobro", "turnos", "catalogo"], inventario: ["existencias", "entradas", "proveedores"],
+  cronos: ["cronograma", "hitos", "carga"], hoja: ["tabla", "galeria", "resumen"], charla: ["canales", "directos", "hilos"], soporte: ["cola", "metricas", "base"], dossier: ["guia", "referencia", "cambios"], folio: ["portada", "proyectos", "contacto"],
 };
 async function session(kind, theme = "paper") {
   const ctx = await browser.newContext({ ...DEV[kind], acceptDownloads: true });
@@ -76,6 +78,15 @@ console.log("\n══ BAZAR ══");
   await p.context().close();
   const m = await session("mobile");
   await t("móvil: pestañas inferiores y detalle en modal", async () => { await m.go("bazar", "pedidos"); assert(await m.locator(".bz-tabbar").isVisible() && !(await m.locator(".bz-nav").isVisible()), "navegación"); await m.locator(".bz-row").first().tap(); await dlg(m).getByRole("heading", { name: /Pedido/ }).first().waitFor(); });
+  await t("móvil: imanes abajo y arriba", async () => {
+    const W = 390, H = 844; const mv = await m.evaluate(() => [innerWidth, innerHeight]);
+    const drop = async (y) => { await m.evaluate(() => localStorage.removeItem("facet-dock")); await m.reload(); await m.waitForLoadState("networkidle"); await sleep(500);
+      const b0 = await m.locator(".s-dock .fx-island").boundingBox(); const sx = b0.x + b0.width / 2, sy = b0.y + b0.height / 2;
+      await m.mouse.move(sx, sy); await m.mouse.down(); await m.mouse.move(mv[0] / 2 + 60, y, { steps: 10 }); await sleep(120); await m.mouse.up(); await sleep(1800);
+      const b = await m.locator(".s-dock .fx-island").boundingBox(); return { dx: Math.abs(b.x + b.width / 2 - mv[0] / 2), y: b.y + b.height / 2 }; };
+    const top = await drop(100); assert(top.dx < 2 && top.y < 60, `no se pegó arriba: ${JSON.stringify(top)}`);
+    const bot = await drop(mv[1] - 130); assert(bot.dx < 2 && bot.y > mv[1] - 110, `no se pegó abajo: ${JSON.stringify(bot)}`);
+  });
   await m.context().close();
 }
 
@@ -142,6 +153,14 @@ console.log("\n══ ISLA ══");
     await sleep(60); const a = await box(); await sleep(700); const z = await box();
     assert(Math.abs(z.x - a.x) > 30, `no hubo inercia (${Math.round(a.x)} → ${Math.round(z.x)})`);
     assert(z.x >= 9 && z.x + z.width <= 1440 - 9 && z.y >= 9 && z.y + z.height <= 900 - 9, `fuera de pantalla ${JSON.stringify(z)}`);
+  });
+  await t("imán: web solo abajo-centro; móvil también arriba-centro", async () => {
+    const drop = async (pg, x, y, W) => { await pg.evaluate(() => localStorage.removeItem("facet-dock")); await pg.reload(); await pg.waitForLoadState("networkidle"); await sleep(500);
+      const b0 = await pg.locator(".s-dock .fx-island").boundingBox(); const sx = b0.x + b0.width / 2, sy = b0.y + b0.height / 2;
+      await pg.mouse.move(sx, sy); await pg.mouse.down(); await pg.mouse.move(x, y, { steps: 10 }); await sleep(120); await pg.mouse.up(); await sleep(1800);
+      const b = await pg.locator(".s-dock .fx-island").boundingBox(); return { dx: Math.abs(b.x + b.width / 2 - W / 2), y: b.y + b.height / 2 }; };
+    const a = await drop(p, 720 + 90, 900 - 120, 1440); assert(a.dx < 2 && a.y > 900 - 60, `no se pegó abajo: ${JSON.stringify(a)}`);
+    const u = await drop(p, 720 + 90, 110, 1440); assert(u.dx > 20 || u.y > 100, `en web no debía haber imán arriba: ${JSON.stringify(u)}`);
   });
   await t("abrir en una esquina: se reubica para caber entera", async () => {
     await p.evaluate(() => localStorage.setItem("facet-dock", JSON.stringify({ fx: 0.985, fy: 0.97 }))); await p.reload(); await p.waitForLoadState("networkidle"); await sleep(600);

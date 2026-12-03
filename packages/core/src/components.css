@@ -102,6 +102,14 @@
 .fx-tabs--pill .fx-tab, .fx-tabs--segmented .fx-tab { height: calc(var(--fx-ctl-h) - 12px); border: 0; margin: 0; border-radius: calc(var(--fx-r-ctl) - 4px); }
 .fx-tabs--pill .fx-tab[aria-selected="true"] { background: var(--fx-accent); color: var(--fx-accent-fg); }
 .fx-tabs--segmented .fx-tab[aria-selected="true"] { background: var(--fx-elevated); color: var(--fx-fg); box-shadow: var(--fx-shadow-sm); }
+.fx-tabs__list { position: relative; }
+.fx-tab { position: relative; z-index: 1; }
+.fx-tabs__ink { position: absolute; left: 0; z-index: 0; pointer-events: none; transition: transform var(--fx-dur) var(--fx-ease), width var(--fx-dur) var(--fx-ease); }
+.fx-tabs--line .fx-tabs__ink { bottom: 0; height: 2px; background: var(--fx-accent); }
+.fx-tabs--line .fx-tab[aria-selected="true"] { border-bottom-color: transparent; }
+.fx-tabs--pill .fx-tabs__ink, .fx-tabs--segmented .fx-tabs__ink { top: 4px; bottom: 4px; border-radius: calc(var(--fx-r-ctl) - 4px); }
+.fx-tabs--pill .fx-tabs__ink { background: var(--fx-accent); } .fx-tabs--segmented .fx-tabs__ink { background: var(--fx-elevated); box-shadow: var(--fx-shadow-sm); }
+.fx-tabs--pill .fx-tab[aria-selected="true"], .fx-tabs--segmented .fx-tab[aria-selected="true"] { background: none; box-shadow: none; }
 .fx-tabs__panel { padding-top: var(--fx-pad); }
 
 /* ── Feedback ── */
@@ -147,6 +155,13 @@
 .fx-stat__value { font: var(--fx-display-weight) 2rem / 1.1 var(--fx-font-display); letter-spacing: var(--fx-tracking); font-variant-numeric: tabular-nums; margin-top: 6px; }
 .fx-stat__head { flex-wrap: wrap; gap: 2px 8px; } .fx-delta { font-size: .82em; font-weight: 700; white-space: nowrap; } .fx-delta--up { color: var(--fx-ok); } .fx-delta--down { color: var(--fx-bad); }
 .fx-chart { display: block; width: 100%; overflow: visible; } .fx-chart text { fill: var(--fx-muted); font: 11px var(--fx-font); }
+/* los gráficos se dibujan una sola vez al aparecer; la personalidad (curva y duración) viene del tema */
+.fx-chart .fx-draw { clip-path: inset(-6px 100% -6px 0); animation: fx-reveal calc(var(--fx-dur) * 4) var(--fx-ease) .05s forwards; }
+@keyframes fx-reveal { to { clip-path: inset(-6px -6px -6px 0); } }
+.fx-chart .fx-grow { transform-box: fill-box; transform-origin: 50% 100%; animation: fx-grow calc(var(--fx-dur) * 3) var(--fx-ease) both; animation-delay: calc(var(--i, 0) * 40ms); }
+@keyframes fx-grow { from { transform: scaleY(0); } }
+.fx-chart .fx-dash { stroke-dasharray: var(--v) var(--c); animation: fx-dash calc(var(--fx-dur) * 5) var(--fx-ease) both; }
+@keyframes fx-dash { from { stroke-dasharray: 0 var(--c); } }
 .fx-chart .fx-grid { stroke: var(--fx-line); stroke-width: 1; }
 
 /* ── Island (isla dinámica) ──
@@ -166,6 +181,8 @@
 @media (pointer: coarse) { .fx-island { --h: 44px; } }
 
 @media (prefers-reduced-motion: reduce) { .fx-root *, .fx-root *::before, .fx-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+/* Preferencia propia del sitio: <html data-fx-motion="reduced"> apaga el movimiento aunque el sistema no lo pida */
+html[data-fx-motion="reduced"] .fx-root *, html[data-fx-motion="reduced"] .fx-root *::before, html[data-fx-motion="reduced"] .fx-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 
 /* Barras de desplazamiento: finas y con el color del tema, no las nativas del sistema */
 .fx-root, .fx-root * { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--fx-fg) 30%, transparent) transparent; }

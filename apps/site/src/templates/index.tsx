@@ -5,13 +5,23 @@ import { Bazar } from "./bazar/Bazar";
 import { Lumen } from "./lumen/Lumen";
 import { Relay } from "./relay/Relay";
 import { Sprint } from "./sprint/Sprint";
+import { Meridian } from "./meridian/Meridian";
+import { Cobalt } from "./cobalt/Cobalt";
+import { Kiosko } from "./kiosko/Kiosko";
+import { Inventario } from "./inventario/Inventario";
+import { Cronos } from "./cronos/Cronos";
+import { Hoja } from "./hoja/Hoja";
+import { Charla } from "./charla/Charla";
+import { Soporte } from "./soporte/Soporte";
+import { Dossier } from "./dossier/Dossier";
+import { Folio } from "./folio/Folio";
 import "./templates.css";
 
 export { templates, templateById, TEMPLATE_ID, demoHref, allScreens } from "./screens";
 export type { TemplateMeta, ScreenMeta } from "./screens";
 
 type Root = ComponentType<{ section: string; onSection: (s: string) => void }>;
-const ROOTS: Record<string, Root> = { atlas: Atlas, bazar: Bazar, sprint: Sprint, relay: Relay, lumen: Lumen };
+const ROOTS: Record<string, Root> = { atlas: Atlas, bazar: Bazar, sprint: Sprint, relay: Relay, lumen: Lumen, meridian: Meridian, cobalt: Cobalt, kiosko: Kiosko, inventario: Inventario, cronos: Cronos, hoja: Hoja, charla: Charla, soporte: Soporte, dossier: Dossier, folio: Folio };
 
 /** Una plantilla renderizada en vivo en un tema concreto. Los temas son por contenedor: no hace falta iframe. */
 export function Screen({ template, section, theme, onSection, height = "100%" }: { template: string; section: string; theme: string; onSection?: (s: string) => void; height?: number | string }) {

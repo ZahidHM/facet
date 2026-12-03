@@ -28,7 +28,12 @@ export function Demo() {
   const tpl = templateById(parts[1]);
   const section = tpl.screens.some((s) => s.id === parts[2]) ? parts[2] : tpl.screens[0].id;
   const device = parts[3] === "movil" ? "movil" : "web";
-  const go = (s: string) => { location.hash = demoHref(s, device, tpl.id); };
+  // al cambiar de pantalla, fundido corto del navegador (View Transitions); sin él o con movimiento reducido, cambio directo
+  const go = (s: string) => {
+    const to = demoHref(s, device, tpl.id), calm = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.fxMotion === "reduced";
+    if (!document.startViewTransition || calm) { location.hash = to; return; }
+    document.startViewTransition(() => new Promise<void>((done) => { addEventListener("hashchange", () => setTimeout(done, 40), { once: true }); location.hash = to; }));
+  };
   const screen = (height: string) => <Screen template={tpl.id} section={section} theme={theme} onSection={go} height={height} />;
   if (device === "movil" && !narrow) {
     // en escritorio, la versión móvil va dentro de un marco de teléfono

@@ -5,12 +5,18 @@ const KEY = "facet-theme-v2";
 export const DEFAULT_THEME = "paper";
 const read = () => { try { const v = localStorage.getItem(KEY); return themes.some((t) => t.id === v) ? (v as string) : DEFAULT_THEME; } catch { return DEFAULT_THEME; } };
 
-const Ctx = createContext<{ theme: string; setTheme: (t: string) => void }>({ theme: DEFAULT_THEME, setTheme: () => {} });
+const MKEY = "facet-motion";
+type Ctxt = { theme: string; setTheme: (t: string) => void; reduced: boolean; setReduced: (r: boolean) => void };
+const Ctx = createContext<Ctxt>({ theme: DEFAULT_THEME, setTheme: () => {}, reduced: false, setReduced: () => {} });
 export const useSite = () => useContext(Ctx);
 export function SiteProvider({ children }: { children: ReactNode }) {
   const [theme, set] = useState(read);
   const setTheme = (t: string) => { set(t); try { localStorage.setItem(KEY, t); } catch { /* sin almacenamiento: el tema vive solo en memoria */ } };
-  return <Ctx.Provider value={{ theme, setTheme }}>{children}</Ctx.Provider>;
+  // movimiento: sigue al sistema (prefers-reduced-motion en CSS) y se puede reducir además desde la isla
+  const [reduced, setR] = useState(() => { try { return localStorage.getItem(MKEY) === "reduced"; } catch { return false; } });
+  const setReduced = (r: boolean) => { setR(r); try { localStorage.setItem(MKEY, r ? "reduced" : "full"); } catch { /* sin almacenamiento */ } };
+  useEffect(() => { document.documentElement.dataset.fxMotion = reduced ? "reduced" : "full"; }, [reduced]);
+  return <Ctx.Provider value={{ theme, setTheme, reduced, setReduced }}>{children}</Ctx.Provider>;
 }
 
 /** Router por hash: #/pagina/a/b → { page, sub, parts } */

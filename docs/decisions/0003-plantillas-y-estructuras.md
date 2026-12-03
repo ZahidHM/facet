@@ -21,3 +21,21 @@
 **Verificación:** `npm run e2e` ejecuta cinco auditorías (barrido de pantallas, componentes por tema, identidad/menús, anchos 320–1920 y las interacciones de cada plantilla).
 
 **Límites conocidos:** el arrastre táctil de la isla no está cubierto por automatización (Playwright solo emula toques, no gestos); se verificó con ratón y eventos de puntero. Los datos de las demos son de ejemplo.
+
+## Actualización: tres variantes por familia
+
+Cada familia tiene ahora tres plantillas con estructura distinta (15 en total), agrupadas en la galería:
+
+| Familia | Clásica | Variante 2 | Variante 3 |
+|---|---|---|---|
+| Panel | Atlas (barra lateral) | Meridian (rail + bento + ⌘K) | Cobalt (dos niveles, estilo Stripe) |
+| Tienda | Bazar (lista + detalle) | Kiosko (punto de venta) | Inventario (filtros por faceta) |
+| Proyectos | Sprint (kanban) | Cronos (Gantt) | Hoja (base de datos tipo hoja) |
+| Mensajes | Relay (tres paneles) | Charla (canales, estilo Slack) | Soporte (mesa de ayuda) |
+| Sitio | Lumen (marketing) | Dossier (documentación) | Folio (portafolio) |
+
+**Isla:** imán abajo-centro (y arriba-centro solo en móvil); mantener el dedo quieto antes de soltar ya no la lanza.
+
+**Movimiento:** indicador deslizante en pestañas, gráficos que se dibujan una vez, fundido entre pantallas (View Transitions) y opción «Reducir movimiento» además de `prefers-reduced-motion`. La personalidad (curva y duración) viene de los tokens del tema.
+
+**Límite conocido:** en móvil la isla flotante puede tapar un composer inferior (Charla); se mueve arrastrándola.

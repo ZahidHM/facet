@@ -297,3 +297,17 @@ html::-webkit-scrollbar { width: 12px; height: 12px; } html::-webkit-scrollbar-t
 
 .s-foot .s-sw { gap: 6px; } .s-foot .s-sw .s-pv { width: 40px; height: 28px; }
 @media (pointer: coarse) { .s-foot .s-sw .s-pv { width: 52px; height: 44px; } }
+
+/* familias de plantillas */
+.s-fam { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 36px; }
+.s-fam a { padding: 8px 14px; border: 1px solid var(--fx-line-strong); border-radius: 999px; font-size: 14px; text-decoration: none; color: var(--fx-fg); min-height: 36px; display: inline-flex; align-items: center; }
+.s-fam a:hover { background: var(--fx-surface); }
+.s-fam__h { font-size: clamp(20px, 2.4vw, 28px); margin: 0 0 28px; padding-top: 12px; border-top: 1px solid var(--fx-line); scroll-margin-top: 90px; }
+.s-fam__h small { font-size: .6em; font-weight: 400; }
+.s-fam__item { display: grid; }
+
+/* movimiento */
+.s-dock__motion { display: flex; align-items: center; gap: 8px; margin-top: 10px; font: 500 12.5px var(--fx-font); color: #ffffffb3; cursor: pointer; min-height: 28px; }
+.s-dock__motion input { accent-color: #fff; width: 16px; height: 16px; margin: 0; }
+.demo, .demo--stage .phone { animation: s-in .22s var(--fx-ease); }
+::view-transition-group(root) { animation-duration: .18s; }

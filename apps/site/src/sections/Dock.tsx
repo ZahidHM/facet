@@ -16,7 +16,7 @@ const clamp = (v: number, a: number, b: number) => Math.min(Math.max(v, a), Math
  * - En la demo, la pastilla cerrada cambia Web ⇄ Móvil con un toque, sin abrirla.
  */
 export function Dock() {
-  const { theme, setTheme } = useSite();
+  const { theme, setTheme, reduced, setReduced } = useSite();
   const { page, parts } = useRoute();
   const narrow = useNarrow();
   const inDemo = page === "demo";
@@ -49,6 +49,8 @@ export function Dock() {
     try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* sin almacenamiento */ }
   }, [vp.w, vp.h]);
   const reset = () => { setPos(null); try { localStorage.removeItem(KEY); } catch { /* sin almacenamiento */ } };
+  // imanes: abajo-centro siempre; arriba-centro solo en móvil. Atraen al lanzar o soltar cerca y la isla se asienta en ellos
+  const magnets = () => { const b = { cx: vp.w / 2, cy: vp.h - (inDemo && narrow ? 72 : 16) - ch / 2 }; return narrow ? [b, { cx: vp.w / 2, cy: 16 + ch / 2 }] : [b]; };
   const bounds = (cx: number, cy: number) => ({ cx: clamp(cx, M + w / 2, vp.w - M - w / 2), cy: clamp(cy, M + h / 2, vp.h - M - h / 2) });
 
   const onDown = (e: RPointerEvent) => {
@@ -61,23 +63,27 @@ export function Dock() {
       d.moved = true; d.s.push({ t: ev.timeStamp, x: ev.clientX, y: ev.clientY }); if (d.s.length > 6) d.s.shift();
       setLive(bounds(d.c0.cx + ev.clientX - d.sx, d.c0.cy + ev.clientY - d.sy));
     };
-    const up = () => {
+    const up = (ue?: Event) => {
       removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up);
       const d = drag.current; drag.current = null; if (!d || !d.moved) return;
       blockClick.current = true; setTimeout(() => { blockClick.current = false; }, 60);
       // lanzamiento: velocidad de los últimos muestreos y fricción exponencial; rebota suave en los bordes
       const a = d.s[0], b = d.s[d.s.length - 1], dt = Math.max(b.t - a.t, 1);
-      let vx = (b.x - a.x) / dt, vy = (b.y - a.y) / dt;
-      let p = { cx: d.c0.cx + b.x - d.sx, cy: d.c0.cy + b.y - d.sy }; let last = performance.now();
+      const still = ue && ue.timeStamp - b.t > 90; // si se queda quieto antes de soltar, no hay lanzamiento
+      let vx = still ? 0 : (b.x - a.x) / dt, vy = still ? 0 : (b.y - a.y) / dt;
+      const mags = magnets(), R = 150; let p = { cx: d.c0.cx + b.x - d.sx, cy: d.c0.cy + b.y - d.sy }; let last = performance.now();
       const step = (now: number) => {
         const f = Math.min(now - last, 32); last = now;
-        const k = Math.exp(-f / 260); vx *= k; vy *= k;
+        let pull = 0, tgt: { cx: number; cy: number } | null = null, dist = 1e9;
+        for (const m of mags) { const dx = m.cx - p.cx, dy = m.cy - p.cy, dd = Math.hypot(dx, dy); if (dd < R && dd > 0.5) { const q = 1 - dd / R; vx += (dx / dd) * q * 0.0014 * f; vy += (dy / dd) * q * 0.0014 * f; if (q > pull) { pull = q; tgt = m; dist = dd; } } else if (dd <= 0.5) { tgt = m; dist = dd; pull = 1; } }
+        const k = Math.exp(-f / (260 / (1 + 3 * pull))); vx *= k; vy *= k;
+        if (tgt && dist < 44) { p = { cx: p.cx + (tgt.cx - p.cx) * Math.min(1, f / 80), cy: p.cy + (tgt.cy - p.cy) * Math.min(1, f / 80) }; }
         let nx = p.cx + vx * f, ny = p.cy + vy * f;
         const bb = bounds(nx, ny); if (bb.cx !== nx) vx = -vx * 0.55; if (bb.cy !== ny) vy = -vy * 0.55;
         p = bb; setLive(p);
-        if (Math.hypot(vx, vy) > 0.03) raf.current = requestAnimationFrame(step); else { save(p.cx, p.cy); setLive(null); }
+        if (Math.hypot(vx, vy) > 0.03 || (tgt && dist > 0.5)) raf.current = requestAnimationFrame(step); else { if (tgt) { p = { cx: tgt.cx, cy: tgt.cy }; try { navigator.vibrate?.(8); } catch { /* sin vibración */ } } save(p.cx, p.cy); setLive(null); }
       };
-      if (Math.hypot(vx, vy) > 0.25) { raf.current = requestAnimationFrame(step); } else { save(p.cx, p.cy); setLive(null); }
+      if (Math.hypot(vx, vy) > 0.25 || mags.some((m) => Math.hypot(m.cx - p.cx, m.cy - p.cy) < R)) { raf.current = requestAnimationFrame(step); } else { save(p.cx, p.cy); setLive(null); }
     };
     addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up);
   };
@@ -119,6 +125,7 @@ export function Dock() {
                 </button>
               ))}
             </div>
+            <label className="s-dock__motion"><input type="checkbox" checked={reduced} onChange={(e) => setReduced(e.target.checked)} /> Reducir movimiento</label>
           </div>
         } />
     </div>
