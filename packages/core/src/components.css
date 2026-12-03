@@ -125,35 +125,20 @@
 
 /* ── Stat / Charts ── */
 .fx-stat__value { font: var(--fx-display-weight) 2rem / 1.1 var(--fx-font-display); letter-spacing: var(--fx-tracking); font-variant-numeric: tabular-nums; margin-top: 6px; }
-.fx-delta { font-size: .82em; font-weight: 700; } .fx-delta--up { color: var(--fx-ok); } .fx-delta--down { color: var(--fx-bad); }
+.fx-stat__head { flex-wrap: wrap; gap: 2px 8px; } .fx-delta { font-size: .82em; font-weight: 700; white-space: nowrap; } .fx-delta--up { color: var(--fx-ok); } .fx-delta--down { color: var(--fx-bad); }
 .fx-chart { display: block; width: 100%; overflow: visible; } .fx-chart text { fill: var(--fx-muted); font: 11px var(--fx-font); }
 .fx-chart .fx-grid { stroke: var(--fx-line); stroke-width: 1; }
 
 /* ── Island (isla dinámica) ── */
-.fx-island { --w: 150px; --h: 38px; position: relative; width: var(--w); height: var(--h); margin-inline: auto; background: var(--fx-island-bg); color: #fff; border-radius: var(--fx-r-pill); border: var(--fx-bw) solid color-mix(in oklab, #fff 14%, transparent); box-shadow: var(--fx-shadow-sm); overflow: hidden;
-  transition: width .5s cubic-bezier(.34, 1.45, .5, 1), height .5s cubic-bezier(.34, 1.45, .5, 1), border-radius .5s var(--fx-ease); }
-.fx-island[data-open="true"] { width: var(--w-open, 340px); height: var(--h-open, 124px); border-radius: min(var(--fx-r-card), 34px); }
-.fx-island__c, .fx-island__e { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 16px; transition: opacity .25s, transform .4s var(--fx-ease); }
+.fx-island { --w: 148px; --h: 40px; position: relative; width: var(--w); height: var(--h); margin-inline: auto; background: var(--fx-island-bg); color: #fff; border-radius: var(--fx-r-pill); border: 1px solid color-mix(in oklab, #fff 16%, transparent); overflow: hidden; isolation: isolate;
+  box-shadow: 0 1px 0 color-mix(in oklab, #fff 18%, transparent) inset, 0 2px 6px rgba(0, 0, 0, .28), 0 18px 40px -10px rgba(0, 0, 0, .45);
+  transition: width .55s cubic-bezier(.34, 1.4, .5, 1), height .55s cubic-bezier(.34, 1.4, .5, 1), border-radius .55s var(--fx-ease), transform .2s var(--fx-ease); }
+.fx-island:not([data-open="true"]):active { transform: scale(.96); }
+.fx-island[data-open="true"] { width: min(var(--w-open, 340px), calc(100vw - 24px)); height: var(--h-open, 124px); border-radius: min(var(--fx-r-card), 32px); }
+.fx-island__c, .fx-island__e { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 16px; transition: opacity .22s, transform .45s var(--fx-ease), filter .3s; }
 .fx-island__c { width: 100%; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }
-.fx-island__e { opacity: 0; transform: scale(.92); pointer-events: none; padding: 14px 18px; } .fx-island[data-open="true"] .fx-island__e { opacity: 1; transform: none; pointer-events: auto; transition-delay: .12s; }
-.fx-island[data-open="true"] .fx-island__c { opacity: 0; transform: scale(1.08); pointer-events: none; }
-
-/* ── App shell (plantillas) ── */
-.fx-frame { container-type: inline-size; }
-.fx-app { display: grid; grid-template-columns: 232px 1fr; min-height: 100%; }
-.fx-side { padding: var(--fx-pad); border-right: var(--fx-bw) solid var(--fx-line); display: flex; flex-direction: column; gap: 4px; background: color-mix(in oklab, var(--fx-surface) 70%, transparent); backdrop-filter: blur(var(--fx-blur)); }
-.fx-brand { display: flex; align-items: center; gap: 10px; font: var(--fx-display-weight) 1.1em var(--fx-font-display); letter-spacing: var(--fx-tracking); padding: 6px 8px 18px; }
-.fx-brand__mark { width: 28px; height: 28px; border-radius: calc(var(--fx-r-ctl) - 4px); background: var(--fx-primary-bg); display: grid; place-items: center; color: var(--fx-accent-fg); border: var(--fx-bw) solid var(--fx-primary-bd); }
-.fx-nav { display: flex; align-items: center; gap: 10px; height: calc(var(--fx-ctl-h) - 4px); padding: 0 12px; border-radius: var(--fx-r-ctl); color: var(--fx-muted); font-weight: 600; text-decoration: none; background: none; border: var(--fx-bw) solid transparent; cursor: pointer; text-transform: var(--fx-label-case); letter-spacing: var(--fx-btn-tracking); width: 100%; font-family: inherit; font-size: inherit; text-align: left; }
-.fx-nav:hover { color: var(--fx-fg); background: color-mix(in oklab, var(--fx-fg) 6%, transparent); } .fx-nav[aria-current="page"] { color: var(--fx-accent); background: color-mix(in oklab, var(--fx-accent) 14%, transparent); border-color: color-mix(in oklab, var(--fx-accent) 28%, transparent); }
-.fx-nav svg { width: 17px; height: 17px; flex: none; } .fx-nav .fx-badge { margin-left: auto; }
-.fx-main { min-width: 0; display: flex; flex-direction: column; }
-.fx-top { display: flex; align-items: center; gap: 12px; padding: var(--fx-pad) calc(var(--fx-pad) * 1.5); border-bottom: var(--fx-bw) solid var(--fx-line); }
-.fx-content { padding: calc(var(--fx-pad) * 1.5); display: grid; gap: var(--fx-pad); align-content: start; }
-.fx-grid-4 { display: grid; gap: var(--fx-pad); grid-template-columns: repeat(4, minmax(0, 1fr)); } .fx-grid-2 { display: grid; gap: var(--fx-pad); grid-template-columns: 1.7fr 1fr; }
-.fx-row { display: flex; align-items: center; gap: 12px; } .fx-spacer { flex: 1; } .fx-stack { display: grid; gap: var(--fx-pad); }
-@container (max-width: 900px) { .fx-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fx-grid-2 { grid-template-columns: 1fr; } }
-@container (max-width: 680px) { .fx-app { grid-template-columns: 1fr; } .fx-side { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: var(--fx-bw) solid var(--fx-line); padding: 8px; } .fx-brand { padding: 0 8px; } .fx-nav { width: auto; white-space: nowrap; } .fx-nav .fx-badge { display: none; }
-  .fx-grid-4 { grid-template-columns: 1fr; } .fx-hide-sm { display: none; } .fx-content { padding: var(--fx-pad); } }
+.fx-island__e { opacity: 0; transform: scale(.94) translateY(6px); filter: blur(6px); pointer-events: none; padding: 14px 16px; align-items: stretch; }
+.fx-island[data-open="true"] .fx-island__e { opacity: 1; transform: none; filter: none; pointer-events: auto; transition-delay: .1s; }
+.fx-island[data-open="true"] .fx-island__c { opacity: 0; transform: scale(1.06); filter: blur(4px); pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) { .fx-root *, .fx-root *::before, .fx-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

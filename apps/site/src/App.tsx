@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Theme } from "@facet/react";
+import { themeById } from "@facet/core";
 import { Dock, Footer, Nav } from "./sections/Chrome";
 import { Landing } from "./pages/Landing";
 import { Components } from "./pages/Components";
@@ -7,25 +8,29 @@ import { Templates } from "./pages/Templates";
 import { Themes } from "./pages/Themes";
 import { Docs } from "./pages/Docs";
 import { Frameworks } from "./pages/Frameworks";
+import { Demo } from "./pages/Demo";
 import { useRoute, useSite } from "./lib/site";
 
 export function App() {
   const { theme } = useSite();
   const { page, sub } = useRoute();
   useEffect(() => {
-    // el <body> hereda el fondo del tema para que no se vea un borde blanco al hacer overscroll
+    // <html> hereda el tema: sin borde de otro color al hacer overscroll en el móvil
     document.documentElement.dataset.fxTheme = theme;
-    document.documentElement.style.colorScheme = theme === "paper" || theme === "brutal" || theme === "mesh" || theme === "swiss" || theme === "nord" ? "light" : "dark";
+    document.documentElement.style.colorScheme = themeById(theme).scheme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeById(theme).color.bg);
   }, [theme]);
-  useEffect(() => { const el = sub ? document.getElementById(sub) : null; if (el) el.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0); }, [page, sub]);
-  const View = { "": Landing, components: Components, templates: Templates, themes: Themes, docs: Docs, frameworks: Frameworks }[page] ?? Landing;
+  useEffect(() => { const el = page !== "demo" && sub ? document.getElementById(sub) : null; if (el) el.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0); }, [page, sub]);
+
+  if (page === "demo") return <><Demo /><Dock /></>;
+  const View = { "": Landing, componentes: Components, plantillas: Templates, temas: Themes, instalar: Docs, frameworks: Frameworks }[page] ?? Landing;
   return (
     <Theme id={theme} className="s-app">
       <a href="#main" className="fx-sr">Saltar al contenido</a>
-      <Dock />
       <Nav page={page} />
       <main id="main"><View /></main>
       <Footer />
+      <Dock />
     </Theme>
   );
 }

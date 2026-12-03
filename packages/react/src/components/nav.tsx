@@ -16,9 +16,19 @@ export function Pagination({ page, pages, onChange }: { page: number; pages: num
     </nav>
   );
 }
-/** Estructura de panel admin. Responsive por container query (no por viewport). */
-export const AppShell = ({ side, top, children }: { side: ReactNode; top?: ReactNode; children: ReactNode }) => (
-  <div className="fx-app"><aside className="fx-side">{side}</aside><div className="fx-main">{top && <header className="fx-top">{top}</header>}<main className="fx-content">{children}</main></div></div>
+/** Panel admin: barra lateral en ancho, barra de pestañas inferior en estrecho (container query, no viewport). */
+export const AppShell = ({ side, top, bottom, children }: { side: ReactNode; top?: ReactNode; bottom?: ReactNode; children: ReactNode }) => (
+  <div className="fx-app">
+    <aside className="fx-side">{side}</aside>
+    <div className="fx-main">
+      {top && <header className="fx-top">{top}</header>}
+      <main className="fx-content">{children}</main>
+      {bottom && <nav className="fx-tabbar" aria-label="Secciones">{bottom}</nav>}
+    </div>
+  </div>
+);
+export const TabBarItem = ({ icon, active, children, onClick }: { icon: ReactNode; active?: boolean; children: ReactNode; onClick?: () => void }) => (
+  <button type="button" className="fx-tab-i" aria-current={active ? "page" : undefined} onClick={onClick}>{icon}{children}</button>
 );
 export const NavItem = ({ icon, active, badge, children, onClick }: { icon?: ReactNode; active?: boolean; badge?: ReactNode; children: ReactNode; onClick?: () => void }) => (
   <button type="button" className="fx-nav" aria-current={active ? "page" : undefined} onClick={onClick}>{icon}{children}{badge}</button>

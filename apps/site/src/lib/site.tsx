@@ -1,10 +1,11 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { themes } from "@facet/core";
 
-const KEY = "facet-theme";
-const read = () => { try { const v = localStorage.getItem(KEY); return themes.some((t) => t.id === v) ? (v as string) : "aurora"; } catch { return "aurora"; } };
+const KEY = "facet-theme-v2";
+export const DEFAULT_THEME = "paper";
+const read = () => { try { const v = localStorage.getItem(KEY); return themes.some((t) => t.id === v) ? (v as string) : DEFAULT_THEME; } catch { return DEFAULT_THEME; } };
 
-const Ctx = createContext<{ theme: string; setTheme: (t: string) => void }>({ theme: "aurora", setTheme: () => {} });
+const Ctx = createContext<{ theme: string; setTheme: (t: string) => void }>({ theme: DEFAULT_THEME, setTheme: () => {} });
 export const useSite = () => useContext(Ctx);
 export function SiteProvider({ children }: { children: ReactNode }) {
   const [theme, set] = useState(read);
@@ -12,9 +13,9 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={{ theme, setTheme }}>{children}</Ctx.Provider>;
 }
 
-/** Router por hash: #/ruta/sub  → { page, sub } */
+/** Router por hash: #/pagina/a/b → { page, sub, parts } */
 export function useRoute() {
-  const parse = () => { const [, page = "", sub = ""] = location.hash.split("/"); return { page, sub }; };
+  const parse = () => { const parts = location.hash.replace(/^#\/?/, "").split("/"); return { page: parts[0] ?? "", sub: parts[1] ?? "", parts }; };
   const [r, set] = useState(parse);
   useEffect(() => { const h = () => set(parse()); addEventListener("hashchange", h); return () => removeEventListener("hashchange", h); }, []);
   return r;
@@ -23,4 +24,12 @@ export function useRoute() {
 export function useCopy() {
   const [done, set] = useState<string | null>(null);
   return { done, copy: async (text: string, id = text) => { try { await navigator.clipboard.writeText(text); set(id); setTimeout(() => set(null), 1600); } catch { /* portapapeles bloqueado */ } } };
+}
+
+/** true cuando el viewport es de teléfono; ahí la demo se muestra a pantalla completa, sin marco. */
+export function useNarrow(px = 700) {
+  const q = `(max-width: ${px - 1}px)`;
+  const [n, set] = useState(() => matchMedia(q).matches);
+  useEffect(() => { const m = matchMedia(q); const h = () => set(m.matches); m.addEventListener("change", h); return () => m.removeEventListener("change", h); }, [q]);
+  return n;
 }

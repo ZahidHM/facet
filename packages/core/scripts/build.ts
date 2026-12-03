@@ -5,7 +5,7 @@ import { shadcnCss, tailwindCss, themesCss } from "../src/adapters.ts";
 
 const dist = new URL("../dist/", import.meta.url);
 mkdirSync(new URL("shadcn/", dist), { recursive: true });
-const comps = readFileSync(new URL("../src/components.css", import.meta.url), "utf8");
+const comps = ["components", "shell"].map((n) => readFileSync(new URL(`../src/${n}.css`, import.meta.url), "utf8")).join("\n");
 const tcss = themesCss(themes);
 writeFileSync(new URL("themes.css", dist), tcss);
 writeFileSync(new URL("facet.css", dist), `/* Facet — temas + componentes */\n${tcss}\n${comps}`);

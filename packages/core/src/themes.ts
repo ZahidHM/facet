@@ -94,7 +94,7 @@ export const themes: Theme[] = [
     id: "swiss", name: "Swiss", tagline: "Rejilla rígida, una sola tinta roja, mucho aire.", scheme: "light",
     color: { bg: "#f4f4f2", surface: "#ffffff", elevated: "#ebebe8", card: "#ffffff", field: "#ffffff", fg: "#111111", muted: "#5f5f5f", line: "rgba(17,17,17,0.14)", lineStrong: "#111111", accent: "#d80412", accentFg: "#ffffff", accent2: "#111111", ok: "#0b6b3f", warn: "#8a5200", bad: "#d80412" },
     shape: { rCard: "2px", rCtl: "2px", rPill: "2px", bw: "1px" },
-    font: { sans: INTER, display: INTER, mono: MONO, displayWeight: "800", tracking: "-0.045em", labelCase: "uppercase", btnTracking: "0.05em" },
+    font: { sans: INTER, display: INTER, mono: MONO, displayWeight: "800", tracking: "-0.04em", labelCase: "uppercase", btnTracking: "0.05em" },
     density: { ctlH: "40px", pad: "20px", fs: "14px" },
     fx: { blur: "0px", sheen: none, edge: none, shadow: none, shadowSm: none, btnShadow: none, hover: "brightness(.92)", lift: "none", press: "scale(.99)", bgImage: none, primaryBg: "#d80412", primaryBd: "transparent", islandBg: "#111111" },
     motion: { ease: "cubic-bezier(0.4, 0, 0.2, 1)", dur: "150ms" },

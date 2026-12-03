@@ -1,20 +1,7 @@
 import type { ReactNode } from "react";
-import { themes } from "@facet/core";
 import { Button } from "@facet/react";
 import { Check, Copy } from "lucide-react";
 import { useCopy } from "../lib/site";
-
-export function ThemePills({ value, onChange, label = "Plantilla" }: { value: string; onChange: (id: string) => void; label?: string }) {
-  return (
-    <div className="s-pills" role="group" aria-label={label}>
-      {themes.map((t) => (
-        <button key={t.id} type="button" aria-pressed={t.id === value} onClick={() => onChange(t.id)}>
-          <i style={{ background: `linear-gradient(135deg, ${t.color.accent} 50%, ${t.color.bg} 50%)` }} />{t.name}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 export function Code({ code, title }: { code: string; title?: string }) {
   const { done, copy } = useCopy();
@@ -28,6 +15,6 @@ export function Code({ code, title }: { code: string; title?: string }) {
   );
 }
 
-export function SectionHead({ eyebrow, title, children }: { eyebrow: string; title: ReactNode; children?: ReactNode }) {
-  return <header className="s-head"><span className="fx-label">{eyebrow}</span><h2 className="fx-display fx-h2">{title}</h2>{children && <p className="fx-muted">{children}</p>}</header>;
+export function PageHead({ title, children }: { title: ReactNode; children?: ReactNode }) {
+  return <header className="s-head"><h1 className="fx-display s-h1">{title}</h1>{children && <p className="s-lead">{children}</p>}</header>;
 }
