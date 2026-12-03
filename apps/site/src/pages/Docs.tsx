@@ -17,7 +17,7 @@ export function Docs() {
 
       <h3 className="fx-display s-h3">Cambiar de tema</h3>
       <p className="fx-muted">Es un atributo: <code>data-fx-theme</code>. Puede ir en <code>&lt;html&gt;</code> o en un contenedor, y puedes mezclar varios temas en la misma página.</p>
-      <Code title="tema.ts" code={`document.documentElement.dataset.fxTheme = "paper";          // toda la página\n<Theme id="terminal"><Preview /></Theme>                      // solo un bloque`} />
+      <Code title="tema.ts" code={`document.documentElement.dataset.fxTheme = "paper";          // toda la página\n<Theme id="emerald"><Preview /></Theme>                      // solo un bloque`} />
 
       <h3 className="fx-display s-h3">Otros frameworks</h3>
       <Code title="terminal" code={`npx facet export antd obsidian      # JSON de tokens para <ConfigProvider>\nnpx facet export shadcn paper       # variables :root para shadcn/ui\nnpx facet export tailwind           # @theme de Tailwind v4`} />

@@ -123,6 +123,29 @@ for (const w of [320, 360, 390, 430]) for (const hash of ["#/", "#/demo/atlas/cl
   if (w === 320 && hash.includes("demo")) await page.screenshot({ path: OUT + "m-isla-320.png" });
   await page.context().close();
 }
+console.log("══ LAS 9 PLANTILLAS: sin desborde en móvil (390) ══");
+const IDS = ["aurora", "obsidian", "paper", "tonal", "liquid", "mesh", "ledger", "emerald", "nord"];
+for (const id of IDS) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await ctx.addInitScript((t) => { try { localStorage.setItem("facet-theme-v2", t); } catch {} }, id);
+  const pg = await ctx.newPage(); const errs = []; pg.on("pageerror", (e) => errs.push(e.message));
+  let worst = 0;
+  for (const hash of ["#/", "#/temas", "#/componentes", "#/demo/atlas/resumen/movil", "#/demo/atlas/clientes/movil"]) {
+    await go(pg, hash);
+    const o = await pg.evaluate(() => Math.max(document.documentElement.scrollWidth - 390, ...[...document.querySelectorAll(".t-frame:not(.t-thumb *)")].map((f) => f.scrollWidth - f.clientWidth)));
+    worst = Math.max(worst, o);
+  }
+  const applied = await pg.evaluate(() => document.documentElement.dataset.fxTheme);
+  check(worst <= 1 && errs.length === 0 && applied === id, `plantilla ${id}: ${applied === id ? "aplicada" : "NO aplicada (" + applied + ")"}, desborde máx ${Math.max(worst, 0)}px, errores ${errs.length}`);
+  await ctx.close();
+}
+{ // un tema eliminado que quedó guardado en el navegador no debe romper nada
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  await ctx.addInitScript(() => { try { localStorage.setItem("facet-theme-v2", "terminal"); } catch {} });
+  const pg = await ctx.newPage(); await go(pg, "#/");
+  check(await pg.evaluate(() => document.documentElement.dataset.fxTheme) === "paper", "un tema eliminado guardado («terminal») cae al tema por defecto");
+  await ctx.close();
+}
 await browser.close();
 console.log(`\n${problems.length ? "PROBLEMAS: " + problems.length : "SIN PROBLEMAS"}`);
 process.exit(problems.length ? 1 : 0);

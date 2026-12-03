@@ -24,8 +24,13 @@ export function vars(t: Theme): Record<string, string> {
 const block = (sel: string, o: Record<string, string>) => `${sel} {\n${Object.entries(o).map(([k, v]) => `  ${k}: ${v};`).join("\n")}\n}`;
 
 /** CSS de todos los temas; cada uno se activa con `data-fx-theme="id"` (sirve a nivel página o de un solo contenedor). */
+/** Barra lateral con colores propios: reasigna los tokens dentro de .fx-side, así todo lo que contiene (nav, marca, insignias) se adapta solo. */
+const sideCss = (t: Theme) => t.side
+  ? "\n" + block(`[data-fx-theme="${t.id}"] .fx-side`, { background: t.side.bg, color: t.side.fg, "backdrop-filter": "none", "--fx-fg": t.side.fg, "--fx-muted": t.side.muted, "--fx-line": t.side.line, ...(t.side.accent ? { "--fx-accent": t.side.accent } : {}) })
+  : "";
+
 export const themesCss = (themes: Theme[]) =>
-  themes.map((t) => block(`[data-fx-theme="${t.id}"]`, { "color-scheme": t.scheme, ...vars(t) })).join("\n\n") + "\n";
+  themes.map((t) => block(`[data-fx-theme="${t.id}"]`, { "color-scheme": t.scheme, ...vars(t) }) + sideCss(t)).join("\n\n") + "\n";
 
 /** Ant Design v5: pasar a <ConfigProvider theme={{ token, algorithm }}>. `dark` => theme.darkAlgorithm. */
 export function antdTheme(t: Theme) {

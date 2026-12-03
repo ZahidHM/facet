@@ -19,6 +19,6 @@ test("init + add copia CSS, cx y dependencias (stat → card)", () => {
 
 test("export antd devuelve JSON válido; tema desconocido falla", () => {
   const d = mkdtempSync(join(tmpdir(), "facet-"));
-  assert.equal(typeof JSON.parse(run(d, "export", "antd", "terminal")).token.colorPrimary, "string");
+  assert.equal(typeof JSON.parse(run(d, "export", "antd", "emerald")).token.colorPrimary, "string");
   assert.throws(() => run(d, "export", "antd", "nope"));
 });

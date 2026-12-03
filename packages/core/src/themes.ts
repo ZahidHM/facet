@@ -16,6 +16,8 @@ export type Theme = {
     blur: string; sheen: string; edge: string; shadow: string; shadowSm: string; btnShadow: string;
     hover: string; lift: string; press: string; bgImage: string; primaryBg: string; primaryBd: string; islandBg: string;
   };
+  /** Barra lateral con colores propios (p. ej. lateral oscuro sobre contenido claro). Opcional. */
+  side?: { bg: string; fg: string; muted: string; line: string; accent?: string };
   motion: { ease: string; dur: string };
 };
 
@@ -23,6 +25,9 @@ const INTER = '"Inter Variable", Inter, system-ui, sans-serif';
 const MONO = '"JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace';
 const SPACE = '"Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif';
 const FRAUNCES = '"Fraunces Variable", Fraunces, Georgia, serif';
+const ROBOTO = '"Roboto Flex Variable", Roboto, system-ui, sans-serif';
+const SOURCE = '"Source Sans 3 Variable", "Source Sans 3", system-ui, sans-serif';
+const GEIST = '"Geist Variable", Geist, system-ui, sans-serif';
 const SPRING = "cubic-bezier(0.22, 1, 0.36, 1)";
 const none = "none";
 
@@ -55,22 +60,13 @@ export const themes: Theme[] = [
     motion: { ease: "ease-out", dur: "160ms" },
   },
   {
-    id: "terminal", name: "Terminal", tagline: "Fósforo verde, mono, radio 0, alta densidad.", scheme: "dark",
-    color: { bg: "#050805", surface: "#0a100a", elevated: "#101a10", card: "#0a100a", field: "#070c07", fg: "#b6f5b6", muted: "#77b877", line: "#1c3a1c", lineStrong: "#2f6a2f", accent: "#39ff14", accentFg: "#021002", accent2: "#7dffb0", ok: "#4ade80", warn: "#fbbf24", bad: "#ff6b60" },
-    shape: { rCard: "0px", rCtl: "0px", rPill: "0px", bw: "1px" },
-    font: { sans: MONO, display: MONO, mono: MONO, displayWeight: "700", tracking: "0", labelCase: "uppercase", btnTracking: "0.06em" },
-    density: { ctlH: "32px", pad: "12px", fs: "13px" },
-    fx: { blur: "0px", sheen: none, edge: none, shadow: none, shadowSm: none, btnShadow: "0 0 14px -2px rgba(57,255,20,.45)", hover: "brightness(1.2)", lift: "none", press: "translateY(1px)", bgImage: "repeating-linear-gradient(0deg, rgba(57,255,20,.035) 0 1px, transparent 1px 3px)", primaryBg: "#39ff14", primaryBd: "transparent", islandBg: "#0a100a" },
-    motion: { ease: "steps(4, end)", dur: "120ms" },
-  },
-  {
-    id: "brutal", name: "Brutal", tagline: "Neo-brutalista: bordes negros, sombras duras, color plano.", scheme: "light",
-    color: { bg: "#fff6cf", surface: "#ffffff", elevated: "#ffe66d", card: "#ffffff", field: "#ffffff", fg: "#0a0a0a", muted: "#4a4a4a", line: "#0a0a0a", lineStrong: "#0a0a0a", accent: "#ff4d8d", accentFg: "#0a0a0a", accent2: "#3b82f6", ok: "#0a7a3f", warn: "#8a4b00", bad: "#c40000" },
-    shape: { rCard: "0px", rCtl: "0px", rPill: "0px", bw: "2px" },
-    font: { sans: SPACE, display: SPACE, mono: MONO, displayWeight: "700", tracking: "-0.03em", labelCase: none, btnTracking: "0" },
-    density: { ctlH: "42px", pad: "16px", fs: "14.5px" },
-    fx: { blur: "0px", sheen: none, edge: none, shadow: "6px 6px 0 #0a0a0a", shadowSm: "3px 3px 0 #0a0a0a", btnShadow: "4px 4px 0 #0a0a0a", hover: "none", lift: "translate(-2px,-2px)", press: "translate(3px,3px)", bgImage: "radial-gradient(#0a0a0a22 1.2px, transparent 1.2px)", primaryBg: "#ff4d8d", primaryBd: "#0a0a0a", islandBg: "#0a0a0a" },
-    motion: { ease: "cubic-bezier(0.3, 1.6, 0.5, 1)", dur: "120ms" },
+    id: "tonal", name: "Tonal", tagline: "Material 3 Expressive: jerarquía por color, sin sombras, formas amplias.", scheme: "light",
+    color: { bg: "#fff8f9", surface: "#f7e7ed", elevated: "#efdce4", card: "#f7e7ed", field: "#fffafb", fg: "#201a1c", muted: "#52434a", line: "rgba(139,62,115,0.12)", lineStrong: "#85737b", accent: "#8b3e73", accentFg: "#ffffff", accent2: "#b5648f", ok: "#2d6a3f", warn: "#8a5100", bad: "#ba1a1a" },
+    shape: { rCard: "28px", rCtl: "20px", rPill: "999px", bw: "1px" },
+    font: { sans: ROBOTO, display: ROBOTO, mono: MONO, displayWeight: "500", tracking: "-0.01em", labelCase: none, btnTracking: "0.01em" },
+    density: { ctlH: "40px", pad: "16px", fs: "14px" },
+    fx: { blur: "0px", sheen: none, edge: none, shadow: none, shadowSm: none, btnShadow: none, hover: "brightness(0.93)", lift: "none", press: "scale(.97)", bgImage: none, primaryBg: "#8b3e73", primaryBd: "transparent", islandBg: "#201a1c" },
+    motion: { ease: "cubic-bezier(0.2, 0, 0, 1)", dur: "250ms" },
   },
   {
     id: "liquid", name: "Liquid Glass", tagline: "Vidrio refractivo estilo iOS: blur profundo y saturación.", scheme: "dark",
@@ -91,13 +87,24 @@ export const themes: Theme[] = [
     motion: { ease: SPRING, dur: "200ms" },
   },
   {
-    id: "swiss", name: "Swiss", tagline: "Rejilla rígida, una sola tinta roja, mucho aire.", scheme: "light",
-    color: { bg: "#f4f4f2", surface: "#ffffff", elevated: "#ebebe8", card: "#ffffff", field: "#ffffff", fg: "#111111", muted: "#5f5f5f", line: "rgba(17,17,17,0.14)", lineStrong: "#111111", accent: "#d80412", accentFg: "#ffffff", accent2: "#111111", ok: "#0b6b3f", warn: "#8a5200", bad: "#d80412" },
-    shape: { rCard: "2px", rCtl: "2px", rPill: "2px", bw: "1px" },
-    font: { sans: INTER, display: INTER, mono: MONO, displayWeight: "800", tracking: "-0.04em", labelCase: "uppercase", btnTracking: "0.05em" },
-    density: { ctlH: "40px", pad: "20px", fs: "14px" },
-    fx: { blur: "0px", sheen: none, edge: none, shadow: none, shadowSm: none, btnShadow: none, hover: "brightness(.92)", lift: "none", press: "scale(.99)", bgImage: none, primaryBg: "#d80412", primaryBd: "transparent", islandBg: "#111111" },
-    motion: { ease: "cubic-bezier(0.4, 0, 0.2, 1)", dur: "150ms" },
+    id: "ledger", name: "Ledger", tagline: "Panel empresarial clásico: barra lateral oscura, contenido claro, denso.", scheme: "light",
+    color: { bg: "#f4f6fa", surface: "#ffffff", elevated: "#edf0f6", card: "#ffffff", field: "#ffffff", fg: "#1d273b", muted: "#556178", line: "#e0e5ec", lineStrong: "#aab4c5", accent: "#206bc4", accentFg: "#ffffff", accent2: "#4299e1", ok: "#237a3b", warn: "#9a5b00", bad: "#c62828" },
+    shape: { rCard: "6px", rCtl: "4px", rPill: "999px", bw: "1px" },
+    font: { sans: SOURCE, display: SOURCE, mono: MONO, displayWeight: "700", tracking: "-0.01em", labelCase: none, btnTracking: "0.01em" },
+    density: { ctlH: "36px", pad: "14px", fs: "14.5px" },
+    fx: { blur: "0px", sheen: none, edge: none, shadow: "0 1px 2px rgba(29,39,59,.06), 0 1px 0 rgba(29,39,59,.04)", shadowSm: "0 1px 2px rgba(29,39,59,.08)", btnShadow: none, hover: "brightness(1.08)", lift: "none", press: "scale(.98)", bgImage: none, primaryBg: "#206bc4", primaryBd: "transparent", islandBg: "#182136" },
+    side: { bg: "#182136", fg: "#e9eef8", muted: "#a3b1c9", line: "rgba(255,255,255,0.10)", accent: "#7fb4f3" },
+    motion: { ease: "ease-out", dur: "140ms" },
+  },
+  {
+    id: "emerald", name: "Emerald", tagline: "Verde-negro entintado, líneas verdes finas y un solo color vivo.", scheme: "dark",
+    color: { bg: "#0a110f", surface: "#0f1815", elevated: "#15221e", card: "#0f1815", field: "#0c1411", fg: "#e5f1eb", muted: "#8ea99d", line: "rgba(62,207,142,0.14)", lineStrong: "rgba(62,207,142,0.34)", accent: "#3ecf8e", accentFg: "#04130c", accent2: "#7dd3c0", ok: "#3ecf8e", warn: "#e6b85c", bad: "#f27070" },
+    shape: { rCard: "8px", rCtl: "6px", rPill: "999px", bw: "1px" },
+    font: { sans: GEIST, display: GEIST, mono: MONO, displayWeight: "600", tracking: "-0.025em", labelCase: none, btnTracking: "0" },
+    density: { ctlH: "36px", pad: "14px", fs: "13.5px" },
+    fx: { blur: "0px", sheen: none, edge: none, shadow: none, shadowSm: none, btnShadow: none, hover: "brightness(1.12)", lift: "none", press: "scale(.98)", bgImage: none, primaryBg: "#3ecf8e", primaryBd: "transparent", islandBg: "#0f1815" },
+    side: { bg: "#070c0a", fg: "#e5f1eb", muted: "#8ea99d", line: "rgba(62,207,142,0.12)" },
+    motion: { ease: "cubic-bezier(0.2, 0, 0, 1)", dur: "140ms" },
   },
   {
     id: "nord", name: "Nord Soft", tagline: "Pasteles fríos, radios amplios y sombras suaves.", scheme: "light",

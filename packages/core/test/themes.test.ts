@@ -21,10 +21,19 @@ for (const t of themes) {
   });
 }
 
+for (const t of themes.filter((x) => x.side)) {
+  test(`contraste AA de la barra lateral — ${t.id}`, () => {
+    const s = t.side!;
+    for (const [name, a] of [["fg", s.fg], ["muted", s.muted], ["accent", s.accent ?? t.color.accent]] as const) assert.ok(ratio(a, s.bg) >= 4.5, `${t.id} lateral ${name}/bg = ${ratio(a, s.bg).toFixed(2)} (<4.5)`);
+  });
+}
+
 test("ids únicos y CSS por tema", () => {
   assert.equal(new Set(themes.map((t) => t.id)).size, themes.length);
   const css = themesCss(themes);
   for (const t of themes) assert.ok(css.includes(`[data-fx-theme="${t.id}"]`));
+  assert.ok(css.includes(`[data-fx-theme="ledger"] .fx-side`), "Ledger debe emitir el bloque de su barra lateral");
+  for (const gone of ["terminal", "brutal", "swiss"]) assert.ok(!css.includes(`"${gone}"`), `${gone} ya no debe existir`);
 });
 
 test("antd: oscuro solo en temas dark", () => {

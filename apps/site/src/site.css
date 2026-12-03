@@ -265,3 +265,6 @@ kbd { font: 600 .72rem var(--fx-font-mono); border: 1px solid var(--fx-line-stro
 .s-dock .fx-island__e { height: min(var(--h-open), calc(100dvh - 32px)); overflow-y: auto; overscroll-behavior: contain; }
 /* en la versión web a escala, la barra lateral mide lo mismo que la pantalla maquetada */
 .demo-scaled .fx-side { max-height: calc(100dvh / var(--k)); }
+
+/* la isla vive fuera del contenedor del tema en la demo: define su propia tipografía */
+.s-dock { font: 400 14px/1.4 var(--fx-font); -webkit-font-smoothing: antialiased; }
