@@ -11,7 +11,7 @@
     "dev": "npm run build:core && npm run dev -w @facet/site",
     "build": "npm run build:core && npm run build -w @facet/site",
     "test": "node --test \"packages/*/test/*.test.ts\"",
-    "e2e": "node e2e/audit.mjs && node e2e/chrome.mjs",
+    "e2e": "node e2e/audit.mjs && node e2e/chrome.mjs && node e2e/components.mjs",
     "typecheck": "tsc -p apps/site --noEmit"
   },
   "devDependencies": {

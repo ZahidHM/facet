@@ -1,7 +1,9 @@
+import { useEffect, useState } from "react";
 import { themes } from "@facet/core";
 import { Button, Theme } from "@facet/react";
 import { ArrowRight, Check, Copy, Monitor, Smartphone, Terminal } from "lucide-react";
 import { useCopy, useSite } from "../lib/site";
+import { Preview } from "../sections/Brand";
 import { Code } from "../sections/Shared";
 import { SCREENS, Thumb, demoHref, templates } from "../templates";
 import { Sample } from "./Themes";
@@ -31,11 +33,12 @@ function Hero() {
 function Worlds() {
   const { theme, setTheme } = useSite();
   return (
-    <section className="s-section" aria-labelledby="worlds">
-      <div className="s-wrap s-sec-head"><h2 id="worlds" className="fx-display s-h2">No son nueve paletas.</h2><p className="s-lead">Cada plantilla cambia el radio, el borde, la sombra, la tipografía y la velocidad. Debajo, el mismo bloque de interfaz en cada una.</p></div>
+    <section id="sec-worlds" className="s-section" aria-labelledby="worlds">
+      <div className="s-wrap s-sec-head"><h2 id="worlds" className="fx-display s-h2">No son nueve paletas.</h2><p className="s-lead">Cada plantilla cambia el radio, el borde, la sombra, la tipografía y la velocidad. Debajo, el mismo bloque de interfaz en cada una.</p>
+        <div className="s-jump" role="group" aria-label="Ir a una plantilla">{themes.map((t) => <button key={t.id} type="button" onClick={() => document.querySelector(`[data-world="${t.id}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" })}><Preview t={t} /><span>{t.name}</span></button>)}</div></div>
       <div className="s-worlds">
         {themes.map((t) => (
-          <Theme key={t.id} id={t.id} className="s-world">
+          <Theme key={t.id} id={t.id} className="s-world" data-world={t.id}>
             <div className="s-wrap s-world__in">
               <div className="s-world__name"><h3 className="fx-display">{t.name}</h3><p className="fx-muted">{t.tagline}</p>
                 <div className="s-world__act"><Button size="sm" variant={t.id === theme ? "soft" : "outline"} onClick={() => setTheme(t.id)} aria-pressed={t.id === theme}>{t.id === theme ? "En uso" : "Usar en el sitio"}</Button></div></div>
@@ -52,7 +55,7 @@ function Showcase() {
   const { theme } = useSite();
   const t = templates[0];
   return (
-    <section className="s-section s-wrap" aria-labelledby="apps">
+    <section id="sec-atlas" className="s-section s-wrap" aria-labelledby="apps">
       <div className="s-sec-head"><h2 id="apps" className="fx-display s-h2">Una aplicación real, no una captura.</h2><p className="s-lead">{t.desc}</p></div>
       <article className="s-app-row">
         <div className="s-app-row__txt">
@@ -70,7 +73,7 @@ function Showcase() {
 
 function Install() {
   return (
-    <section className="s-section s-wrap s-install" aria-labelledby="inst">
+    <section id="sec-install" className="s-section s-wrap s-install" aria-labelledby="inst">
       <div>
         <h2 id="inst" className="fx-display s-h2">Se instala como shadcn.</h2>
         <p className="s-lead">El código llega a tu repositorio y es tuyo. Sin runtime de estilos: el tema es CSS.</p>
@@ -85,4 +88,23 @@ function Install() {
   );
 }
 
-export function Landing() { return <><Hero /><Worlds /><Showcase /><Install /></>; }
+const SECTIONS = [["sec-worlds", "Plantillas"], ["sec-atlas", "Aplicación"], ["sec-install", "Instalación"]] as const;
+
+/** Navegación de la portada: barra adhesiva con la sección actual resaltada y salto suave (sin tocar el hash, que es del router). */
+function LandingNav() {
+  const [cur, setCur] = useState<string>(SECTIONS[0][0]);
+  useEffect(() => {
+    const io = new IntersectionObserver((es) => { const v = es.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]; if (v) setCur(v.target.id); }, { rootMargin: "-25% 0px -60% 0px" });
+    SECTIONS.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, []);
+  return (
+    <nav className="s-lnav" aria-label="En esta página">
+      <div className="s-wrap s-lnav__in">
+        {SECTIONS.map(([id, label]) => <button key={id} type="button" aria-current={cur === id ? "true" : undefined} onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })}>{label}</button>)}
+      </div>
+    </nav>
+  );
+}
+
+export function Landing() { return <><Hero /><LandingNav /><Worlds /><Showcase /><Install /></>; }

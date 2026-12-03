@@ -18,6 +18,7 @@ export function vars(t: Theme): Record<string, string> {
     "--fx-btn-shadow": x.btnShadow, "--fx-hover": x.hover, "--fx-lift": x.lift, "--fx-press": x.press,
     "--fx-bg-image": x.bgImage, "--fx-primary-bg": x.primaryBg, "--fx-primary-bd": x.primaryBd, "--fx-island-bg": x.islandBg,
     "--fx-ease": m.ease, "--fx-dur": m.dur,
+    "--fx-sw-w": s.sw?.w ?? "44px", "--fx-sw-h": s.sw?.h ?? "26px", "--fx-sw-off": s.sw?.off ?? "1",
   };
 }
 

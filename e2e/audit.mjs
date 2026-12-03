@@ -43,7 +43,9 @@ async function structural(page, kind, hash) {
     for (const el of document.querySelectorAll("button, a[href], input, select, textarea, [role=tab], [role=switch]")) {
       if (!visible(el) || el.closest(".s-antd")) continue;
       const r = el.getBoundingClientRect();
-      if (mobile && (r.height < 40 || r.width < 40) && el.type !== "checkbox" && el.type !== "radio" && !/^(A)$/.test(el.tagName)) out.small.push(`${el.tagName.toLowerCase()} "${(el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 22)}" ${Math.round(r.width)}x${Math.round(r.height)}`);
+      // el switch amplía su zona táctil con un pseudo-elemento (inset -11px -6px)
+      const hw = r.width + (el.classList.contains("fx-switch") ? 12 : 0), hh = r.height + (el.classList.contains("fx-switch") ? 22 : 0);
+      if (mobile && (hh < 40 || hw < 40) && el.type !== "checkbox" && el.type !== "radio" && !/^(A)$/.test(el.tagName)) out.small.push(`${el.tagName.toLowerCase()} "${(el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 22)}" ${Math.round(r.width)}x${Math.round(r.height)}`);
       const nm = (el.getAttribute("aria-label") || el.textContent || el.getAttribute("title") || el.labels?.[0]?.textContent || el.placeholder || "").trim();
       if (!nm) out.noname.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]}`);
     }
@@ -136,7 +138,7 @@ for (const kind of ["desktop", "mobile"]) {
     await go(page, "#/");
     await page.getByRole("button", { name: "Abrir menú" }).tap(); await sleep(400);
     (await page.locator(".s-sheet").count() ? ok : fail)("móvil menú abre");
-    await page.locator(".s-sheet a", { hasText: "Plantillas" }).tap(); await sleep(500);
+    await page.locator(".s-sheet__nav a").filter({ hasText: /^Plantillas/ }).tap(); await sleep(500);
     (await page.locator(".s-sheet").count() === 0 && page.url().endsWith("#/plantillas") ? ok : fail)("móvil menú navega y se cierra");
     await go(page, "#/demo/atlas/resumen/movil");
     for (const l of ["Clientes", "Componentes", "Ajustes", "Resumen"]) { await page.locator(".fx-tabbar").getByRole("button", { name: l }).tap(); await sleep(300); (page.url().includes("/" + l.toLowerCase() + "/") ? ok : fail)(`móvil tab «${l}»`); }

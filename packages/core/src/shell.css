@@ -26,9 +26,9 @@
 
 /* Táctil: objetivos ≥44px y campos de 16px (iOS no hace zoom al enfocar) */
 @media (pointer: coarse) {
-  .fx-btn, .fx-input, .fx-select, .fx-switch, .fx-tab, .fx-nav { min-height: 44px; }
+  .fx-btn, .fx-input, .fx-select, .fx-tab, .fx-nav { min-height: 44px; }
   .fx-btn--sm { min-height: 40px; } .fx-btn--icon { min-width: 44px; } .fx-input, .fx-select, .fx-textarea { font-size: 16px; }
-  .fx-check input { width: 22px; height: 22px; } .fx-range { min-height: 44px; } .fx-pager button { min-width: 44px; min-height: 44px; }
+  .fx-check input { width: 24px; height: 24px; } .fx-check input::after { width: 14px; height: 14px; } .fx-range { min-height: 44px; } .fx-pager button { min-width: 40px; min-height: 44px; }
 }
 @media (hover: none) { .fx-btn:hover:not(:disabled) { filter: none; transform: none; } }
 @media (pointer: coarse) { .fx-root { font-size: max(var(--fx-fs), 15px); } }

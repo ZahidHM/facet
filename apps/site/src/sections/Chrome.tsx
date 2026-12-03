@@ -1,20 +1,28 @@
 import { useEffect, useRef, useState } from "react";
 import { themes, themeById } from "@facet/core";
 import { Button, Island } from "@facet/react";
-import { ArrowRight, ArrowUp, Check, ChevronDown, Copy, LogOut, Menu, Monitor, Palette, Search, Smartphone, X } from "lucide-react";
+import { ArrowRight, ArrowUp, Blocks, Check, ChevronDown, ChevronRight, Copy, Layers, LayoutTemplate, LogOut, Menu, Monitor, Palette, Search, Smartphone, Terminal, X } from "lucide-react";
 import { GROUPS, demos } from "../lib/demos";
 import { useCopy, useNarrow, useRoute, useSite } from "../lib/site";
 import { SCREENS, demoHref, templates } from "../templates";
+import { Mark, Preview } from "./Brand";
 import { SearchPalette } from "./Search";
 
 const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 const groupFirst = (g: string) => demos.find((d) => d.group === g)?.id ?? "";
 const T = templates[0];
+const SHEET = [
+  ["#/componentes", "Componentes", `${demos.length} demos en vivo`, Blocks],
+  ["#/plantillas", "Plantillas", "Atlas · web y móvil", LayoutTemplate],
+  ["#/temas", "Temas", `${themes.length} plantillas de diseño`, Palette],
+  ["#/frameworks", "Frameworks", "React, Ant Design, shadcn", Layers],
+  ["#/instalar", "Instalación", "CLI y tokens CSS", Terminal],
+] as const;
 
 export function Logo({ tag }: { tag?: boolean }) {
   return (
     <a href="#/" className="s-logo" aria-label="Facet, inicio">
-      <span className="s-mark" aria-hidden />Facet{tag && <small>v0.1</small>}
+      <Mark />Facet{tag && <small>v0.1</small>}
     </a>
   );
 }
@@ -25,7 +33,7 @@ function ThemeSwatches({ onPick }: { onPick?: () => void }) {
     <div className="s-sw" role="group" aria-label="Plantillas">
       {themes.map((t) => (
         <button key={t.id} type="button" aria-pressed={t.id === theme} onClick={() => { setTheme(t.id); onPick?.(); }} title={t.name}>
-          <i style={{ background: `linear-gradient(135deg, ${t.color.accent} 50%, ${t.color.bg} 50%)` }} /><span>{t.name}</span>
+          <Preview t={t} /><span>{t.name}</span>
         </button>
       ))}
     </div>
@@ -93,9 +101,14 @@ export function Nav({ page }: { page: string }) {
       {menu && (
         <div className="s-sheet" role="dialog" aria-label="Menú">
           <button type="button" className="s-find s-find--sheet" onClick={() => { setMenu(false); setFind(true); }}><Search size={16} aria-hidden /><span>Buscar componentes, temas…</span></button>
-          <Explore close={closeAll} />
-          <nav className="s-sheet__links" aria-label="Más"><a href="#/frameworks">Frameworks <ArrowRight size={18} aria-hidden /></a><a href="#/instalar">Instalación <ArrowRight size={18} aria-hidden /></a></nav>
-          <div className="s-sheet__cta"><a href={demoHref("resumen", "movil")}><Button size="lg" block><Smartphone size={17} /> Demo móvil</Button></a><a href={demoHref("resumen", "web")}><Button size="lg" block variant="outline"><Monitor size={17} /> Demo web</Button></a></div>
+          <nav className="s-sheet__nav" aria-label="Secciones">
+            {SHEET.map(([href, title, sub, Icon]) => (
+              <a key={href} href={href} aria-current={page === href.slice(2) ? "page" : undefined}><Icon size={20} aria-hidden /><span><b>{title}</b><small>{sub}</small></span><ChevronRight size={18} aria-hidden /></a>
+            ))}
+          </nav>
+          <section className="s-sheet__sec" aria-labelledby="sh-demo"><h2 id="sh-demo">Demo en vivo</h2>
+            <div className="s-sheet__cta"><a href={demoHref("resumen", "web")}><Button block variant="outline"><Monitor size={16} /> Web</Button></a><a href={demoHref("resumen", "movil")}><Button block><Smartphone size={16} /> Móvil</Button></a></div></section>
+          <section className="s-sheet__sec" aria-labelledby="sh-theme"><h2 id="sh-theme">Probar plantilla</h2><ThemeSwatches onPick={closeAll} /></section>
         </div>
       )}
       <SearchPalette open={find} onClose={() => setFind(false)} />
