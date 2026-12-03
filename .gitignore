@@ -4,3 +4,5 @@ dist
 packages/core/dist
 packages/cli/registry.json
 .shots
+
+shots

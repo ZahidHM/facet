@@ -28,16 +28,21 @@ const SIZE = { web: [1280, 800], phone: [390, 844] } as const;
 export function Thumb({ section, theme, device = "web" }: { section: string; theme: string; device?: "web" | "phone" }) {
   const box = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(0.3);
+  const [seen, setSeen] = useState(false);
   const [w, h] = SIZE[device];
   useEffect(() => {
     const el = box.current; if (!el) return;
     const ro = new ResizeObserver(([e]) => setK(e.contentRect.width / w));
-    ro.observe(el); return () => ro.disconnect();
+    ro.observe(el);
+    // renderiza la pantalla solo al acercarse al viewport: la portada tiene 8 réplicas de Atlas y en un teléfono pesan
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setSeen(true), io.disconnect()), { rootMargin: "400px" });
+    io.observe(el);
+    return () => { ro.disconnect(); io.disconnect(); };
   }, [w]);
   return (
     <div ref={box} className={`t-thumb t-thumb--${device}`} style={{ aspectRatio: `${w} / ${h}` }} aria-hidden>
       <div style={{ position: "absolute", top: 0, left: 0, width: w, height: h, transform: `scale(${k})`, transformOrigin: "0 0" }} inert>
-        <Screen section={section} theme={theme} height={h} />
+        {seen ? <Screen section={section} theme={theme} height={h} /> : <div className="t-thumb__ph" style={{ height: h }} />}
       </div>
     </div>
   );

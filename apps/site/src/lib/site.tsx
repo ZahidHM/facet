@@ -23,7 +23,13 @@ export function useRoute() {
 
 export function useCopy() {
   const [done, set] = useState<string | null>(null);
-  return { done, copy: async (text: string, id = text) => { try { await navigator.clipboard.writeText(text); set(id); setTimeout(() => set(null), 1600); } catch { /* portapapeles bloqueado */ } } };
+  return { done, copy: async (text: string, id = text) => {
+    // navigator.clipboard solo existe en HTTPS/localhost: al probar por IP en el teléfono hace falta el método clásico
+    let done = false;
+    try { await navigator.clipboard.writeText(text); done = true; } catch { /* sigue con el respaldo */ }
+    if (!done) { const t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;opacity:0"; document.body.append(t); t.select(); try { done = document.execCommand("copy"); } catch { /* sin permiso */ } t.remove(); }
+    if (done) { set(id); setTimeout(() => set(null), 1600); }
+  } };
 }
 
 /** true cuando el viewport es de teléfono; ahí la demo se muestra a pantalla completa, sin marco. */

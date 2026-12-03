@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { themes, themeById } from "@facet/core";
 import { Button, Island } from "@facet/react";
 import { ArrowLeft, Menu, X } from "lucide-react";
-import { useRoute, useSite } from "../lib/site";
+import { useNarrow, useRoute, useSite } from "../lib/site";
 import { templates } from "../templates";
 
 export const LINKS = [["componentes", "Componentes"], ["plantillas", "Plantillas"], ["temas", "Temas"], ["frameworks", "Frameworks"], ["instalar", "Instalación"]] as const;
@@ -42,14 +42,15 @@ export function Dock() {
   const { theme, setTheme } = useSite();
   const { page, parts } = useRoute();
   const [open, setOpen] = useState(false);
-  const inDemo = page === "demo";
+  const inDemo = page === "demo", narrow = useNarrow();
+  const coarse = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches;
   const section = parts[1] || "resumen", device = parts[2] === "movil" ? "movil" : "web";
   const cur = themeById(theme);
   const go = (s: string, d: string) => { location.hash = `#/demo/${s}/${d}`; };
   useEffect(() => setOpen(false), [page]);
   return (
-    <div className="s-dock" data-pos={inDemo ? "top" : "bottom"}>
-      <Island open={open} onOpenChange={setOpen} width={inDemo ? 470 : 400} height={inDemo ? 292 : 212} label="Cambiar plantilla"
+    <div className="s-dock" data-pos={inDemo && !narrow ? "top" : "bottom"} data-demo={inDemo}>
+      <Island open={open} onOpenChange={setOpen} width={inDemo ? 470 : 400} height={coarse ? (inDemo ? 332 : 224) : inDemo ? 280 : 184} label="Cambiar plantilla"
         compact={
           <span className="s-dock__c"><i className="s-dock__dot" style={{ background: cur.color.accent }} /><b>{cur.name}</b>{inDemo && <span>{device === "movil" ? "Móvil" : "Web"}</span>}</span>
         }
@@ -59,8 +60,8 @@ export function Dock() {
             <div className="s-dock__grid" role="group" aria-label="Plantillas">
               {themes.map((t) => (
                 <button key={t.id} type="button" aria-pressed={t.id === theme} onClick={() => setTheme(t.id)}
-                  style={{ background: t.color.bg, color: t.color.fg, fontFamily: t.font.display, fontWeight: t.font.displayWeight, borderRadius: t.shape.rCtl, borderColor: t.color.lineStrong }}>
-                  <i style={{ background: t.color.accent, borderRadius: t.shape.rPill }} />{t.name}
+                  style={{ background: t.color.bg, color: t.color.fg, fontFamily: t.font.display, fontWeight: t.font.displayWeight, borderColor: t.color.lineStrong }}>
+                  <i style={{ background: t.color.accent }} />{t.name}
                 </button>
               ))}
             </div>

@@ -64,7 +64,7 @@
 .fx-switch:disabled { opacity: .5; cursor: not-allowed; }
 
 /* ── Badge / Avatar ── */
-.fx-badge { --_c: var(--fx-muted); display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: var(--fx-r-pill); font-size: .78em; font-weight: 600; text-transform: var(--fx-label-case); letter-spacing: var(--fx-btn-tracking); color: var(--_c); background: color-mix(in oklab, var(--_c) 14%, transparent); border: var(--fx-bw) solid color-mix(in oklab, var(--_c) 28%, transparent); white-space: nowrap; }
+.fx-badge { --_c: var(--fx-muted); display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: min(var(--fx-r-ctl), 11px); font-size: .78em; font-weight: 600; text-transform: var(--fx-label-case); letter-spacing: var(--fx-btn-tracking); color: var(--_c); background: color-mix(in oklab, var(--_c) 14%, transparent); border: var(--fx-bw) solid color-mix(in oklab, var(--_c) 28%, transparent); white-space: nowrap; }
 .fx-badge--accent { --_c: var(--fx-accent); } .fx-badge--ok { --_c: var(--fx-ok); } .fx-badge--warn { --_c: var(--fx-warn); } .fx-badge--bad { --_c: var(--fx-bad); }
 .fx-badge--solid { background: var(--_c); color: var(--fx-bg); border-color: transparent; } .fx-badge--outline { background: transparent; }
 .fx-badge__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
@@ -129,16 +129,17 @@
 .fx-chart { display: block; width: 100%; overflow: visible; } .fx-chart text { fill: var(--fx-muted); font: 11px var(--fx-font); }
 .fx-chart .fx-grid { stroke: var(--fx-line); stroke-width: 1; }
 
-/* ── Island (isla dinámica) ── */
-.fx-island { --w: 148px; --h: 40px; position: relative; width: var(--w); height: var(--h); margin-inline: auto; background: var(--fx-island-bg); color: #fff; border-radius: var(--fx-r-pill); border: 1px solid color-mix(in oklab, #fff 16%, transparent); overflow: hidden; isolation: isolate;
-  box-shadow: 0 1px 0 color-mix(in oklab, #fff 18%, transparent) inset, 0 2px 6px rgba(0, 0, 0, .28), 0 18px 40px -10px rgba(0, 0, 0, .45);
-  transition: width .55s cubic-bezier(.34, 1.4, .5, 1), height .55s cubic-bezier(.34, 1.4, .5, 1), border-radius .55s var(--fx-ease), transform .2s var(--fx-ease); }
-.fx-island:not([data-open="true"]):active { transform: scale(.96); }
-.fx-island[data-open="true"] { width: min(var(--w-open, 340px), calc(100vw - 24px)); height: var(--h-open, 124px); border-radius: min(var(--fx-r-card), 32px); }
-.fx-island__c, .fx-island__e { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 16px; transition: opacity .22s, transform .45s var(--fx-ease), filter .3s; }
+/* ── Island (isla dinámica) ──
+   Un solo tipo de movimiento: tamaño con ease-out expo (~260ms) y contenido que solo hace fundido. Sin resortes, blur ni escalas. */
+.fx-island { --w: 148px; --h: 40px; --_e: cubic-bezier(.2, .8, .2, 1); position: relative; width: var(--w); height: var(--h); margin-inline: auto; background: var(--fx-island-bg); color: #fff; border-radius: var(--fx-r-pill); border: 1px solid color-mix(in oklab, #fff 14%, transparent); overflow: hidden; contain: layout style; will-change: width, height;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .25), 0 14px 32px -10px rgba(0, 0, 0, .4);
+  transition: width .26s var(--_e), height .26s var(--_e), border-radius .26s var(--_e); }
+.fx-island[data-open="true"] { width: min(var(--w-open, 340px), calc(100vw - 24px)); height: var(--h-open, 124px); border-radius: min(var(--fx-r-card), 28px); }
+.fx-island__c, .fx-island__e { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 16px; transition: opacity .12s linear; }
 .fx-island__c { width: 100%; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }
-.fx-island__e { opacity: 0; transform: scale(.94) translateY(6px); filter: blur(6px); pointer-events: none; padding: 14px 16px; align-items: stretch; }
-.fx-island[data-open="true"] .fx-island__e { opacity: 1; transform: none; filter: none; pointer-events: auto; transition-delay: .1s; }
-.fx-island[data-open="true"] .fx-island__c { opacity: 0; transform: scale(1.06); filter: blur(4px); pointer-events: none; }
+.fx-island__e { inset: auto; top: 0; left: 0; width: min(var(--w-open, 340px), calc(100vw - 24px)); height: var(--h-open, 124px); box-sizing: border-box; opacity: 0; pointer-events: none; padding: 14px 16px; align-items: stretch; } /* tamaño fijo: durante la animación solo cambia el recorte, no se re-maqueta el contenido */
+.fx-island[data-open="true"] .fx-island__e { opacity: 1; pointer-events: auto; transition-delay: .08s; }
+.fx-island[data-open="true"] .fx-island__c { opacity: 0; pointer-events: none; }
+@media (pointer: coarse) { .fx-island { --h: 44px; } }
 
 @media (prefers-reduced-motion: reduce) { .fx-root *, .fx-root *::before, .fx-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

@@ -2,16 +2,21 @@
   "name": "facet",
   "private": true,
   "version": "0.1.0",
-  "workspaces": ["packages/*", "apps/*"],
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "build:core": "node packages/core/scripts/build.ts && node packages/cli/scripts/build-registry.ts",
     "dev": "npm run build:core && npm run dev -w @facet/site",
     "build": "npm run build:core && npm run build -w @facet/site",
     "test": "node --test \"packages/*/test/*.test.ts\"",
+    "e2e": "node e2e/audit.mjs",
     "typecheck": "tsc -p apps/site --noEmit"
   },
   "devDependencies": {
-    "typescript": "^5.9.0",
-    "@types/node": "^22.0.0"
+    "@types/node": "^22.0.0",
+    "playwright-core": "^1.65.2",
+    "typescript": "^5.9.0"
   }
 }
