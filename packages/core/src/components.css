@@ -155,11 +155,37 @@
   box-shadow: 0 2px 6px rgba(0, 0, 0, .25), 0 14px 32px -10px rgba(0, 0, 0, .4);
   transition: width .26s var(--_e), height .26s var(--_e), border-radius .26s var(--_e); }
 .fx-island[data-open="true"] { width: min(var(--w-open, 340px), calc(100vw - 24px)); height: var(--h-open, 124px); border-radius: min(var(--fx-r-card), 28px); }
-.fx-island__c, .fx-island__e { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 16px; transition: opacity .12s linear; }
-.fx-island__c { width: 100%; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }
-.fx-island__e { inset: auto; top: 0; left: 0; width: min(var(--w-open, 340px), calc(100vw - 24px)); height: var(--h-open, 124px); box-sizing: border-box; opacity: 0; pointer-events: none; padding: 14px 16px; align-items: flex-start; } .fx-island__in { width: 100%; min-width: 0; } /* tamaño fijo: durante la animación solo cambia el recorte, no se re-maqueta el contenido */
+.fx-island__c, .fx-island__e { position: absolute; inset: 0; display: flex; align-items: center; transition: opacity .12s linear; }
+.fx-island__c { width: 100%; }
+.fx-island__main { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.fx-island__act { align-self: stretch; display: flex; align-items: center; border-left: 1px solid color-mix(in oklab, #fff 16%, transparent); }
+.fx-island__e { padding-inline: 16px; inset: auto; top: 0; left: 0; width: min(var(--w-open, 340px), calc(100vw - 24px)); height: var(--h-open, 124px); box-sizing: border-box; opacity: 0; pointer-events: none; padding: 14px 16px; align-items: flex-start; } .fx-island__in { width: 100%; min-width: 0; } /* tamaño fijo: durante la animación solo cambia el recorte, no se re-maqueta el contenido */
 .fx-island[data-open="true"] .fx-island__e { opacity: 1; pointer-events: auto; transition-delay: .08s; }
 .fx-island[data-open="true"] .fx-island__c { opacity: 0; pointer-events: none; }
+.fx-island { touch-action: none; }
 @media (pointer: coarse) { .fx-island { --h: 44px; } }
 
 @media (prefers-reduced-motion: reduce) { .fx-root *, .fx-root *::before, .fx-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* Barras de desplazamiento: finas y con el color del tema, no las nativas del sistema */
+.fx-root, .fx-root * { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--fx-fg) 30%, transparent) transparent; }
+.fx-root *::-webkit-scrollbar { width: 10px; height: 10px; } .fx-root *::-webkit-scrollbar-track, .fx-root *::-webkit-scrollbar-corner { background: transparent; }
+.fx-root *::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--fx-fg) 30%, transparent); background-clip: content-box; border: 3px solid transparent; border-radius: 10px; }
+.fx-root *::-webkit-scrollbar-thumb:hover { background: color-mix(in oklab, var(--fx-fg) 50%, transparent); background-clip: content-box; }
+
+/* Tabla responsive: en contenedores estrechos cada fila se apila como una ficha (sin scroll horizontal) */
+.fx-table-wrap { container-type: inline-size; }
+@container (max-width: 520px) {
+  .fx-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .fx-table, .fx-table tbody, .fx-table tr, .fx-table td { display: block; width: 100%; }
+  .fx-table tr { padding: 10px var(--fx-pad); border-bottom: var(--fx-bw) solid var(--fx-line); } .fx-table tr:last-child { border-bottom: 0; }
+  .fx-table td { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 5px 0; border: 0; text-align: right; }
+  .fx-table td::before { content: attr(data-label); color: var(--fx-muted); font-size: .8em; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; text-align: left; }
+  .fx-table td:not([data-label])::before { content: none; } .fx-table .fx-num { text-align: right; }
+}
+
+/* Dentro de una tarjeta de acento, lo que normalmente usa el acento pasa a usar su color de texto (acento sobre acento no se ve) */
+.fx-card--accent { --fx-accent: var(--fx-accent-fg); }
+.fx-card--accent .fx-badge { --_c: var(--fx-accent-fg); }
+.fx-card--accent .fx-btn--outline { --_fg: var(--fx-accent-fg); --_bd: color-mix(in oklab, var(--fx-accent-fg) 55%, transparent); }
+.fx-card--accent :focus-visible { outline-color: var(--fx-accent-fg); }

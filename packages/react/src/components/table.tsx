@@ -7,7 +7,7 @@ export function Table<T>({ columns, rows, rowKey }: { columns: Column<T>[]; rows
     <div className="fx-table-wrap">
       <table className="fx-table">
         <thead><tr>{columns.map((c) => <th key={c.key} className={cx(c.num && "fx-num")}>{c.header}</th>)}</tr></thead>
-        <tbody>{rows.map((r) => <tr key={rowKey(r)}>{columns.map((c) => <td key={c.key} className={cx(c.num && "fx-num")}>{c.render ? c.render(r) : String((r as Record<string, unknown>)[c.key] ?? "")}</td>)}</tr>)}</tbody>
+        <tbody>{rows.map((r) => <tr key={rowKey(r)}>{columns.map((c) => <td key={c.key} data-label={typeof c.header === "string" ? c.header : undefined} className={cx(c.num && "fx-num")}>{c.render ? c.render(r) : String((r as Record<string, unknown>)[c.key] ?? "")}</td>)}</tr>)}</tbody>
       </table>
     </div>
   );

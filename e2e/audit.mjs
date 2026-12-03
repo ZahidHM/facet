@@ -72,11 +72,11 @@ for (const kind of ["desktop", "mobile"]) {
   await go(page, "#/");
   const cdp = await page.context().newCDPSession(page);
   if (kind === "mobile") await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 }); // teléfono de gama media
-  const island = page.locator(".fx-island__c").first();
+  const island = page.locator(".fx-island__main").first();
   // tiempo real hasta que la isla alcanza su tamaño final + cuadros perdidos durante la apertura
   await page.evaluate(() => { window.__f = []; let last = performance.now(); const t = (n) => { window.__f.push(n - last); last = n; window.__raf = requestAnimationFrame(t); }; window.__raf = requestAnimationFrame(t); });
   // se mide dentro de la página (clic → fin de la animación): medir desde Node añade latencia de CDP, sobre todo con CPU limitada
-  const ms = Math.round(await page.evaluate(() => new Promise((res) => { const i = document.querySelector(".fx-island"), t0 = performance.now(); i.querySelector(".fx-island__c").click(); const tick = () => (i.getAnimations({ subtree: true }).some((x) => x.playState === "running") || performance.now() - t0 < 30) ? requestAnimationFrame(tick) : res(performance.now() - t0); requestAnimationFrame(tick); })));
+  const ms = Math.round(await page.evaluate(() => new Promise((res) => { const i = document.querySelector(".fx-island"), t0 = performance.now(); i.querySelector(".fx-island__main").click(); const tick = () => (i.getAnimations({ subtree: true }).some((x) => x.playState === "running") || performance.now() - t0 < 30) ? requestAnimationFrame(tick) : res(performance.now() - t0); requestAnimationFrame(tick); })));
   const frames = await page.evaluate(() => { cancelAnimationFrame(window.__raf); const f = window.__f; return { n: f.length, max: Math.max(...f), slow: f.filter((x) => x > 34).length }; });
   (ms > 450 ? fail : ok)(`${kind}${kind === "mobile" ? " (CPU 4×)" : ""} apertura de la isla: ${ms} ms (objetivo ≤ 450; la animación dura 260) · cuadros >34ms: ${frames.slow}/${frames.n}, peor ${Math.round(frames.max)}ms`);
   const chips = await page.evaluate(() => [...document.querySelectorAll(".s-dock__grid button, .s-dock__row button")].map((b) => { const s = getComputedStyle(b); return `${s.borderTopLeftRadius}/${Math.round(b.getBoundingClientRect().height)}`; }));
@@ -107,7 +107,7 @@ for (const kind of ["desktop", "mobile"]) {
     await page.locator("#modal").scrollIntoViewIfNeeded(); await page.locator("#modal").getByRole("button", { name: "Abrir modal" }).click(); await sleep(400);
     (await page.locator("dialog[open]").count() ? ok : fail)("desktop Modal abre"); await page.keyboard.press("Escape"); await sleep(300);
     (await page.locator("dialog[open]").count() === 0 ? ok : fail)("desktop Modal cierra con Esc");
-    await page.locator("#island .fx-island__c").click(); await sleep(700);
+    await page.locator("#island .fx-island__main").click(); await sleep(700);
     (await page.locator("#island .fx-island").getAttribute("data-open") === "true" ? ok : fail)("desktop Island (demo del componente) abre");
     await page.screenshot({ path: `${OUT}desktop-componentes-island.png` });
 
@@ -118,16 +118,16 @@ for (const kind of ["desktop", "mobile"]) {
       (page.url().includes(`/${hash}/`) ? ok : fail)(`desktop navegación lateral → ${hash} (${page.url().split("#")[1]})`);
     }
     await page.locator(".fx-side").getByRole("button", { name: "Clientes" }).click(); await sleep(300);
-    await page.getByLabel("Buscar clientes").fill("sofía"); await sleep(200);
+    await page.getByLabel("Buscar clientes").last().fill("sofía"); await sleep(200);
     const rows = await page.locator(".fx-table tbody tr").count();
     (rows === 1 ? ok : fail)(`desktop búsqueda «sofía» deja ${rows} fila(s)`);
-    await page.getByLabel("Buscar clientes").fill("zzz"); await sleep(200);
+    await page.getByLabel("Buscar clientes").last().fill("zzz"); await sleep(200);
     (await page.getByText("Ningún cliente coincide").count() ? ok : fail)("desktop estado vacío de la tabla");
-    await page.getByLabel("Buscar clientes").fill("");
+    await page.getByLabel("Buscar clientes").last().fill("");
     await page.getByRole("button", { name: "Nuevo cliente" }).first().click(); await sleep(400);
     (await page.locator("dialog[open]").count() ? ok : fail)("desktop modal «Nuevo cliente»"); await page.keyboard.press("Escape"); await sleep(300);
     await page.locator(".fx-side").getByRole("button", { name: "Salir" }).click(); await sleep(400);
-    await page.getByRole("button", { name: "Entrar al panel" }).click(); await sleep(400);
+    await page.getByLabel("Correo").fill("zoe@empresa.com"); await page.getByLabel("Contraseña").fill("secreto123"); await page.getByRole("button", { name: "Entrar al panel" }).click(); await sleep(400);
     (page.url().includes("/resumen/") ? ok : fail)("desktop Acceso → Entrar al panel lleva a Resumen");
     await page.locator(".s-dock").getByRole("button").first().click(); await sleep(500);
     await page.getByRole("button", { name: "Móvil", exact: true }).click(); await sleep(900);
@@ -141,7 +141,7 @@ for (const kind of ["desktop", "mobile"]) {
     await page.locator(".s-sheet__nav a").filter({ hasText: /^Plantillas/ }).tap(); await sleep(500);
     (await page.locator(".s-sheet").count() === 0 && page.url().endsWith("#/plantillas") ? ok : fail)("móvil menú navega y se cierra");
     await go(page, "#/demo/atlas/resumen/movil");
-    for (const l of ["Clientes", "Componentes", "Ajustes", "Resumen"]) { await page.locator(".fx-tabbar").getByRole("button", { name: l }).tap(); await sleep(300); (page.url().includes("/" + l.toLowerCase() + "/") ? ok : fail)(`móvil tab «${l}»`); }
+    for (const l of ["Clientes", "Analítica", "Facturación", "Resumen"]) { await page.locator(".fx-tabbar").getByRole("button", { name: l }).tap(); await sleep(300); (page.url().includes("/" + l.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase() + "/") ? ok : fail)(`móvil tab «${l}»`); }
     await go(page, "#/demo/atlas/componentes/movil");
     const hit = await page.evaluate(() => { const a = document.querySelector(".fx-island").getBoundingClientRect(), b = document.querySelector(".fx-top h1").getBoundingClientRect(), t = document.querySelector(".fx-tabbar").getBoundingClientRect(); return { overTitle: !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom), overTabbar: a.bottom > t.top + 1 }; });
     (!hit.overTitle ? ok : fail)("móvil la isla no tapa el título de la demo"); (!hit.overTabbar ? ok : fail)("móvil la isla no tapa la barra de pestañas");

@@ -82,8 +82,8 @@ await page.locator(".s-sheet .s-find").tap(); await sleep(400);
 check(await page.locator("dialog.s-pal[open]").count() === 1, "móvil: buscar desde la hoja");
 await page.keyboard.press("Escape"); await sleep(200);
 await go(page, "#/plantillas");
-check(await page.locator(".s-tpl").count() === 1, "Plantillas: UNA tarjeta por plantilla");
-check(await page.locator(".s-tpl__screens li").count() === 5, "…con sus 5 pantallas dentro");
+check(await page.locator(".s-tpl").count() === 5, "Plantillas: una tarjeta por plantilla (5)");
+check(await page.locator(".s-tpl").first().locator(".s-tpl__screens li").count() === 7, "…Atlas con sus 7 pantallas dentro");
 await page.screenshot({ path: OUT + "m-plantillas.png", fullPage: true });
 // versión web en el teléfono
 await go(page, "#/demo/atlas/resumen/web");
@@ -108,7 +108,7 @@ for (const hash of ["#/", "#/componentes", "#/plantillas", "#/temas", "#/framewo
 console.log("══ ISLA: nada se corta a 320/360/390/430 (demo y sitio) ══");
 for (const w of [320, 360, 390, 430]) for (const hash of ["#/", "#/demo/atlas/clientes/movil"]) {
   page = await open({ viewport: { width: w, height: 760 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-  await go(page, hash); await page.locator(".fx-island__c").tap(); await sleep(700);
+  await go(page, hash); await page.locator(".fx-island__main").tap(); await sleep(700);
   const r = await page.evaluate(() => {
     const i = document.querySelector(".fx-island").getBoundingClientRect(), bad = [];
     for (const el of document.querySelectorAll(".s-dock__e *")) {

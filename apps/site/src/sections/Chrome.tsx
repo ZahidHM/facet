@@ -4,16 +4,15 @@ import { Button, Island } from "@facet/react";
 import { ArrowRight, ArrowUp, Blocks, Check, ChevronDown, ChevronRight, Copy, Layers, LayoutTemplate, LogOut, Menu, Monitor, Palette, Search, Smartphone, Terminal, X } from "lucide-react";
 import { GROUPS, demos } from "../lib/demos";
 import { useCopy, useNarrow, useRoute, useSite } from "../lib/site";
-import { SCREENS, demoHref, templates } from "../templates";
+import { demoHref, templates } from "../templates";
 import { Mark, Preview } from "./Brand";
 import { SearchPalette } from "./Search";
 
 const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 const groupFirst = (g: string) => demos.find((d) => d.group === g)?.id ?? "";
-const T = templates[0];
 const SHEET = [
   ["#/componentes", "Componentes", `${demos.length} demos en vivo`, Blocks],
-  ["#/plantillas", "Plantillas", "Atlas · web y móvil", LayoutTemplate],
+  ["#/plantillas", "Plantillas", `${templates.length} aplicaciones · web y móvil`, LayoutTemplate],
   ["#/temas", "Temas", `${themes.length} plantillas de diseño`, Palette],
   ["#/frameworks", "Frameworks", "React, Ant Design, shadcn", Layers],
   ["#/instalar", "Instalación", "CLI y tokens CSS", Terminal],
@@ -51,9 +50,7 @@ function Explore({ close }: { close: () => void }) {
       </section>
       <section aria-labelledby="ex-t">
         <h2 id="ex-t"><a href="#/plantillas" onClick={close}>Plantillas <span>{templates.length}</span></a></h2>
-        <p className="s-explore__t"><b>{T.name}</b><span>{T.kind}</span></p>
-        <div className="s-explore__act"><a href={demoHref("resumen", "web")} onClick={close}><Monitor size={14} aria-hidden /> Web</a><a href={demoHref("resumen", "movil")} onClick={close}><Smartphone size={14} aria-hidden /> Móvil</a></div>
-        <ul>{SCREENS.map((s) => <li key={s.id}><a href={demoHref(s.id, "web")} onClick={close}><s.Icon size={14} aria-hidden />{s.name}</a></li>)}</ul>
+        <ul>{templates.map((t) => { const Icon = t.screens[0].Icon; return <li key={t.id}><a href={demoHref(t.thumb.web, "web", t.id)} onClick={close}><Icon size={14} aria-hidden />{t.name}<span>{t.kind}</span></a></li>; })}</ul>
       </section>
       <section aria-labelledby="ex-p">
         <h2 id="ex-p"><a href="#/temas" onClick={close}>Temas <span>{themes.length}</span></a></h2>
@@ -113,53 +110,6 @@ export function Nav({ page }: { page: string }) {
       )}
       <SearchPalette open={find} onClose={() => setFind(false)} />
     </header>
-  );
-}
-
-/** Isla dinámica: control central de plantilla. Abajo en el sitio; arriba en la demo de escritorio; sobre la barra de pestañas en la demo móvil. */
-export function Dock() {
-  const { theme, setTheme } = useSite();
-  const { page, parts } = useRoute();
-  const [open, setOpen] = useState(false);
-  const narrow = useNarrow();
-  const inDemo = page === "demo";
-  const section = SCREENS.some((s) => s.id === parts[2]) ? parts[2] : "resumen", device = parts[3] === "movil" ? "movil" : "web";
-  const cur = themeById(theme);
-  const go = (s: string, d: "web" | "movil") => { location.hash = demoHref(s, d); };
-  useEffect(() => setOpen(false), [page]);
-  const Dev = device === "movil" ? Smartphone : Monitor;
-  return (
-    <div className="s-dock" data-pos={inDemo && !narrow ? "top" : "bottom"} data-demo={inDemo}>
-      <Island open={open} onOpenChange={setOpen} width={420} height="auto" compactWidth={inDemo ? 172 : 150} label="Cambiar plantilla"
-        compact={<span className="s-dock__c"><Palette size={15} aria-hidden /><b>{cur.name}</b>{inDemo && <Dev size={15} aria-label={device === "movil" ? "Versión móvil" : "Versión web"} role="img" />}</span>}
-        expanded={
-          <div className="s-dock__e">
-            <div className="s-dock__head"><span><Palette size={14} aria-hidden /> Plantilla <b>{cur.name}</b></span><button type="button" onClick={() => setOpen(false)} aria-label="Cerrar"><X size={16} /></button></div>
-            <div className="s-dock__grid" role="group" aria-label="Plantillas">
-              {themes.map((t) => (
-                <button key={t.id} type="button" aria-pressed={t.id === theme} onClick={() => setTheme(t.id)}
-                  style={{ background: t.color.bg, color: t.color.fg, fontFamily: t.font.display, fontWeight: t.font.displayWeight, borderColor: t.color.lineStrong }}>
-                  <i style={{ background: t.color.accent }} /><span>{t.name}</span>
-                </button>
-              ))}
-            </div>
-            {inDemo && (
-              <>
-                <div className="s-dock__row" role="group" aria-label="Versión">
-                  <div className="s-dock__seg">
-                    <button type="button" aria-pressed={device === "web"} onClick={() => go(section, "web")}><Monitor size={15} aria-hidden /> Web</button>
-                    <button type="button" aria-pressed={device === "movil"} onClick={() => go(section, "movil")}><Smartphone size={15} aria-hidden /> Móvil</button>
-                  </div>
-                  <a className="s-dock__out" href="#/plantillas" aria-label="Salir de la demo" title="Salir de la demo"><LogOut size={15} aria-hidden /><span>Salir</span></a>
-                </div>
-                <div className="s-dock__row s-dock__row--scroll" role="group" aria-label={`Pantallas de ${T.name}`}>
-                  {SCREENS.map((s) => <button key={s.id} type="button" aria-pressed={section === s.id} onClick={() => go(s.id, device)}><s.Icon size={14} aria-hidden />{s.name}</button>)}
-                </div>
-              </>
-            )}
-          </div>
-        } />
-    </div>
   );
 }
 

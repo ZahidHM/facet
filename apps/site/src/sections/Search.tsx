@@ -3,7 +3,7 @@ import { themes } from "@facet/core";
 import { Blocks, CornerDownLeft, FileText, LayoutTemplate, Monitor, Palette, Search, Smartphone, type LucideIcon } from "lucide-react";
 import { demos } from "../lib/demos";
 import { useSite } from "../lib/site";
-import { SCREENS, demoHref } from "../templates";
+import { allScreens, demoHref } from "../templates";
 
 type Item = { id: string; group: string; label: string; hint?: string; Icon: LucideIcon; run: () => void };
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -16,9 +16,9 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
   const [q, setQ] = useState(""), [cur, setCur] = useState(0);
   const items = useMemo<Item[]>(() => [
     ...[["componentes", "Componentes", Blocks], ["plantillas", "Plantillas", LayoutTemplate], ["temas", "Temas", Palette], ["frameworks", "Frameworks", FileText], ["instalar", "Instalación", FileText]].map(([k, l, Icon]) => ({ id: `p-${k}`, group: "Páginas", label: l as string, Icon: Icon as LucideIcon, run: go(`#/${k}`) })),
-    ...SCREENS.flatMap((s) => [
-      { id: `d-${s.id}-w`, group: "Plantilla Atlas", label: `${s.name} · versión web`, hint: s.desc, Icon: Monitor, run: go(demoHref(s.id, "web")) },
-      { id: `d-${s.id}-m`, group: "Plantilla Atlas", label: `${s.name} · versión móvil`, hint: s.desc, Icon: Smartphone, run: go(demoHref(s.id, "movil")) },
+    ...allScreens.flatMap((s) => [
+      { id: `d-${s.template.id}-${s.id}-w`, group: `Plantilla ${s.template.name}`, label: `${s.name} · versión web`, hint: s.desc, Icon: Monitor, run: go(demoHref(s.id, "web", s.template.id)) },
+      { id: `d-${s.template.id}-${s.id}-m`, group: `Plantilla ${s.template.name}`, label: `${s.name} · versión móvil`, hint: s.desc, Icon: Smartphone, run: go(demoHref(s.id, "movil", s.template.id)) },
     ]),
     ...demos.map((d) => ({ id: `c-${d.id}`, group: "Componentes", label: d.title, hint: d.desc, Icon: Blocks, run: go(`#/componentes/${d.id}`) })),
     ...themes.map((t) => ({ id: `t-${t.id}`, group: "Temas", label: `Usar ${t.name}`, hint: t.tagline, Icon: Palette, run: () => setTheme(t.id) })),

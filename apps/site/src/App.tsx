@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { Theme } from "@facet/react";
 import { themeById } from "@facet/core";
-import { Dock, Footer, Nav } from "./sections/Chrome";
+import { Footer, Nav } from "./sections/Chrome";
+import { Dock } from "./sections/Dock";
 import { Landing } from "./pages/Landing";
 import { Components } from "./pages/Components";
 import { Templates } from "./pages/Templates";

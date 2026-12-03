@@ -1,0 +1,126 @@
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent } from "react";
+import { themes, themeById } from "@facet/core";
+import { Island } from "@facet/react";
+import { ArrowLeft, Monitor, Palette, Smartphone, X } from "lucide-react";
+import { useNarrow, useRoute, useSite } from "../lib/site";
+import { demoHref, templateById } from "../templates";
+
+const KEY = "facet-dock", M = 10, TAP = 6;
+type Pos = { fx: number; fy: number } | null;
+const read = (): Pos => { try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); return v && typeof v.fx === "number" && typeof v.fy === "number" ? v : null; } catch { return null; } };
+const clamp = (v: number, a: number, b: number) => Math.min(Math.max(v, a), Math.max(a, b));
+
+/**
+ * Isla dinámica: control central de plantilla.
+ * - Se puede arrastrar y lanzar a cualquier parte; al abrirse se reubica para caber siempre en pantalla. Recuerda dónde la dejaste.
+ * - En la demo, la pastilla cerrada cambia Web ⇄ Móvil con un toque, sin abrirla.
+ */
+export function Dock() {
+  const { theme, setTheme } = useSite();
+  const { page, parts } = useRoute();
+  const narrow = useNarrow();
+  const inDemo = page === "demo";
+  const tpl = templateById(parts[1]).id, device = parts[3] === "movil" ? "movil" : "web";
+  const screen = templateById(tpl).screens.some((s) => s.id === parts[2]) ? parts[2] : templateById(tpl).screens[0].id;
+  const cur = themeById(theme);
+  const coarse = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches;
+
+  const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState<Pos>(read);
+  const [live, setLive] = useState<{ cx: number; cy: number } | null>(null);
+  const [vp, setVp] = useState({ w: innerWidth, h: innerHeight });
+  const [eh, setEh] = useState(240);
+  const drag = useRef<{ sx: number; sy: number; c0: { cx: number; cy: number }; moved: boolean; s: { t: number; x: number; y: number }[] } | null>(null);
+  const blockClick = useRef(false), raf = useRef(0);
+
+  useEffect(() => setOpen(false), [page]);
+  useEffect(() => { const h = () => setVp({ w: innerWidth, h: innerHeight }); addEventListener("resize", h); return () => removeEventListener("resize", h); }, []);
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+
+  // geometría: la isla se coloca por su CENTRO; cerrada o abierta se recorta para no salirse de la pantalla
+  const cw = inDemo ? 196 : 150, ch = coarse ? 44 : 40, ew = Math.min(420, vp.w - 24), eH = Math.min(eh, vp.h - 2 * M);
+  const w = open ? ew : cw, h = open ? eH : ch;
+  const base = inDemo && !narrow ? { cx: vp.w / 2, cy: M + 4 + ch / 2 } : { cx: vp.w / 2, cy: vp.h - (inDemo ? 72 : 16) - ch / 2 };
+  const c = live ?? (pos ? { cx: pos.fx * vp.w, cy: pos.fy * vp.h } : base);
+  const left = clamp(c.cx - w / 2, M, vp.w - w - M), top = clamp(c.cy - h / 2, M, vp.h - h - M);
+
+  const save = useCallback((cx: number, cy: number) => {
+    const p = { fx: cx / vp.w, fy: cy / vp.h }; setPos(p);
+    try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* sin almacenamiento */ }
+  }, [vp.w, vp.h]);
+  const reset = () => { setPos(null); try { localStorage.removeItem(KEY); } catch { /* sin almacenamiento */ } };
+  const bounds = (cx: number, cy: number) => ({ cx: clamp(cx, M + w / 2, vp.w - M - w / 2), cy: clamp(cy, M + h / 2, vp.h - M - h / 2) });
+
+  const onDown = (e: RPointerEvent) => {
+    if (e.button !== 0 || !(e.target as HTMLElement).closest(".fx-island__main, [data-drag]")) return;
+    cancelAnimationFrame(raf.current);
+    drag.current = { sx: e.clientX, sy: e.clientY, c0: { cx: left + w / 2, cy: top + h / 2 }, moved: false, s: [{ t: e.timeStamp, x: e.clientX, y: e.clientY }] };
+    const move = (ev: PointerEvent) => {
+      const d = drag.current; if (!d) return;
+      if (!d.moved && Math.hypot(ev.clientX - d.sx, ev.clientY - d.sy) < TAP) return;
+      d.moved = true; d.s.push({ t: ev.timeStamp, x: ev.clientX, y: ev.clientY }); if (d.s.length > 6) d.s.shift();
+      setLive(bounds(d.c0.cx + ev.clientX - d.sx, d.c0.cy + ev.clientY - d.sy));
+    };
+    const up = () => {
+      removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up);
+      const d = drag.current; drag.current = null; if (!d || !d.moved) return;
+      blockClick.current = true; setTimeout(() => { blockClick.current = false; }, 60);
+      // lanzamiento: velocidad de los últimos muestreos y fricción exponencial; rebota suave en los bordes
+      const a = d.s[0], b = d.s[d.s.length - 1], dt = Math.max(b.t - a.t, 1);
+      let vx = (b.x - a.x) / dt, vy = (b.y - a.y) / dt;
+      let p = { cx: d.c0.cx + b.x - d.sx, cy: d.c0.cy + b.y - d.sy }; let last = performance.now();
+      const step = (now: number) => {
+        const f = Math.min(now - last, 32); last = now;
+        const k = Math.exp(-f / 260); vx *= k; vy *= k;
+        let nx = p.cx + vx * f, ny = p.cy + vy * f;
+        const bb = bounds(nx, ny); if (bb.cx !== nx) vx = -vx * 0.55; if (bb.cy !== ny) vy = -vy * 0.55;
+        p = bb; setLive(p);
+        if (Math.hypot(vx, vy) > 0.03) raf.current = requestAnimationFrame(step); else { save(p.cx, p.cy); setLive(null); }
+      };
+      if (Math.hypot(vx, vy) > 0.25) { raf.current = requestAnimationFrame(step); } else { save(p.cx, p.cy); setLive(null); }
+    };
+    addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up);
+  };
+  // accesibilidad: Mayús + flechas mueve la isla sin ratón
+  const onKey = (e: RKeyboardEvent) => {
+    const d = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key];
+    if (!d || !e.shiftKey) return; e.preventDefault();
+    const n = bounds(c.cx + d[0], c.cy + d[1]); save(n.cx, n.cy);
+  };
+
+  const Dev = device === "movil" ? Smartphone : Monitor;
+  const toggle = () => { location.hash = demoHref(screen, device === "movil" ? "web" : "movil", tpl); };
+  return (
+    <div className="s-dock" data-moving={live !== null} onPointerDown={onDown} onKeyDown={onKey} onClickCapture={(e) => { if (blockClick.current) { e.preventDefault(); e.stopPropagation(); } }}
+      style={{ transform: `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)` }}>
+      <Island open={open} onOpenChange={setOpen} width={420} height="auto" compactWidth={cw} onMeasure={setEh} label="Cambiar plantilla"
+        compact={<><Palette size={15} aria-hidden /><b className="s-dock__name">{cur.name}</b></>}
+        compactAction={inDemo ? (
+          <button type="button" className="s-dock__dev" onClick={toggle} aria-label={device === "movil" ? "Versión móvil activa. Cambiar a web" : "Versión web activa. Cambiar a móvil"} title={device === "movil" ? "Móvil · cambiar a web" : "Web · cambiar a móvil"}><Dev size={16} aria-hidden /></button>
+        ) : undefined}
+        expanded={
+          <div className="s-dock__e">
+            <div className="s-dock__head" data-drag title="Arrastra para mover · doble clic para restablecer la posición" onDoubleClick={reset}>
+              {inDemo ? <a className="s-dock__exit" href="#/plantillas" aria-label="Salir de la demo"><ArrowLeft size={15} aria-hidden /> Salir</a> : <span />}
+              <span className="s-dock__title"><Palette size={14} aria-hidden /> Plantilla <b>{cur.name}</b></span>
+              <button type="button" className="s-dock__close" onClick={() => setOpen(false)} aria-label="Cerrar"><X size={16} /></button>
+            </div>
+            {inDemo && (
+              <div className="s-dock__seg" role="group" aria-label="Versión">
+                <button type="button" aria-pressed={device === "web"} onClick={() => { location.hash = demoHref(screen, "web", tpl); }}><Monitor size={15} aria-hidden /> Web</button>
+                <button type="button" aria-pressed={device === "movil"} onClick={() => { location.hash = demoHref(screen, "movil", tpl); }}><Smartphone size={15} aria-hidden /> Móvil</button>
+              </div>
+            )}
+            <div className="s-dock__grid" role="group" aria-label="Plantillas de diseño">
+              {themes.map((t) => (
+                <button key={t.id} type="button" aria-pressed={t.id === theme} onClick={() => setTheme(t.id)}
+                  style={{ background: t.color.bg, color: t.color.fg, fontFamily: t.font.display, fontWeight: t.font.displayWeight, borderColor: t.color.lineStrong }}>
+                  <i style={{ background: t.color.accent }} /><span>{t.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        } />
+    </div>
+  );
+}

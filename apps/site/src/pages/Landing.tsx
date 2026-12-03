@@ -5,7 +5,7 @@ import { ArrowRight, Check, Copy, Monitor, Smartphone, Terminal } from "lucide-r
 import { useCopy, useSite } from "../lib/site";
 import { Preview } from "../sections/Brand";
 import { Code } from "../sections/Shared";
-import { SCREENS, Thumb, demoHref, templates } from "../templates";
+import { Thumb, demoHref, templates } from "../templates";
 import { Sample } from "./Themes";
 
 function Hero() {
@@ -23,8 +23,8 @@ function Hero() {
         </div>
       </div>
       <div className="s-stage" aria-label="Vista previa de la demo en escritorio y móvil">
-        <a href={demoHref()} className="s-stage__web" aria-label="Abrir la demo web"><Thumb section="resumen" theme={theme} /></a>
-        <a href={demoHref("resumen", "movil")} className="s-stage__phone" aria-label="Abrir la demo móvil"><Thumb section="resumen" theme={theme} device="phone" /></a>
+        <a href={demoHref()} className="s-stage__web" aria-label="Abrir la demo web"><Thumb template="atlas" section="resumen" theme={theme} /></a>
+        <a href={demoHref("resumen", "movil")} className="s-stage__phone" aria-label="Abrir la demo móvil"><Thumb template="atlas" section="resumen" theme={theme} device="phone" /></a>
       </div>
     </section>
   );
@@ -53,20 +53,19 @@ function Worlds() {
 
 function Showcase() {
   const { theme } = useSite();
-  const t = templates[0];
   return (
     <section id="sec-atlas" className="s-section s-wrap" aria-labelledby="apps">
-      <div className="s-sec-head"><h2 id="apps" className="fx-display s-h2">Una aplicación real, no una captura.</h2><p className="s-lead">{t.desc}</p></div>
-      <article className="s-app-row">
-        <div className="s-app-row__txt">
-          <h3 className="fx-display s-h3">{t.name} <span className="fx-muted">· {t.kind}</span></h3>
-          <p className="fx-muted">{SCREENS.length} pantallas en una sola plantilla:</p>
-          <ul className="s-chips">{SCREENS.map((s) => <li key={s.id}><a href={demoHref(s.id, "web")}><s.Icon size={14} aria-hidden />{s.name}</a></li>)}</ul>
-          <div className="s-cta"><a href={demoHref("resumen", "web")}><Button size="sm"><Monitor size={14} /> Abrir web</Button></a><a href={demoHref("resumen", "movil")}><Button variant="outline" size="sm"><Smartphone size={14} /> Abrir móvil</Button></a></div>
-        </div>
-        <a href={demoHref("resumen", "web")} className="s-app-row__web" aria-label={`Abrir ${t.name} en versión web`}><Thumb section="resumen" theme={theme} /></a>
-        <a href={demoHref("resumen", "movil")} className="s-app-row__phone" aria-label={`Abrir ${t.name} en versión móvil`}><Thumb section="clientes" theme={theme} device="phone" /></a>
-      </article>
+      <div className="s-sec-head"><h2 id="apps" className="fx-display s-h2">Cinco aplicaciones reales, no capturas.</h2><p className="s-lead">Cada plantilla es una aplicación completa con su propia estructura —barra lateral, navegación superior, tablero, tres paneles o sitio de marketing— y funciona: formularios con validación, tablas con filtros, arrastrar y soltar, descargas.</p></div>
+      <ul className="s-cards">
+        {templates.map((t) => (
+          <li key={t.id} className="s-tcard">
+            <a href={demoHref(t.thumb.web, "web", t.id)} className="s-tcard__shot" aria-label={`Abrir ${t.name} en versión web`}><Thumb template={t.id} section={t.thumb.web} theme={theme} /></a>
+            <div className="s-tcard__txt"><h3 className="fx-display s-h3">{t.name} <span className="fx-muted">· {t.kind}</span></h3><p className="fx-muted">{t.layout}</p>
+              <div className="s-cta"><a href={demoHref(t.thumb.web, "web", t.id)}><Button variant="outline" size="sm"><Monitor size={14} /> Web</Button></a><a href={demoHref(t.thumb.phone, "movil", t.id)}><Button variant="outline" size="sm"><Smartphone size={14} /> Móvil</Button></a></div></div>
+          </li>
+        ))}
+      </ul>
+      <p style={{ marginTop: 28 }}><a href="#/plantillas"><Button variant="soft">Ver todas las pantallas <ArrowRight size={16} /></Button></a></p>
     </section>
   );
 }
