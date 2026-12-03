@@ -323,3 +323,8 @@ html[data-fx-switch] *, html[data-fx-switch] *::before, html[data-fx-switch] *::
 .s-dock__list button small { font-weight: 400; opacity: .6; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .s-dock__list button:hover, .s-dock__list button[aria-selected="true"] { background: #ffffff1a; }
 @media (pointer: coarse) { .s-dock__sel { min-height: 44px; } .s-dock__list button { min-height: 44px; } }
+
+.s-dock__title .s-dock__pick { margin: 0; justify-self: center; } .s-dock__title .s-dock__sel { display: inline-flex; width: auto; min-height: 36px; justify-content: center; gap: 6px; }
+.s-dock__title .s-dock__sel b { margin: 0; } .s-dock__title .s-dock__list { left: 50%; right: auto; translate: -50% 0; min-width: 160px; }
+.s-dock__list button { grid-template-columns: 1fr auto; }
+.s-dock__head { position: relative; z-index: 6; } .s-dock__title:has(.s-dock__pick) { opacity: 1; }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent } from "react";
 import { themes, themeById } from "@facet/core";
 import { Island } from "@facet/react";
-import { ArrowLeft, Monitor, Palette, Smartphone, X, Zap, ZapOff, Layers, ChevronDown, Check } from "lucide-react";
+import { ArrowLeft, Monitor, Palette, Smartphone, X, Zap, ZapOff, ChevronDown, Check } from "lucide-react";
 import { useNarrow, useRoute, useSite } from "../lib/site";
 import { demoHref, templateById, templates } from "../templates";
 
@@ -109,27 +109,26 @@ export function Dock() {
           <div className="s-dock__e" style={{ position: "relative" }}>
             <div className="s-dock__head" data-drag title="Arrastra para mover · doble clic para restablecer la posición" onDoubleClick={reset}>
               {inDemo ? <a className="s-dock__exit" href="#/plantillas" aria-label="Salir de la demo"><ArrowLeft size={15} aria-hidden /> Salir</a> : <span />}
-              <span className="s-dock__title">{inDemo ? <><b>{templateById(tpl).name}</b></> : <><Palette size={14} aria-hidden /> Plantilla <b>{cur.name}</b></>}</span>
+              <span className="s-dock__title">{inDemo ? (
+                <span className="s-dock__pick">
+                  <button type="button" className="s-dock__sel" aria-haspopup="listbox" aria-expanded={vopen} aria-label={`Plantilla ${templateById(tpl).name}. Cambiar variante`} onClick={() => setVopen(!vopen)}><b>{templateById(tpl).name}</b><ChevronDown size={14} aria-hidden /></button>
+                  {vopen && (
+                    <ul className="s-dock__list" role="listbox" aria-label="Variante de la plantilla" onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); setVopen(false); } }}>
+                      {fam.map((t) => (
+                        <li key={t.id}><button type="button" role="option" aria-selected={t.id === tpl} autoFocus={t.id === tpl} onClick={() => { setVopen(false); location.hash = demoHref(t.screens.some((x) => x.id === screen) ? screen : t.screens[0].id, device, t.id); }}>
+                          <b>{t.name}</b>{t.id === tpl && <Check size={14} aria-hidden />}
+                        </button></li>
+                      ))}
+                    </ul>
+                  )}
+                </span>
+              ) : <><Palette size={14} aria-hidden /> Plantilla <b>{cur.name}</b></>}</span>
               <span className="s-dock__r">
                 <button type="button" className="s-dock__close" aria-pressed={reduced} onClick={() => setReduced(!reduced)} aria-label="Reducir movimiento" title={reduced ? "Movimiento reducido (activar)" : "Reducir movimiento"}>{reduced ? <ZapOff size={16} /> : <Zap size={16} />}</button>
                 <button type="button" className="s-dock__close" onClick={() => setOpen(false)} aria-label="Cerrar"><X size={16} /></button>
               </span>
             </div>
             {inDemo && (<>
-              <div className="s-dock__pick">
-                <button type="button" className="s-dock__sel" aria-haspopup="listbox" aria-expanded={vopen} onClick={() => setVopen(!vopen)}>
-                  <Layers size={14} aria-hidden /><span>Variante <b>{templateById(tpl).name}</b></span><ChevronDown size={14} aria-hidden />
-                </button>
-                {vopen && (
-                  <ul className="s-dock__list" role="listbox" aria-label="Variante de la plantilla" onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); setVopen(false); } }}>
-                    {fam.map((t) => (
-                      <li key={t.id}><button type="button" role="option" aria-selected={t.id === tpl} autoFocus={t.id === tpl} onClick={() => { setVopen(false); location.hash = demoHref(t.screens.some((x) => x.id === screen) ? screen : t.screens[0].id, device, t.id); }}>
-                        <b>{t.name}</b><small>{t.layout}</small>{t.id === tpl && <Check size={14} aria-hidden />}
-                      </button></li>
-                    ))}
-                  </ul>
-                )}
-              </div>
               <p className="s-dock__lbl">Versión</p>
               <div className="s-dock__seg" role="group" aria-label="Versión">
                 <button type="button" aria-pressed={device === "web"} onClick={() => { location.hash = demoHref(screen, "web", tpl); }}><Monitor size={15} aria-hidden /> Web</button>
