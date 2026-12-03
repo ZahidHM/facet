@@ -314,3 +314,12 @@ html[data-fx-switch] *, html[data-fx-switch] *::before, html[data-fx-switch] *::
 .s-dock__title small { opacity: .6; font-size: 11px; } .s-dock__var button { font-size: 12px; }
 .demo, .demo--stage .phone { animation: s-in .22s var(--fx-ease); }
 ::view-transition-group(root) { animation-duration: .18s; }
+
+.s-dock__pick { position: relative; margin-top: 8px; }
+.s-dock__sel { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; width: 100%; min-height: 38px; padding: 0 12px; border-radius: var(--dock-r); background: #ffffff10; border: 1px solid #ffffff22; color: #fff; font: 600 12.5px var(--fx-font); cursor: pointer; text-align: left; }
+.s-dock__sel b { font-weight: 700; margin-left: 4px; } .s-dock__sel:hover { background: #ffffff1c; }
+.s-dock__list { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; display: grid; gap: 2px; border-radius: var(--dock-r); background: #17171b; border: 1px solid #ffffff2e; box-shadow: 0 14px 30px -8px rgba(0, 0, 0, .6); animation: s-in .14s ease-out; }
+.s-dock__list button { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 10px; border: 0; border-radius: calc(var(--dock-r) - 4px); background: none; color: #fff; font: 600 12.5px var(--fx-font); text-align: left; cursor: pointer; }
+.s-dock__list button small { font-weight: 400; opacity: .6; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-dock__list button:hover, .s-dock__list button[aria-selected="true"] { background: #ffffff1a; }
+@media (pointer: coarse) { .s-dock__sel { min-height: 44px; } .s-dock__list button { min-height: 44px; } }

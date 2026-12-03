@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent } from "react";
 import { themes, themeById } from "@facet/core";
 import { Island } from "@facet/react";
-import { ArrowLeft, Monitor, Palette, Smartphone, X, Zap, ZapOff } from "lucide-react";
+import { ArrowLeft, Monitor, Palette, Smartphone, X, Zap, ZapOff, Layers, ChevronDown, Check } from "lucide-react";
 import { useNarrow, useRoute, useSite } from "../lib/site";
 import { demoHref, templateById, templates } from "../templates";
 
@@ -25,7 +25,7 @@ export function Dock() {
   const cur = themeById(theme), fam = templates.filter((t) => t.family === templateById(tpl).family);
   const coarse = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches;
 
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false), [vopen, setVopen] = useState(false);
   const [pos, setPos] = useState<Pos>(read);
   const [live, setLive] = useState<{ cx: number; cy: number } | null>(null);
   const [vp, setVp] = useState({ w: innerWidth, h: innerHeight });
@@ -34,6 +34,7 @@ export function Dock() {
   const blockClick = useRef(false), raf = useRef(0);
 
   useEffect(() => setOpen(false), [page]);
+  useEffect(() => { if (!open) setVopen(false); }, [open]);
   useEffect(() => { const h = () => setVp({ w: innerWidth, h: innerHeight }); addEventListener("resize", h); return () => removeEventListener("resize", h); }, []);
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
@@ -105,7 +106,7 @@ export function Dock() {
           <button type="button" className="s-dock__dev" onClick={toggle} aria-label={device === "movil" ? "Versión móvil activa. Cambiar a web" : "Versión web activa. Cambiar a móvil"} title={device === "movil" ? "Móvil · cambiar a web" : "Web · cambiar a móvil"}><Dev size={16} aria-hidden /></button>
         ) : undefined}
         expanded={
-          <div className="s-dock__e">
+          <div className="s-dock__e" style={{ position: "relative" }}>
             <div className="s-dock__head" data-drag title="Arrastra para mover · doble clic para restablecer la posición" onDoubleClick={reset}>
               {inDemo ? <a className="s-dock__exit" href="#/plantillas" aria-label="Salir de la demo"><ArrowLeft size={15} aria-hidden /> Salir</a> : <span />}
               <span className="s-dock__title">{inDemo ? <><b>{templateById(tpl).name}</b></> : <><Palette size={14} aria-hidden /> Plantilla <b>{cur.name}</b></>}</span>
@@ -115,9 +116,19 @@ export function Dock() {
               </span>
             </div>
             {inDemo && (<>
-              <p className="s-dock__lbl">Variante</p>
-              <div className="s-dock__seg s-dock__var" role="group" aria-label="Variante de la plantilla" style={{ gridTemplateColumns: `repeat(${fam.length}, 1fr)` }}>
-                {fam.map((t) => <button key={t.id} type="button" aria-pressed={t.id === tpl} onClick={() => { location.hash = demoHref(t.screens.some((x) => x.id === screen) ? screen : t.screens[0].id, device, t.id); }}>{t.name}</button>)}
+              <div className="s-dock__pick">
+                <button type="button" className="s-dock__sel" aria-haspopup="listbox" aria-expanded={vopen} onClick={() => setVopen(!vopen)}>
+                  <Layers size={14} aria-hidden /><span>Variante <b>{templateById(tpl).name}</b></span><ChevronDown size={14} aria-hidden />
+                </button>
+                {vopen && (
+                  <ul className="s-dock__list" role="listbox" aria-label="Variante de la plantilla" onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); setVopen(false); } }}>
+                    {fam.map((t) => (
+                      <li key={t.id}><button type="button" role="option" aria-selected={t.id === tpl} autoFocus={t.id === tpl} onClick={() => { setVopen(false); location.hash = demoHref(t.screens.some((x) => x.id === screen) ? screen : t.screens[0].id, device, t.id); }}>
+                        <b>{t.name}</b><small>{t.layout}</small>{t.id === tpl && <Check size={14} aria-hidden />}
+                      </button></li>
+                    ))}
+                  </ul>
+                )}
               </div>
               <p className="s-dock__lbl">Versión</p>
               <div className="s-dock__seg" role="group" aria-label="Versión">
