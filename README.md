@@ -1,61 +1,36 @@
-<h1 align="center">Facet</h1>
+# Facet
 
-<p align="center"><b>Cambia de tema, no de código.</b><br>
-Componentes, plantillas de aplicación y nueve temas que cambian la forma, la tipografía, la densidad y el movimiento de toda la interfaz con un solo atributo HTML.</p>
+Temas, componentes React y plantillas de aplicación que comparten una sola definición de tema. Cambiar el atributo `data-fx-theme` de un contenedor cambia colores, radios, bordes, tipografía, densidad y movimiento de todo lo que hay dentro.
 
-<p align="center"><img src="docs/img/hero.png" alt="Portada de Facet con la plantilla Atlas en versión web y móvil" width="900"></p>
+![Portada del sitio de Facet](docs/img/hero.png)
 
-## Qué es
-
-Una sola fuente de temas alimenta **React, Ant Design, shadcn/ui, Tailwind v4 y CSS puro**. No hay runtime de estilos: el tema es CSS y el código se copia a tu repositorio, como en shadcn.
+## Uso
 
 ```html
-<div data-fx-theme="obsidian"> … </div>   <!-- cambia a "paper", "aurora", "emerald"… -->
+<div data-fx-theme="obsidian">…</div>
 ```
 
-<table>
-  <tr>
-    <td><img src="docs/img/atlas-paper.png" alt="Atlas en Paper"></td>
-    <td><img src="docs/img/atlas-obsidian.png" alt="Atlas en Obsidian"></td>
-  </tr>
-  <tr>
-    <td><img src="docs/img/atlas-aurora.png" alt="Atlas en Aurora"></td>
-    <td><img src="docs/img/atlas-emerald.png" alt="Atlas en Emerald"></td>
-  </tr>
-</table>
-<p align="center"><sub>La misma pantalla, cuatro de los nueve temas: Paper, Obsidian, Aurora y Emerald.</sub></p>
+Los temas viven como datos en [`packages/core/src/themes.ts`](packages/core/src/themes.ts). De ahí se generan el CSS, el tema de Ant Design, las variables de shadcn/ui y el bloque `@theme` de Tailwind v4. Los componentes son clases `fx-*` en CSS puro; los de React son una capa fina encima.
 
-## Incluye
-
-- **9 temas**: Aurora, Obsidian, Paper, Tonal, Liquid Glass, Mesh, Ledger, Emerald y Nord Soft. Contraste AA verificado con pruebas automáticas.
-- **Componentes**: 17 módulos React sobre clases `fx-*`, con 26 demos en vivo y su código.
-- **Plantillas**: 5 tipos (panel, tienda, proyectos, mensajes y sitio) en 3 variantes cada una, para web y móvil.
-- **CLI** (`facet init`, `add`, `list`, `theme`, `export`) para instalar temas y componentes, y exportar a Ant Design, shadcn y Tailwind.
-
-<p align="center">
-  <img src="docs/img/movil-paper.png" alt="Atlas móvil en Paper" width="220">
-  <img src="docs/img/movil-obsidian.png" alt="Atlas móvil en Obsidian" width="220">
-  <img src="docs/img/movil-aurora.png" alt="Atlas móvil en Aurora" width="220">
-</p>
-
-<p align="center"><img src="docs/img/componentes.png" alt="Página de componentes con demos en vivo" width="900"></p>
+Nueve temas: Aurora, Obsidian, Paper, Tonal, Liquid Glass, Mesh, Ledger, Emerald y Nord Soft. Un test comprueba el contraste AA de cada uno.
 
 <details>
-<summary><b>Los nueve temas, uno debajo de otro</b></summary>
-<br>
-<img src="docs/img/temas.png" alt="Los nueve temas de Facet">
+<summary>Los nueve temas</summary>
+
+![Los nueve temas](docs/img/temas.png)
+
 </details>
 
-## Inicio rápido
+## Desarrollo
 
 ```bash
 npm install
-npm run dev        # genera CSS y registro, abre http://localhost:5180
-npm test           # contraste AA de los 9 temas, CLI y pagos (17 pruebas)
-npm run build      # build de producción del sitio
+npm run dev     # http://localhost:5180
+npm test
+npm run build
 ```
 
-Instalar en otro proyecto, desde este monorepo:
+La CLI aún no está en npm. Desde este repo:
 
 ```bash
 node packages/cli/bin/facet.mjs init --theme obsidian
@@ -65,28 +40,24 @@ node packages/cli/bin/facet.mjs add button card stat table
 ## Estructura
 
 ```
-packages/core    @facet/core   temas (datos) → facet.css, tema Ant Design, variables shadcn, @theme Tailwind
-packages/react   @facet/react  componentes sobre clases fx-*
-packages/cli     facet-ui      init / add / list / theme / export
-apps/site        landing, componentes, plantillas, temas, frameworks y documentación
+packages/core    temas y generación de CSS
+packages/react   componentes
+packages/cli     init, add, list, theme, export
+apps/site        sitio con las demos, 15 plantillas (5 tipos × 3 variantes) y documentación
 ```
 
-## Crear un tema
+Para crear un tema, añade un objeto a `themes.ts` y ejecuta `npm run build:core && npm test`.
 
-Añade un objeto a [`packages/core/src/themes.ts`](packages/core/src/themes.ts) y ejecuta `npm run build:core && npm test`. Se generan solos el CSS, el tema de Ant Design, las variables de shadcn y el bloque de Tailwind.
+## Pendiente
 
-## Estado
+- Publicar la CLI en npm.
+- Envoltorios para Vue, Svelte y Angular (las clases CSS ya funcionan).
+- Demo en vivo de shadcn/ui y Tailwind; hoy solo se genera el CSS.
+- Auditoría manual con lector de pantalla.
+- Dividir el bundle del sitio (1,1 MB por Ant Design).
 
-| Hecho y verificado | Pendiente |
-|---|---|
-| 9 temas con contraste AA automatizado | Publicar en npm (la CLI hoy corre desde el monorepo) |
-| Componentes React con demos y código | Envoltorios Vue, Svelte y Angular (las clases CSS ya sirven) |
-| 15 plantillas responsivas, web y móvil | Demo en vivo de shadcn y Tailwind (solo se genera el CSS) |
-| Ant Design real tematizado | Auditoría manual con lector de pantalla |
-| CLI con pruebas | Code-splitting del bundle (1,1 MB por antd) |
-
-Los datos de las demos son de ejemplo y están rotulados así.
+Los datos de las demos son de ejemplo.
 
 ## Licencia
 
-[PolyForm Noncommercial 1.0.0](LICENSE). Puedes ver, probar, estudiar y usar Facet en proyectos personales, de aprendizaje, investigación o sin fines de lucro. **El uso comercial requiere una licencia aparte**: abre un issue en este repositorio para pedirla.
+[PolyForm Noncommercial 1.0.0](LICENSE). El uso comercial requiere una licencia aparte; escríbeme abriendo un issue.
