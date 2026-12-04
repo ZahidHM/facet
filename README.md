@@ -1,6 +1,6 @@
 # Facet
 
-Temas, componentes React y plantillas de aplicación que comparten una sola definición de tema. Cambiar el atributo `data-fx-theme` de un contenedor cambia colores, radios, bordes, tipografía, densidad y movimiento de todo lo que hay dentro.
+Temas, componentes y plantillas de aplicación que comparten una sola definición de tema, para React, Ant Design, shadcn/ui, Tailwind v4 o CSS puro. Cambiar el atributo `data-fx-theme` de un contenedor cambia colores, radios, bordes, tipografía, densidad y movimiento de todo lo que hay dentro.
 
 ![Portada del sitio de Facet](docs/img/hero.png)
 
@@ -10,7 +10,7 @@ Temas, componentes React y plantillas de aplicación que comparten una sola defi
 <div data-fx-theme="obsidian">…</div>
 ```
 
-Los temas viven como datos en [`packages/core/src/themes.ts`](packages/core/src/themes.ts). De ahí se generan el CSS, el tema de Ant Design, las variables de shadcn/ui y el bloque `@theme` de Tailwind v4. Los componentes son clases `fx-*` en CSS puro; los de React son una capa fina encima.
+Los temas viven como datos en [`packages/core/src/themes.ts`](packages/core/src/themes.ts). De ahí se generan el CSS, el tema de Ant Design, las variables de shadcn/ui y el bloque `@theme` de Tailwind v4. Los componentes son clases `fx-*` en CSS puro, así que sirven en cualquier framework; la capa de React es una envoltura fina encima.
 
 Nueve temas: Aurora, Obsidian, Paper, Tonal, Liquid Glass, Mesh, Ledger, Emerald y Nord Soft. Un test comprueba el contraste AA de cada uno.
 
@@ -41,7 +41,7 @@ node packages/cli/bin/facet.mjs add button card stat table
 
 ```
 packages/core    temas y generación de CSS
-packages/react   componentes
+packages/react   componentes React
 packages/cli     init, add, list, theme, export
 apps/site        sitio con las demos, 15 plantillas (5 tipos × 3 variantes) y documentación
 ```
