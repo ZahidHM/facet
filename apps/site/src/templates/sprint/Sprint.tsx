@@ -82,7 +82,7 @@ function Board({ tasks, move, openTask }: { tasks: Task[]; move: (id: string, st
                 <button type="button" className="sp-card__open" onClick={() => openTask(t)}><b>{t.title}</b><span className="fx-muted">{t.desc}</span></button>
                 <div className="fx-row"><Badge>{t.tag}</Badge><Badge tone={PRI[t.pri]} variant="outline">{t.pri}</Badge><span className="fx-spacer" /><Avatar name={t.who} size="sm" /></div>
                 <label className="sp-move"><GripVertical size={14} aria-hidden /><span className="fx-sr">Mover «{t.title}» a</span>
-                  <select className="fx-select" aria-label={`Mover «${t.title}» a`} value={t.st} onChange={(e) => move(t.id, e.target.value as St)}>{COLS.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</select></label>
+                  <Select aria-label={`Mover «${t.title}» a`} value={t.st} onChange={(e) => move(t.id, e.target.value as St)}>{COLS.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</Select></label>
               </li>
             ))}
             {col.length === 0 && <li className="sp-empty fx-muted">Suelta una tarjeta aquí</li>}

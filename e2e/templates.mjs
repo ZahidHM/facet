@@ -8,6 +8,7 @@ mkdirSync(OUT, { recursive: true });
 const problems = [];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const t = async (name, fn) => { try { await fn(); console.log(`  ✓ ${name}`); } catch (e) { problems.push(name); console.log(`  ✗ ${name} — ${String(e.message).split("\n")[0].slice(0, 150)}`); } };
+const choose = async (pg, trigger, re) => { await trigger.click(); await pg.locator(".fx-select__opt", { hasText: re }).first().click(); }; // Select propio: botón + lista
 const assert = (c, m) => { if (!c) throw new Error(m ?? "falló"); };
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true });
 const DEV = { desktop: { viewport: { width: 1440, height: 900 } }, mobile: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } };
@@ -74,7 +75,7 @@ console.log("\n══ BAZAR ══");
   await t("Pedidos: detalle, avanzar estado y contadores", async () => { await p.go("bazar", "pedidos"); await p.getByRole("heading", { name: "Pedido #4821" }).waitFor(); await p.locator(".bz-row", { hasText: "#4820" }).click(); await p.getByRole("heading", { name: "Pedido #4820" }).waitFor(); await p.getByRole("button", { name: "Marcar como enviado" }).click(); await toast(p, "#4820 marcado como enviado"); assert((await p.locator(".bz-tabs button", { hasText: "Pendientes" }).innerText()).includes("1"), "contador"); });
   await t("Pedidos: pestañas y búsqueda", async () => { await p.getByRole("tab", { name: /Entregados/ }).click(); assert(await p.locator(".bz-row").count() === 3, "entregados"); await p.getByRole("tab", { name: /Todos/ }).click(); await p.getByLabel("Buscar pedidos").fill("valeria"); assert(await p.locator(".bz-row").count() === 1, "búsqueda"); });
   await t("Productos: publicar, validar y guardar", async () => { await p.go("bazar", "productos"); const sw = p.getByRole("switch", { name: "Publicar Estante Brisa" }); await sw.click(); assert(await sw.getAttribute("aria-checked") === "true"); await p.getByRole("button", { name: "Editar" }).first().click(); await dlg(p).getByLabel("Precio (USD)").fill("abc"); await dlg(p).getByRole("button", { name: "Guardar" }).click(); await dlg(p).getByText("precio válido").waitFor(); await dlg(p).getByLabel("Precio (USD)").fill("95"); await dlg(p).getByRole("button", { name: "Guardar" }).click(); await toast(p, "Producto guardado"); await p.getByText("$95").first().waitFor(); });
-  await t("Ventas: el periodo cambia los pedidos", async () => { await p.go("bazar", "ventas"); await p.getByLabel("Periodo").selectOption("14"); await p.getByText("281").first().waitFor(); });
+  await t("Ventas: el periodo cambia los pedidos", async () => { await p.go("bazar", "ventas"); await choose(p, p.getByLabel("Periodo"), /14/); await p.getByText("281").first().waitFor(); });
   await p.context().close();
   const m = await session("mobile");
   await t("móvil: pestañas inferiores y detalle en modal", async () => { await m.go("bazar", "pedidos"); assert(await m.locator(".bz-tabbar").isVisible() && !(await m.locator(".bz-nav").isVisible()), "navegación"); await m.locator(".bz-row").first().tap(); await dlg(m).getByRole("heading", { name: /Pedido/ }).first().waitFor(); });
@@ -100,7 +101,7 @@ console.log("\n══ SPRINT ══");
   await t("Ciclo: avance calculado", async () => { await p.go("sprint", "ciclo"); await p.getByRole("img", { name: /Avance del ciclo: \d+%/ }).waitFor(); });
   await p.context().close();
   const m = await session("mobile");
-  await t("móvil: «Mover a» desde el menú de la tarjeta + barra inferior", async () => { await m.go("sprint", "tablero"); const sel = m.getByLabel("Mover «Estados vacíos» a"); await sel.selectOption("review"); await toast(m, "Revisión"); assert(await m.locator(".sp-rail").isVisible(), "barra"); });
+  await t("móvil: «Mover a» desde el menú de la tarjeta + barra inferior", async () => { await m.go("sprint", "tablero"); const sel = m.getByLabel("Mover «Estados vacíos» a"); await choose(m, sel, /Revisión/); await toast(m, "Revisión"); assert(await m.locator(".sp-rail").isVisible(), "barra"); });
   await m.context().close();
 }
 

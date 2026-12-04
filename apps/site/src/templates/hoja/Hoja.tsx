@@ -81,8 +81,8 @@ export function Hoja({ section, onSection }: { section: string; onSection: (s: s
                 {!off && list.map((x) => (
                   <div key={x.id} className="hj-row" data-row={x.id}>
                     <input className="hj-in hj-name" aria-label="Nombre" value={x.name} onChange={(e) => set(x.id, { name: e.target.value })} onBlur={() => !x.name.trim() && set(x.id, { name: "Sin título" })} />
-                    <select className="hj-in hj-pill" data-st={x.st} aria-label={`Estado de ${x.name}`} value={x.st} onChange={(e) => set(x.id, { st: e.target.value as St })}>{STS.map((s) => <option key={s.id} value={s.id}>{s.l}</option>)}</select>
-                    <select className="hj-in" aria-label={`Responsable de ${x.name}`} value={x.who} onChange={(e) => set(x.id, { who: e.target.value })}>{PEOPLE.map((p) => <option key={p}>{p}</option>)}</select>
+                    <Select className="hj-in hj-pill" data-st={x.st} aria-label={`Estado de ${x.name}`} value={x.st} onChange={(e) => set(x.id, { st: e.target.value as St })}>{STS.map((s) => <option key={s.id} value={s.id}>{s.l}</option>)}</Select>
+                    <Select className="hj-in" aria-label={`Responsable de ${x.name}`} value={x.who} onChange={(e) => set(x.id, { who: e.target.value })}>{PEOPLE.map((p) => <option key={p}>{p}</option>)}</Select>
                     <input className="hj-in" type="date" data-late={late(x)} aria-label={`Fecha de ${x.name}`} value={x.due} onChange={(e) => e.target.value && set(x.id, { due: e.target.value })} />
                     <label className="hj-prog"><input type="range" min={0} max={100} step={5} aria-label={`Progreso de ${x.name}`} value={x.p} onChange={(e) => set(x.id, { p: +e.target.value })} /><span>{x.p}%</span></label>
                     <Button size="icon" variant="ghost" aria-label={`Eliminar ${x.name}`} onClick={() => del(x)}><Trash2 size={15} /></Button>

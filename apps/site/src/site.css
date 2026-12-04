@@ -362,3 +362,4 @@ html[data-fx-switch] *, html[data-fx-switch] *::before, html[data-fx-switch] *::
 .s-demo { grid-template-columns: minmax(0, 1fr); } .s-demo__live { min-width: 0; }
 .s-demo__live .fx-island[data-open="true"], .s-demo__live .fx-island__e { width: min(var(--w-open, 340px), calc(100vw - 80px)); }
 .s-demo__live .fx-island:not([data-open="true"]) { width: min(var(--w, 148px), calc(100vw - 80px)); }
+html { -webkit-tap-highlight-color: transparent; } button, a, [role="button"], summary { -webkit-tap-highlight-color: transparent; }
