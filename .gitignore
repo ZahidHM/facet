@@ -6,3 +6,5 @@ packages/cli/registry.json
 .shots
 
 shots
+
+.playwright-mcp

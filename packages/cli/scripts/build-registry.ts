@@ -6,8 +6,8 @@ import { antdTheme } from "../../core/src/adapters.ts";
 const rd = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
 const dir = new URL("../../react/src/components/", import.meta.url);
 const components: Record<string, { files: { path: string; content: string }[]; deps: string[] }> = {};
-for (const f of readdirSync(dir).filter((x) => x.endsWith(".tsx"))) {
-  const src = readFileSync(new URL(f, dir), "utf8"), name = f.replace(".tsx", "");
+for (const f of readdirSync(dir).filter((x) => /\.tsx?$/.test(x))) {
+  const src = readFileSync(new URL(f, dir), "utf8"), name = f.replace(/\.tsx?$/, "");
   const deps = [...src.matchAll(/from "\.\/([a-z-]+)"/g)].map((m) => m[1]);
   components[name] = { files: [{ path: `components/${f}`, content: src }], deps };
 }

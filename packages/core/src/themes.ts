@@ -37,7 +37,7 @@ const blob = (rgb: string, a: number, r: number, at: string) =>
 
 export const themes: Theme[] = [
   {
-    id: "aurora", name: "Aurora", tagline: "Glass violeta con glow. La identidad de VORTEX.", scheme: "dark",
+    id: "aurora", name: "Aurora", tagline: "Glass violeta con glow.", scheme: "dark",
     color: { bg: "#090b14", surface: "#111525", elevated: "#191f35", card: "rgba(25,31,53,0.62)", field: "rgba(255,255,255,0.05)", fg: "#f4f5fc", muted: "#9aa2bd", line: "rgba(255,255,255,0.09)", lineStrong: "rgba(255,255,255,0.18)", accent: "#7a55f0", accentFg: "#ffffff", accent2: "#4f8cff", ok: "#35c98a", warn: "#f3b75e", bad: "#f06c83" },
     shape: { rCard: "22px", rCtl: "14px", rPill: "999px", bw: "1px", sw: { w: "44px", h: "26px" } },
     font: { sans: INTER, display: INTER, mono: MONO, displayWeight: "650", tracking: "-0.025em", labelCase: none, btnTracking: "0" },
