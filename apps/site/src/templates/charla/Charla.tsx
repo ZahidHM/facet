@@ -89,7 +89,8 @@ export function Charla({ section, onSection }: { section: string; onSection: (s:
   const open = (c: string) => { setCur({ ...cur, [sec]: c }); setUnread({ ...unread, [c]: 0 }); setThread(null); setInChat(true); };
   const post = (c: string, text: string, file?: string, parent?: string) => setMsgs((l) => [...l, m(`n${Date.now()}`, c, ME, "Hoy", "Ahora", text, {}, { file, parent })]);
   const react = (id: string, e: string) => setMsgs((l) => l.map((x) => { if (x.id !== id) return x; const w = x.re[e] ?? [], nx = w.includes(ME) ? w.filter((n) => n !== ME) : [...w, ME], re = { ...x.re, [e]: nx }; if (!nx.length) delete re[e]; return { ...x, re }; }));
-  useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [roots.length, conv, inChat]);
+  useEffect(() => { // baja SOLO la lista de mensajes (scrollIntoView movería también la página que contiene la plantilla)
+    for (let a = end.current?.parentElement; a; a = a.parentElement) { const o = getComputedStyle(a).overflowY; if (o === "auto" || o === "scroll") { a.scrollTop = a.scrollHeight; break; } } }, [roots.length, conv, inChat]);
   const addChan = () => { const n = (nc ?? "").trim().toLowerCase().replace(/\s+/g, "-"); if (n.length < 3) return setErr("Usa al menos 3 letras."); if (chans.includes(`#${n}`)) return setErr("Ya existe un canal con ese nombre."); setChans([...chans, `#${n}`]); setNc(null); setErr(""); open(`#${n}`); push(`Canal #${n} creado`); };
   const list = (sec === "canales" ? chans : dms).filter((c) => label(c).toLowerCase().includes(q.toLowerCase()));
   const tabs = [["canales", "Canales", Hash], ["directos", "Directos", AtSign], ["hilos", "Hilos", MessagesSquare]] as const;

@@ -3,6 +3,7 @@ import { Button as AButton, ConfigProvider, DatePicker, Input as AInput, Progres
 import { antdTheme, shadcnCss, tailwindCss, themeById } from "@facet/core";
 import { useSite } from "../lib/site";
 import { Code, PageHead } from "../sections/Shared";
+import { FwLogo } from "../sections/Logos";
 
 const data = [
   { key: "1", name: "Ana Ruiz", plan: "Equipo", status: "Activo", mrr: 480 },
@@ -28,9 +29,17 @@ const { token, dark } = antdTheme(themeById("${t.id}"));
   return (
     <div className="s-wrap s-page">
       <PageHead title="Un tema, todos tus frameworks">La demo es Ant Design real, tematizado con los tokens de Facet. Cambia el tema desde la isla inferior y responde al instante.</PageHead>
+      <div className="s-fwpick" role="tablist" aria-label="Framework">
+        {([["antd", "antd", "Ant Design", "Tokens por tema", "Demo en vivo"], ["shadcn", "shadcn", "shadcn/ui", "Variables :root", "Generado"], ["tailwind", "tailwind", "Tailwind v4", "Bloque @theme", "Generado"], ["css", "css", "CSS puro", "Clases fx-*", "Sin dependencias"]] as const).map(([k, logo, n, how, st]) => (
+          <button key={k} role="tab" type="button" aria-selected={tab === k} onClick={() => setTab(k)}>
+            <FwLogo id={logo} size={26} /><span><b>{n}</b><small>{how}</small></span><em>{st}</em>
+          </button>
+        ))}
+      </div>
       <div className="s-split s-mt">
         <ConfigProvider theme={{ token: a.token, algorithm: a.dark ? antTheme.darkAlgorithm : antTheme.defaultAlgorithm }}>
           <section className="s-antd" aria-label="Demostración de Ant Design">
+            <p className="s-antd__cap"><FwLogo id="antd" size={18} /> Ant Design real, tematizado con los tokens de Facet</p>
             <Space direction="vertical" size="middle" style={{ width: "100%" }}>
               <Space wrap><AButton type="primary">Primario</AButton><AButton>Por defecto</AButton><AButton type="dashed">Punteado</AButton><AButton danger>Peligro</AButton><Tag color="success">Activo</Tag><Tag color="warning">Pendiente</Tag></Space>
               <Space wrap style={{ width: "100%" }}><AInput placeholder="Buscar…" aria-label="Buscar" style={{ width: 200 }} /><ASelect defaultValue="pro" aria-label="Plan" style={{ width: 130 }} options={[{ value: "free", label: "Gratis" }, { value: "pro", label: "Pro" }]} /><DatePicker aria-label="Fecha" /><ASwitch defaultChecked aria-label="Activo" /></Space>
@@ -40,20 +49,17 @@ const { token, dark } = antdTheme(themeById("${t.id}"));
           </section>
         </ConfigProvider>
         <div>
-          <div className="s-pills" role="tablist" aria-label="Framework">
-            {([["antd", "Ant Design"], ["shadcn", "shadcn/ui"], ["tailwind", "Tailwind v4"], ["css", "CSS puro"]] as const).map(([k, l]) => <button key={k} role="tab" type="button" aria-selected={tab === k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
-          </div>
           <Code code={code} title={tab === "antd" ? "app.tsx" : tab === "css" ? "index.html" : "styles.css"} />
         </div>
       </div>
       <table className="s-matrix s-mt"><caption className="fx-label">Estado de soporte</caption>
         <thead><tr><th>Destino</th><th>Cómo</th><th>Estado</th></tr></thead>
         <tbody>
-          <tr><td>React</td><td>14 módulos de componentes + <code>facet add</code></td><td>Disponible</td></tr>
-          <tr><td>Ant Design v5</td><td>Tokens por tema (<code>antdTheme</code>)</td><td>Disponible · demo en vivo</td></tr>
-          <tr><td>shadcn/ui</td><td>Variables <code>:root</code> por tema</td><td>Generado · sin demo en vivo</td></tr>
-          <tr><td>Tailwind v4</td><td><code>@theme</code> con colores y radios</td><td>Generado · sin demo en vivo</td></tr>
-          <tr><td>HTML / Vue / Svelte / Angular</td><td>Clases <code>fx-*</code> sobre CSS puro</td><td>Solo CSS · sin envoltorios propios aún</td></tr>
+          <tr><td><span className="s-fwn"><FwLogo id="react" size={18} />React</span></td><td>14 módulos de componentes + <code>facet add</code></td><td>Disponible</td></tr>
+          <tr><td><span className="s-fwn"><FwLogo id="antd" size={18} />Ant Design v5</span></td><td>Tokens por tema (<code>antdTheme</code>)</td><td>Disponible · demo en vivo</td></tr>
+          <tr><td><span className="s-fwn"><FwLogo id="shadcn" size={18} />shadcn/ui</span></td><td>Variables <code>:root</code> por tema</td><td>Generado · sin demo en vivo</td></tr>
+          <tr><td><span className="s-fwn"><FwLogo id="tailwind" size={18} />Tailwind v4</span></td><td><code>@theme</code> con colores y radios</td><td>Generado · sin demo en vivo</td></tr>
+          <tr><td><span className="s-fwn"><FwLogo id="css" size={18} />HTML <FwLogo id="vue" size={18} />Vue <FwLogo id="svelte" size={18} />Svelte <FwLogo id="angular" size={18} />Angular</span></td><td>Clases <code>fx-*</code> sobre CSS puro</td><td>Solo CSS · sin envoltorios propios aún</td></tr>
         </tbody>
       </table>
     </div>

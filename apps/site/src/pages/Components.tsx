@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { themes } from "@facet/core";
 import { Button, Theme } from "@facet/react";
 import { Code, PageHead } from "../sections/Shared";
@@ -28,12 +28,22 @@ function Article({ d }: { d: Demo }) {
 }
 
 export function Components() {
+  const [cur, setCur] = useState("");
+  // el índice marca el componente que se está leyendo; en móvil, su chip se desplaza a la vista
+  useEffect(() => {
+    let q = 0;
+    const upd = () => { q = 0; let id = ""; for (const el of document.querySelectorAll<HTMLElement>(".s-demo")) { if (el.getBoundingClientRect().top <= 170) id = el.id; else break; } setCur(id); };
+    const on = () => { if (!q) q = requestAnimationFrame(upd); };
+    upd(); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
+    return () => { cancelAnimationFrame(q); removeEventListener("scroll", on); removeEventListener("resize", on); };
+  }, []);
+  useEffect(() => { const a = document.querySelector<HTMLElement>('.s-index a[aria-current="true"]'), n = a?.closest(".s-index") as HTMLElement | null; if (a && n && n.scrollWidth > n.clientWidth) n.scrollTo({ left: a.offsetLeft - n.clientWidth / 2 + a.offsetWidth / 2, behavior: "smooth" }); }, [cur]);
   const groups = GROUPS.map((g) => ({ g, items: demos.filter((d) => d.group === g) })).filter((x) => x.items.length);
   return (
     <div className="s-wrap s-docs s-page">
       <nav className="s-index" aria-label="Índice de componentes">
         {groups.map(({ g, items }) => (
-          <div key={g}><span className="fx-label">{g}</span>{items.map((d) => <a key={d.id} href={`#/componentes/${d.id}`}>{d.title}</a>)}</div>
+          <div key={g}><span className="fx-label">{g}</span>{items.map((d) => <a key={d.id} href={`#/componentes/${d.id}`} aria-current={cur === d.id ? "true" : undefined}>{d.title}</a>)}</div>
         ))}
       </nav>
       <div className="s-docs__main">

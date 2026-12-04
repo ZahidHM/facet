@@ -6,6 +6,7 @@ import { useCopy, useSite } from "../lib/site";
 import { Preview } from "../sections/Brand";
 import { Code } from "../sections/Shared";
 import { Thumb, demoHref, templates, families } from "../templates";
+import { FwLogo } from "../sections/Logos";
 import { Sample } from "./Themes";
 
 function Hero() {
@@ -78,7 +79,7 @@ function Install() {
         <p className="s-lead">El código llega a tu repositorio y es tuyo. Sin runtime de estilos: el tema es CSS.</p>
         <dl className="s-fw">
           {([["React", "Componentes tipados", "Disponible"], ["Ant Design", "Tokens por tema, demo en vivo", "Disponible"], ["shadcn/ui", "Variables :root por tema", "Generado"], ["Tailwind v4", "Bloque @theme", "Generado"], ["Vue, Svelte, Angular", "Clases CSS fx-*", "Solo CSS"]] as const).map(([n, d, s]) => (
-            <div key={n}><dt>{n}</dt><dd>{d}</dd><dd className="s-fw__s">{s}</dd></div>
+            <div key={n}><dt><span className="s-fwn">{(n === "Vue, Svelte, Angular" ? ["vue", "svelte", "angular"] : [({ "React": "react", "Ant Design": "antd", "shadcn/ui": "shadcn", "Tailwind v4": "tailwind" } as Record<string, string>)[n]]).map((i) => <FwLogo key={i} id={i} size={18} />)} {n}</span></dt><dd>{d}</dd><dd className="s-fw__s">{s}</dd></div>
           ))}
         </dl>
       </div>

@@ -21,7 +21,16 @@ export function App() {
     document.documentElement.style.colorScheme = themeById(theme).scheme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeById(theme).color.bg);
   }, [theme]);
-  useEffect(() => { const el = page !== "demo" && sub ? document.getElementById(sub) : null; if (el) el.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0); }, [page, sub]);
+  // al entrar a una sección (#/componentes/tabs) se desplaza hasta ella y se reajusta cuando fuentes y demos terminan de cargar, salvo que la persona ya haya movido la página
+  useEffect(() => {
+    const el = page !== "demo" && sub ? document.getElementById(sub) : null;
+    if (!el) { window.scrollTo(0, 0); return; }
+    let moved = false; const stop = () => { moved = true; };
+    addEventListener("wheel", stop, { passive: true }); addEventListener("touchstart", stop, { passive: true }); addEventListener("keydown", stop);
+    const go = () => { if (!moved) el.scrollIntoView({ block: "start", behavior: "instant" as ScrollBehavior }); };
+    go(); document.fonts?.ready.then(() => requestAnimationFrame(go)); const t = [250, 700].map((ms) => setTimeout(go, ms));
+    return () => { t.forEach(clearTimeout); removeEventListener("wheel", stop); removeEventListener("touchstart", stop); removeEventListener("keydown", stop); };
+  }, [page, sub]);
 
   if (page === "demo") return <><Demo /><Dock /></>;
   const View = { "": Landing, componentes: Components, plantillas: Templates, temas: Themes, instalar: Docs, frameworks: Frameworks }[page] ?? Landing;

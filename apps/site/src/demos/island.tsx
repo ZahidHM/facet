@@ -7,8 +7,8 @@ export default function Demo() {
   const [playing, setPlaying] = useState(true);
   return (
     <div style={{ minHeight: 150, paddingTop: 8 }}>
-      <Island
-        compact={<span style={{ display: "flex", alignItems: "center", gap: 8, width: "100%" }}><Music2 size={15} /><span style={{ flex: 1, fontSize: 13, fontWeight: 600 }}>{playing ? "Reproduciendo" : "En pausa"}</span><span style={{ width: 7, height: 7, borderRadius: "50%", background: playing ? "var(--fx-ok)" : "#888" }} /></span>}
+      <Island width={340} height="auto" compactWidth={220}
+        compact={<span style={{ display: "flex", alignItems: "center", gap: 10, width: "100%" }}><Music2 size={15} style={{ flexShrink: 0 }} /><span style={{ flex: 1, fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" }}>{playing ? "Reproduciendo" : "En pausa"}</span><i aria-hidden style={{ display: "flex", alignItems: "flex-end", gap: 2, height: 12, flexShrink: 0 }}>{[0, 1, 2].map((k) => <b key={k} style={{ width: 3, height: playing ? 12 : 4, borderRadius: 2, background: "var(--fx-ok)", transformOrigin: "bottom", animation: playing ? `eq .9s ${k * 0.18}s ease-in-out infinite alternate` : "none", transition: "height .2s" }} />)}</i><style>{"@keyframes eq { from { transform: scaleY(.3); } to { transform: scaleY(1); } }"}</style></span>}
         expanded={
           <div style={{ display: "grid", gap: 10, width: "100%" }}>
             <div><div style={{ fontWeight: 700 }}>Midnight Drive</div><div style={{ fontSize: 12, opacity: 0.7 }}>Facet Sessions · 3:24</div></div>
