@@ -89,4 +89,4 @@ Los datos de las demos son de ejemplo y están rotulados así.
 
 ## Licencia
 
-[MIT](LICENSE)
+[PolyForm Noncommercial 1.0.0](LICENSE). Puedes ver, probar, estudiar y usar Facet en proyectos personales, de aprendizaje, investigación o sin fines de lucro. **El uso comercial requiere una licencia aparte**: abre un issue en este repositorio para pedirla.

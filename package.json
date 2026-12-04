@@ -1,7 +1,7 @@
 {
   "name": "facet",
   "private": true,
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "version": "0.1.0",
   "workspaces": [
     "packages/*",
