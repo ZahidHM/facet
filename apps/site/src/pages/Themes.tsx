@@ -27,7 +27,7 @@ export function Themes() {
   const { theme, setTheme } = useSite();
   return (
     <div className="s-wrap s-page">
-      <PageHead title="Nueve plantillas">Cada tarjeta renderiza el mismo bloque dentro de su tema. «Usar» lo aplica a todo el sitio; también puedes cambiarlo desde la isla inferior.</PageHead>
+      <PageHead title="Nueve temas">Cada tarjeta renderiza el mismo bloque dentro de su tema. «Usar» lo aplica a todo el sitio; también puedes cambiarlo desde la isla inferior.</PageHead>
       <div className="s-themes">
         {themes.map((t) => (
           <article key={t.id} className="s-theme" aria-label={t.name}>

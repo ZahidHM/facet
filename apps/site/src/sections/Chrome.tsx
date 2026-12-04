@@ -4,7 +4,7 @@ import { Button, Island } from "@facet/react";
 import { ArrowRight, ArrowUp, Blocks, Check, ChevronDown, ChevronRight, Copy, Layers, LayoutTemplate, LogOut, Menu, Monitor, Palette, Search, Smartphone, Terminal, X } from "lucide-react";
 import { GROUPS, demos } from "../lib/demos";
 import { useCopy, useNarrow, useRoute, useSite } from "../lib/site";
-import { demoHref, templates } from "../templates";
+import { demoHref, families, templates } from "../templates";
 import { Mark, Preview } from "./Brand";
 import { SearchPalette } from "./Search";
 
@@ -12,8 +12,8 @@ const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigat
 const groupFirst = (g: string) => demos.find((d) => d.group === g)?.id ?? "";
 const SHEET = [
   ["#/componentes", "Componentes", `${demos.length} demos en vivo`, Blocks],
-  ["#/plantillas", "Plantillas", `${templates.length} aplicaciones · web y móvil`, LayoutTemplate],
-  ["#/temas", "Temas", `${themes.length} plantillas de diseño`, Palette],
+  ["#/plantillas", "Plantillas", `${families.length} tipos · ${templates.length} variantes · web y móvil`, LayoutTemplate],
+  ["#/temas", "Temas", `${themes.length} temas de diseño`, Palette],
   ["#/frameworks", "Frameworks", "React, Ant Design, shadcn", Layers],
   ["#/instalar", "Instalación", "CLI y tokens CSS", Terminal],
 ] as const;
@@ -29,7 +29,7 @@ export function Logo({ tag }: { tag?: boolean }) {
 function ThemeSwatches({ onPick }: { onPick?: () => void }) {
   const { theme, setTheme } = useSite();
   return (
-    <div className="s-sw" role="group" aria-label="Plantillas">
+    <div className="s-sw" role="group" aria-label="Temas">
       {themes.map((t) => (
         <button key={t.id} type="button" aria-pressed={t.id === theme} onClick={() => { setTheme(t.id); onPick?.(); }} title={t.name}>
           <Preview t={t} /><span>{t.name}</span>
@@ -49,12 +49,12 @@ function Explore({ close }: { close: () => void }) {
         <a className="s-explore__fx" href="#/componentes/island" onClick={close}>Efectos · Isla dinámica <ArrowRight size={14} aria-hidden /></a>
       </section>
       <section aria-labelledby="ex-t">
-        <h2 id="ex-t"><a href="#/plantillas" onClick={close}>Plantillas <span>{templates.length}</span></a></h2>
-        <ul>{templates.filter((t) => t.id === t.family).map((t) => { const Icon = t.screens[0].Icon; return <li key={t.id}><a href={demoHref(t.thumb.web, "web", t.id)} onClick={close}><Icon size={14} aria-hidden />{t.name}<span>{t.kind}</span></a></li>; })}</ul>
+        <h2 id="ex-t"><a href="#/plantillas" onClick={close}>Plantillas <span>{families.length}</span></a></h2>
+        <ul>{families.map((f) => { const t = f.variants[0], Icon = t.screens[0].Icon; return <li key={f.id}><a href={demoHref(t.thumb.web, "web", t.id)} onClick={close}><Icon size={14} aria-hidden />{f.name}<span>{f.variants.map((v) => v.name).join(" · ")}</span></a></li>; })}</ul>
       </section>
       <section aria-labelledby="ex-p">
         <h2 id="ex-p"><a href="#/temas" onClick={close}>Temas <span>{themes.length}</span></a></h2>
-        <ThemeSwatches onPick={close} />
+        <ThemeSwatches />
       </section>
     </div>
   );
@@ -105,7 +105,7 @@ export function Nav({ page }: { page: string }) {
           </nav>
           <section className="s-sheet__sec" aria-labelledby="sh-demo"><h2 id="sh-demo">Demo en vivo</h2>
             <div className="s-sheet__cta"><a href={demoHref("resumen", "web")}><Button block variant="outline"><Monitor size={16} /> Web</Button></a><a href={demoHref("resumen", "movil")}><Button block><Smartphone size={16} /> Móvil</Button></a></div></section>
-          <section className="s-sheet__sec" aria-labelledby="sh-theme"><h2 id="sh-theme">Probar plantilla</h2><ThemeSwatches onPick={closeAll} /></section>
+          <section className="s-sheet__sec" aria-labelledby="sh-theme"><h2 id="sh-theme">Probar tema</h2><ThemeSwatches onPick={closeAll} /></section>
         </div>
       )}
       <SearchPalette open={find} onClose={() => setFind(false)} />
@@ -126,11 +126,11 @@ export function Footer() {
           <Logo tag />
           <p>Componentes, plantillas y temas para productos que quieren verse propios.</p>
           <button type="button" className="s-cmd" onClick={() => copy(cmd)} aria-label={`Copiar ${cmd}`}><code>{cmd}</code>{done === cmd ? <Check size={15} /> : <Copy size={15} />}</button>
-          <div className="s-foot__try"><span>Probar plantilla</span><ThemeSwatches /></div>
+          <div className="s-foot__try"><span>Probar tema</span><ThemeSwatches /></div>
         </div>
         <nav aria-label="Explorar" className="s-foot__col"><h2>Explorar</h2><ul>
           <li><a href="#/componentes">Componentes<small>{demos.length}</small></a></li>
-          <li><a href="#/plantillas">Plantillas<small>{templates.length}</small></a></li>
+          <li><a href="#/plantillas">Plantillas<small>{families.length}</small></a></li>
           <li><a href="#/temas">Temas<small>{themes.length}</small></a></li>
           <li><a href="#/componentes/island">Efectos · Isla dinámica</a></li>
         </ul></nav>

@@ -37,7 +37,7 @@ export function Components() {
         ))}
       </nav>
       <div className="s-docs__main">
-        <PageHead title="Componentes">{demos.length} demos en vivo con su código. Cambia la plantilla con la isla inferior, o compara cada demo en los nueve temas a la vez.</PageHead>
+        <PageHead title="Componentes">{demos.length} demos en vivo con su código. Cambia el tema con la isla inferior, o compara cada demo en los nueve temas a la vez.</PageHead>
         {groups.map(({ g, items }) => (
           <section key={g} aria-labelledby={`g-${slug(g)}`}>
             <h2 id={`g-${slug(g)}`} className="s-group">{g}</h2>

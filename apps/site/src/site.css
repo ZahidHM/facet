@@ -328,3 +328,11 @@ html[data-fx-switch] *, html[data-fx-switch] *::before, html[data-fx-switch] *::
 .s-dock__title .s-dock__sel b { margin: 0; } .s-dock__title .s-dock__list { left: 50%; right: auto; translate: -50% 0; min-width: 160px; }
 .s-dock__list button { grid-template-columns: 1fr auto; }
 .s-dock__head { position: relative; z-index: 6; } .s-dock__title:has(.s-dock__pick) { opacity: 1; }
+
+.s-var { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 4px; }
+.s-var button { min-height: 38px; padding: 0 16px; border-radius: var(--fx-r-pill); border: var(--fx-bw) solid var(--fx-line-strong); background: transparent; color: var(--fx-fg); font: 600 .9rem var(--fx-font); cursor: pointer; }
+.s-var button:hover { background: var(--fx-surface); } .s-var button[aria-pressed="true"] { background: var(--fx-fg); color: var(--fx-bg); border-color: var(--fx-fg); }
+@media (pointer: coarse) { .s-var button { min-height: 44px; } }
+.s-sw button span { white-space: normal; line-height: 1.15; min-width: 0; } .s-sw button { white-space: normal; }
+
+.s-explore .s-sw { grid-template-columns: repeat(2, minmax(0, 1fr)); }

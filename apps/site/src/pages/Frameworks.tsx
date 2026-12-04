@@ -27,7 +27,7 @@ const { token, dark } = antdTheme(themeById("${t.id}"));
 
   return (
     <div className="s-wrap s-page">
-      <PageHead title="Un tema, todos tus frameworks">La demo es Ant Design real, tematizado con los tokens de Facet. Cambia la plantilla desde la isla inferior y responde al instante.</PageHead>
+      <PageHead title="Un tema, todos tus frameworks">La demo es Ant Design real, tematizado con los tokens de Facet. Cambia el tema desde la isla inferior y responde al instante.</PageHead>
       <div className="s-split s-mt">
         <ConfigProvider theme={{ token: a.token, algorithm: a.dark ? antTheme.darkAlgorithm : antTheme.defaultAlgorithm }}>
           <section className="s-antd" aria-label="Demostración de Ant Design">

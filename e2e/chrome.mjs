@@ -82,7 +82,13 @@ await page.locator(".s-sheet .s-find").tap(); await sleep(400);
 check(await page.locator("dialog.s-pal[open]").count() === 1, "móvil: buscar desde la hoja");
 await page.keyboard.press("Escape"); await sleep(200);
 await go(page, "#/plantillas");
-check(await page.locator(".s-tpl").count() === 15, "Plantillas: una tarjeta por plantilla (15)");
+check(await page.locator(".s-tpl").count() === 5, "Plantillas: una tarjeta por tipo (5)");
+check(await page.locator(".s-tpl").nth(4).locator(".s-var button").count() === 3, "…con tres variantes dentro de cada tarjeta");
+await page.locator(".s-tpl").nth(4).locator(".s-var button", { hasText: "Dossier" }).click(); await sleep(300);
+check(await page.locator(".s-tpl").nth(4).locator(".s-tpl__screens li").first().innerText().then((t) => /Guía/.test(t)), "…elegir Dossier cambia sus pantallas");
+await page.locator(".s-tpl").nth(4).getByRole("link", { name: "Abrir versión web" }).first().click(); await sleep(500);
+check(page.url().includes("#/demo/dossier/guia/web"), "…y abre esa variante en la demo (" + page.url().split("#")[1] + ")");
+await go(page, "#/plantillas");
 check(await page.locator(".s-tpl").first().locator(".s-tpl__screens li").count() === 7, "…Atlas con sus 7 pantallas dentro");
 await page.screenshot({ path: OUT + "m-plantillas.png", fullPage: true });
 // versión web en el teléfono

@@ -6,7 +6,7 @@ export default function Demo() {
     <Accordion items={[
       { title: "¿Funciona con mi framework?", content: "Los componentes React usan clases fx-* de un CSS puro; en Ant Design y shadcn se exporta el tema." },
       { title: "¿Puedo crear mi propio tema?", content: "Sí: un tema son solo datos (colores, radios, tipografía, densidad, movimiento)." },
-      { title: "¿Hay modo claro y oscuro?", content: "Cada plantilla define su esquema; 4 son claras y 5 oscuras." },
+      { title: "¿Hay modo claro y oscuro?", content: "Cada tema define su esquema; 4 son claras y 5 oscuras." },
     ]} />
   );
 }

@@ -17,7 +17,7 @@ import { Dossier } from "./dossier/Dossier";
 import { Folio } from "./folio/Folio";
 import "./templates.css";
 
-export { templates, templateById, TEMPLATE_ID, demoHref, allScreens } from "./screens";
+export { templates, families, templateById, TEMPLATE_ID, demoHref, allScreens } from "./screens";
 export type { TemplateMeta, ScreenMeta } from "./screens";
 
 type Root = ComponentType<{ section: string; onSection: (s: string) => void }>;

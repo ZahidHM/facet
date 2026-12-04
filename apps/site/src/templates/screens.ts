@@ -153,8 +153,12 @@ const raw: TemplateMeta[] = [
 ];
 
 // agrupadas por familia (la clásica primero), en el orden en que aparecen las familias
-const famOrder = [...new Set(raw.map((t) => t.family))];
-export const templates: TemplateMeta[] = [...raw].sort((a, b) => famOrder.indexOf(a.family) - famOrder.indexOf(b.family));
+const famOrder = [...new Set(raw.map((t) => t.family!))];
+export const templates: TemplateMeta[] = [...raw].sort((a, b) => famOrder.indexOf(a.family!) - famOrder.indexOf(b.family!));
+
+/** Tipos de plantilla: cada uno agrupa sus variantes (la clásica primero). */
+const FAMILY_NAMES: Record<string, string> = { atlas: "Panel de administración", bazar: "Tienda", sprint: "Proyectos", relay: "Mensajes", lumen: "Sitio web" };
+export const families = famOrder.map((id) => ({ id, name: FAMILY_NAMES[id] ?? id, variants: templates.filter((t) => t.family === id) }));
 
 export const templateById = (id?: string) => templates.find((t) => t.id === id) ?? templates[0];
 export const TEMPLATE_ID = templates[0].id;

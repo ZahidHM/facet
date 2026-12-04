@@ -5,7 +5,7 @@ import { ArrowRight, Check, Copy, Monitor, Smartphone, Terminal } from "lucide-r
 import { useCopy, useSite } from "../lib/site";
 import { Preview } from "../sections/Brand";
 import { Code } from "../sections/Shared";
-import { Thumb, demoHref, templates } from "../templates";
+import { Thumb, demoHref, templates, families } from "../templates";
 import { Sample } from "./Themes";
 
 function Hero() {
@@ -14,9 +14,9 @@ function Hero() {
   const cmd = "npx facet init";
   return (
     <section className="s-hero s-wrap">
-      <h1 className="fx-display s-display">Cambia de plantilla,<br />no de código.</h1>
+      <h1 className="fx-display s-display">Cambia de tema,<br />no de código.</h1>
       <div className="s-hero__row">
-        <p className="s-lead">Facet reúne componentes y una aplicación de ejemplo completa en nueve plantillas. Un atributo HTML cambia la forma, la tipografía, la densidad y el movimiento de toda la interfaz.</p>
+        <p className="s-lead">Facet reúne componentes y aplicaciones de ejemplo completas en cinco tipos de plantilla, cada una en tres variantes, y nueve temas. Un atributo HTML cambia la forma, la tipografía, la densidad y el movimiento de toda la interfaz.</p>
         <div className="s-cta">
           <a href={demoHref()}><Button size="lg">Abrir la demo <ArrowRight size={16} /></Button></a>
           <button type="button" className="s-cmd" onClick={() => copy(cmd)} aria-label={`Copiar ${cmd}`}><Terminal size={15} aria-hidden /><code>{cmd}</code>{done === cmd ? <Check size={15} /> : <Copy size={15} />}</button>
@@ -34,8 +34,8 @@ function Worlds() {
   const { theme, setTheme } = useSite();
   return (
     <section id="sec-worlds" className="s-section" aria-labelledby="worlds">
-      <div className="s-wrap s-sec-head"><h2 id="worlds" className="fx-display s-h2">No son nueve paletas.</h2><p className="s-lead">Cada plantilla cambia el radio, el borde, la sombra, la tipografía y la velocidad. Debajo, el mismo bloque de interfaz en cada una.</p>
-        <div className="s-jump" role="group" aria-label="Ir a una plantilla">{themes.map((t) => <button key={t.id} type="button" onClick={() => document.querySelector(`[data-world="${t.id}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" })}><Preview t={t} /><span>{t.name}</span></button>)}</div></div>
+      <div className="s-wrap s-sec-head"><h2 id="worlds" className="fx-display s-h2">No son nueve paletas.</h2><p className="s-lead">Cada tema cambia el radio, el borde, la sombra, la tipografía y la velocidad. Debajo, el mismo bloque de interfaz en cada tema.</p>
+        <div className="s-jump" role="group" aria-label="Ir a un tema">{themes.map((t) => <button key={t.id} type="button" onClick={() => document.querySelector(`[data-world="${t.id}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" })}><Preview t={t} /><span>{t.name}</span></button>)}</div></div>
       <div className="s-worlds">
         {themes.map((t) => (
           <Theme key={t.id} id={t.id} className="s-world" data-world={t.id}>
@@ -55,7 +55,7 @@ function Showcase() {
   const { theme } = useSite();
   return (
     <section id="sec-atlas" className="s-section s-wrap" aria-labelledby="apps">
-      <div className="s-sec-head"><h2 id="apps" className="fx-display s-h2">Quince aplicaciones reales, no capturas.</h2><p className="s-lead">Cinco familias —panel, tienda, proyectos, mensajes y sitio— con tres variantes cada una, y cada variante con su propia estructura. Funcionan: formularios con validación, tablas con filtros, arrastrar y soltar, descargas.</p></div>
+      <div className="s-sec-head"><h2 id="apps" className="fx-display s-h2">Cinco tipos de plantilla, quince aplicaciones reales.</h2><p className="s-lead">Cinco familias —panel, tienda, proyectos, mensajes y sitio— con tres variantes cada una, y cada variante con su propia estructura. Funcionan: formularios con validación, tablas con filtros, arrastrar y soltar, descargas.</p></div>
       <ul className="s-cards">
         {templates.filter((t) => t.id === t.family).map((t) => (
           <li key={t.id} className="s-tcard">
@@ -65,7 +65,7 @@ function Showcase() {
           </li>
         ))}
       </ul>
-      <p style={{ marginTop: 28 }}><a href="#/plantillas"><Button variant="soft">Ver las {templates.length} plantillas <ArrowRight size={16} /></Button></a></p>
+      <p style={{ marginTop: 28 }}><a href="#/plantillas"><Button variant="soft">Ver las {templates.length} variantes <ArrowRight size={16} /></Button></a></p>
     </section>
   );
 }

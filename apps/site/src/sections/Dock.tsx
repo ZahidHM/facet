@@ -11,7 +11,7 @@ const read = (): Pos => { try { const v = JSON.parse(localStorage.getItem(KEY) |
 const clamp = (v: number, a: number, b: number) => Math.min(Math.max(v, a), Math.max(a, b));
 
 /**
- * Isla dinámica: control central de plantilla.
+ * Isla dinámica: control central de la demo (variante, versión y tema).
  * - Se puede arrastrar y lanzar a cualquier parte; al abrirse se reubica para caber siempre en pantalla. Recuerda dónde la dejaste.
  * - En la demo, la pastilla cerrada cambia Web ⇄ Móvil con un toque, sin abrirla.
  */
@@ -100,7 +100,7 @@ export function Dock() {
   return (
     <div className="s-dock" data-moving={live !== null} onPointerDown={onDown} onKeyDown={onKey} onClickCapture={(e) => { if (blockClick.current) { e.preventDefault(); e.stopPropagation(); } }}
       style={{ transform: `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)` }}>
-      <Island open={open} onOpenChange={setOpen} width={420} height="auto" compactWidth={cw} onMeasure={setEh} label="Cambiar plantilla"
+      <Island open={open} onOpenChange={setOpen} width={420} height="auto" compactWidth={cw} onMeasure={setEh} label="Cambiar tema"
         compact={<><Palette size={15} aria-hidden /><b className="s-dock__name">{cur.name}</b></>}
         compactAction={inDemo ? (
           <button type="button" className="s-dock__dev" onClick={toggle} aria-label={device === "movil" ? "Versión móvil activa. Cambiar a web" : "Versión web activa. Cambiar a móvil"} title={device === "movil" ? "Móvil · cambiar a web" : "Web · cambiar a móvil"}><Dev size={16} aria-hidden /></button>
@@ -122,7 +122,7 @@ export function Dock() {
                     </ul>
                   )}
                 </span>
-              ) : <><Palette size={14} aria-hidden /> Plantilla <b>{cur.name}</b></>}</span>
+              ) : <><Palette size={14} aria-hidden /> Tema <b>{cur.name}</b></>}</span>
               <span className="s-dock__r">
                 <button type="button" className="s-dock__close" aria-pressed={reduced} onClick={() => setReduced(!reduced)} aria-label="Reducir movimiento" title={reduced ? "Movimiento reducido: toca para activar las animaciones" : "Reducir movimiento: apaga las animaciones"}>{reduced ? <ZapOff size={16} /> : <Zap size={16} />}</button>
                 <button type="button" className="s-dock__close" onClick={() => setOpen(false)} aria-label="Cerrar" title="Cerrar"><X size={16} /></button>
@@ -136,7 +136,7 @@ export function Dock() {
               </div>
             </>)}
             <p className="s-dock__lbl">Tema</p>
-            <div className="s-dock__grid" role="group" aria-label="Plantillas de diseño">
+            <div className="s-dock__grid" role="group" aria-label="Temas">
               {themes.map((t) => (
                 <button key={t.id} type="button" title={`Tema ${t.name}`} aria-pressed={t.id === theme} onClick={() => setTheme(t.id)}
                   style={{ background: t.color.bg, color: t.color.fg, fontFamily: t.font.display, fontWeight: t.font.displayWeight, borderColor: t.color.lineStrong }}>
