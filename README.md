@@ -48,16 +48,6 @@ apps/site        sitio con las demos, 15 plantillas (5 tipos × 3 variantes) y d
 
 Para crear un tema, añade un objeto a `themes.ts` y ejecuta `npm run build:core && npm test`.
 
-## Pendiente
-
-- Publicar la CLI en npm.
-- Envoltorios para Vue, Svelte y Angular (las clases CSS ya funcionan).
-- Demo en vivo de shadcn/ui y Tailwind; hoy solo se genera el CSS.
-- Auditoría manual con lector de pantalla.
-- Dividir el bundle del sitio (1,1 MB por Ant Design).
-
-Los datos de las demos son de ejemplo.
-
 ## Licencia
 
 [PolyForm Noncommercial 1.0.0](LICENSE). El uso comercial requiere una licencia aparte; escríbeme abriendo un issue.
