@@ -30,7 +30,7 @@ npm test
 npm run build
 ```
 
-La CLI aún no está en npm. Desde este repo:
+CLI (`init`, `add`, `list`, `theme`, `export`):
 
 ```bash
 node packages/cli/bin/facet.mjs init --theme obsidian
