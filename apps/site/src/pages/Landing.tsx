@@ -12,7 +12,7 @@ import { Sample } from "./Themes";
 function Hero() {
   const { theme } = useSite();
   const { copy, done } = useCopy();
-  const cmd = "npx facetui init";
+  const cmd = "npx @zahidhm/facetui init";
   return (
     <section className="s-hero s-wrap">
       <h1 className="fx-display s-display">Cambia de tema,<br />no de código.</h1>
@@ -83,7 +83,7 @@ function Install() {
           ))}
         </dl>
       </div>
-      <Code title="terminal" code={`npx facetui init --theme paper\nnpx facetui add button card stat table\n\n# otros frameworks\nnpx facetui export antd paper\nnpx facetui export shadcn paper\nnpx facetui export tailwind`} />
+      <Code title="terminal" code={`npx @zahidhm/facetui init --theme paper\nnpx @zahidhm/facetui add button card stat table\n\n# otros frameworks\nnpx @zahidhm/facetui export antd paper\nnpx @zahidhm/facetui export shadcn paper\nnpx @zahidhm/facetui export tailwind`} />
     </section>
   );
 }

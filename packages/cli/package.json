@@ -1,5 +1,5 @@
 {
-  "name": "facetui",
+  "name": "@zahidhm/facetui",
   "version": "0.1.0",
   "type": "module",
   "description": "CLI de Facet: instala temas y componentes en tu proyecto (estilo shadcn).",

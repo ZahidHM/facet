@@ -17,14 +17,14 @@ export function Frameworks() {
   const [tab, setTab] = useState<"antd" | "shadcn" | "tailwind" | "css">("antd");
   const a = useMemo(() => antdTheme(t), [t]);
   const antdCode = `import { ConfigProvider, theme } from "antd";
-import { antdTheme, themeById } from "@facet/core";   // o: npx facetui export antd ${t.id}
+import { antdTheme, themeById } from "@facet/core";   // o: npx @zahidhm/facetui export antd ${t.id}
 
 const { token, dark } = antdTheme(themeById("${t.id}"));
 
 <ConfigProvider theme={{ token, algorithm: dark ? theme.darkAlgorithm : theme.defaultAlgorithm }}>
   <App />
 </ConfigProvider>`;
-  const code = { antd: antdCode, shadcn: `/* npx facetui export shadcn ${t.id}  →  pega en tu globals.css */\n${shadcnCss(t)}`, tailwind: `/* Tailwind v4:  @import "tailwindcss";  @import "./facet-tailwind.css";\n   npx facetui export tailwind > facet-tailwind.css  →  bg-fx-surface text-fx-fg rounded-fx-card */\n${tailwindCss()}`, css: `<link rel="stylesheet" href="facet.css">\n\n<section class="fx-root" data-fx-theme="${t.id}">\n  <div class="fx-card"><div class="fx-card__body">\n    <h3 class="fx-card__title">Hola</h3>\n    <button class="fx-btn fx-btn--primary">Acción</button>\n  </div></div>\n</section>\n<!-- Funciona igual en Vue, Svelte, Angular o HTML puro: solo son clases. -->` }[tab];
+  const code = { antd: antdCode, shadcn: `/* npx @zahidhm/facetui export shadcn ${t.id}  →  pega en tu globals.css */\n${shadcnCss(t)}`, tailwind: `/* Tailwind v4:  @import "tailwindcss";  @import "./facet-tailwind.css";\n   npx @zahidhm/facetui export tailwind > facet-tailwind.css  →  bg-fx-surface text-fx-fg rounded-fx-card */\n${tailwindCss()}`, css: `<link rel="stylesheet" href="facet.css">\n\n<section class="fx-root" data-fx-theme="${t.id}">\n  <div class="fx-card"><div class="fx-card__body">\n    <h3 class="fx-card__title">Hola</h3>\n    <button class="fx-btn fx-btn--primary">Acción</button>\n  </div></div>\n</section>\n<!-- Funciona igual en Vue, Svelte, Angular o HTML puro: solo son clases. -->` }[tab];
 
   return (
     <div className="s-wrap s-page">

@@ -116,7 +116,7 @@ export function Nav({ page }: { page: string }) {
 export function Footer() {
   const { theme } = useSite();
   const { copy, done } = useCopy();
-  const cmd = "npx facetui init";
+  const cmd = "npx @zahidhm/facetui init";
   const cur = themeById(theme);
   const soon = (l: string) => <li><span className="s-foot__soon">{l}<small>Pronto</small></span></li>;
   return (
