@@ -1,9 +1,14 @@
 {
   "name": "@zahidhm/facetui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "CLI de Facet: instala temas y componentes en tu proyecto (estilo shadcn).",
   "bin": { "facetui": "bin/facet.mjs" },
   "license": "SEE LICENSE IN LICENSE",
-  "files": ["bin", "registry.json", "LICENSE"]
+  "files": ["bin", "registry.json", "LICENSE", "README.md"],
+  "repository": { "type": "git", "url": "git+https://github.com/ZahidHM/facet.git", "directory": "packages/cli" },
+  "homepage": "https://github.com/ZahidHM/facet#readme",
+  "bugs": "https://github.com/ZahidHM/facet/issues",
+  "author": "Zahid Hernandez",
+  "keywords": ["design-system", "theming", "ui", "react", "shadcn", "tailwind", "antd", "cli"]
 }
