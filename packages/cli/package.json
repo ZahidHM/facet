@@ -1,8 +1,9 @@
 {
-  "name": "facet-ui",
+  "name": "facetui",
   "version": "0.1.0",
   "type": "module",
   "description": "CLI de Facet: instala temas y componentes en tu proyecto (estilo shadcn).",
-  "bin": { "facet": "bin/facet.mjs" },
-  "files": ["bin", "registry.json"]
+  "bin": { "facetui": "bin/facet.mjs" },
+  "license": "SEE LICENSE IN LICENSE",
+  "files": ["bin", "registry.json", "LICENSE"]
 }

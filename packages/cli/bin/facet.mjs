@@ -35,7 +35,7 @@ const commands = {
     console.log("Componentes:\n  " + Object.keys(reg.components).join("\n  ") + "\n\nTemas:\n  " + Object.entries(reg.themes).map(([k, v]) => `${k} (${v.scheme})`).join("\n  "));
   },
   theme() {
-    const id = args[0] ?? die("uso: facet theme <id>"); theme(id);
+    const id = args[0] ?? die("uso: facetui theme <id>"); theme(id);
     const c = cfg(); writeFileSync(cfgPath, JSON.stringify({ ...c, theme: id }, null, 2) + "\n");
     console.log(`Tema por defecto: ${id}. Úsalo con data-fx-theme="${id}" (todos los temas ya están en facet.css).`);
   },
@@ -44,10 +44,10 @@ const commands = {
     if (kind === "antd") console.log(JSON.stringify(t.antd, null, 2));
     else if (kind === "shadcn") console.log(t.shadcn);
     else if (kind === "tailwind") console.log(reg.tailwind);
-    else die("uso: facet export <antd|shadcn|tailwind> [tema]");
+    else die("uso: facetui export <antd|shadcn|tailwind> [tema]");
   },
   help() {
-    console.log(`facet — temas y componentes premium\n\n  init [--dir src/facet] [--theme aurora]   copia facet.css (9 temas) y crea facet.json\n  add <componentes…|all>                     copia el código del componente (y sus dependencias)\n  list                                       componentes y temas\n  theme <id>                                 cambia el tema por defecto\n  export <antd|shadcn|tailwind> [tema]       imprime el adaptador para otro framework`);
+    console.log(`facetui — temas y componentes\n\n  init [--dir src/facet] [--theme aurora]   copia facet.css (9 temas) y crea facet.json\n  add <componentes…|all>                     copia el código del componente (y sus dependencias)\n  list                                       componentes y temas\n  theme <id>                                 cambia el tema por defecto\n  export <antd|shadcn|tailwind> [tema]       imprime el adaptador para otro framework`);
   },
 };
 (commands[cmd] ?? commands.help)();
