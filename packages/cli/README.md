@@ -21,7 +21,9 @@ npx @zahidhm/facetui add button card stat table
 
 | Comando | Qué hace |
 | --- | --- |
-| `init [--theme id] [--dir ruta]` | Crea la configuración y el CSS de temas |
+| `init [--for "descripción"] [--theme id] [--dir ruta] [--react] [--no-install]` | Elige el tema según el uso, copia el CSS, `fonts.css` (e instala las fuentes) y crea `FACET.md` (instrucciones para la IA) |
+| `suggest "descripción"` | Propone tema, tipografía y estructura para tu producto |
+| `check [carpeta] [--strict] [--json]` | Detecta señales de diseño genérico (degradados morados, cursivas de adorno, relleno…); sale con 1 si hay errores |
 | `add <componentes…>` / `add all` | Copia componentes y sus dependencias |
 | `list` | Lista componentes y temas |
 | `theme <id>` | Cambia el tema por defecto |

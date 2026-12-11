@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { themes } from "@facet/core";
 
 const KEY = "facet-theme-v2";
-export const DEFAULT_THEME = "paper";
+export const DEFAULT_THEME = "mesh";
 const read = () => { try { const v = localStorage.getItem(KEY); return themes.some((t) => t.id === v) ? (v as string) : DEFAULT_THEME; } catch { return DEFAULT_THEME; } };
 
 const MKEY = "facet-motion";
@@ -17,14 +17,28 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   const [reduced, setR] = useState(() => { try { return localStorage.getItem(MKEY) === "reduced"; } catch { return false; } });
   const setReduced = (r: boolean) => { setR(r); try { localStorage.setItem(MKEY, r ? "reduced" : "full"); } catch { /* sin almacenamiento */ } };
   useEffect(() => { document.documentElement.dataset.fxMotion = reduced ? "reduced" : "full"; }, [reduced]);
+  // los <a> internos navegan sin recargar; se respetan clic con modificadores, target, descargas, enlaces externos y anclas de la misma página
+  useEffect(() => {
+    const click = (e: MouseEvent) => {
+      const a = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download")) return;
+      const u = new URL(a.href);
+      if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+      e.preventDefault(); navigate(u.pathname + u.search + u.hash);
+    };
+    document.addEventListener("click", click); return () => document.removeEventListener("click", click);
+  }, []);
   return <Ctx.Provider value={{ theme, setTheme, reduced, setReduced }}>{children}</Ctx.Provider>;
 }
 
-/** Router por hash: #/pagina/a/b → { page, sub, parts } */
+/** Router por History API: /pagina/a/b → { page, sub, parts }. Los enlaces antiguos #/pagina se convierten al cargar. */
+export const NAV = "facet:nav";
+if (typeof location !== "undefined" && location.hash.startsWith("#/")) history.replaceState(null, "", location.hash.slice(1));
+export function navigate(path: string) { history.pushState(null, "", path); dispatchEvent(new Event(NAV)); }
 export function useRoute() {
-  const parse = () => { const parts = location.hash.replace(/^#\/?/, "").split("/"); return { page: parts[0] ?? "", sub: parts[1] ?? "", parts }; };
+  const parse = () => { const parts = location.pathname.replace(/^\/|\/$/g, "").split("/"); return { page: parts[0] ?? "", sub: parts[1] ?? "", parts }; };
   const [r, set] = useState(parse);
-  useEffect(() => { const h = () => set(parse()); addEventListener("hashchange", h); return () => removeEventListener("hashchange", h); }, []);
+  useEffect(() => { const h = () => set(parse()); addEventListener("popstate", h); addEventListener(NAV, h); return () => { removeEventListener("popstate", h); removeEventListener(NAV, h); }; }, []);
   return r;
 }
 

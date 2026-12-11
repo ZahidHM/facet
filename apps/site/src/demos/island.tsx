@@ -1,4 +1,4 @@
-export const meta = { title: "Island · isla dinámica", group: "Especiales", desc: "Pastilla que se expande con resorte. Aquí, un reproductor; pulsa para abrir y Esc para cerrar." };
+export const meta = { title: "Island · isla dinámica", group: "Feedback", desc: "Pastilla que se expande con resorte. Aquí, un reproductor; pulsa para abrir y Esc para cerrar." };
 import { useState } from "react";
 import { Island } from "@facet/react";
 import { Music2, Pause, Play, SkipForward } from "lucide-react";

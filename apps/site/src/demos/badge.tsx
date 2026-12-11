@@ -7,7 +7,7 @@ export default function Demo() {
     <div style={{ display: "grid", gap: 12 }}>
       {(["soft", "solid", "outline"] as const).map((v) => (
         <div key={v} style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          {tones.map((t) => <Badge key={t} tone={t} variant={v} dot={v === "soft"}>{t}</Badge>)}
+          {tones.map((t) => <Badge key={t} tone={t} variant={v} dot>{t}</Badge>)}
         </div>
       ))}
     </div>

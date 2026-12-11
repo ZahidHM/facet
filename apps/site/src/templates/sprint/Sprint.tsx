@@ -1,6 +1,6 @@
 import { useState, type DragEvent } from "react";
 import { AreaChart, Avatar, AvatarGroup, Badge, BarChart, Button, Card, Checkbox, Donut, Field, Input, Modal, Select, Stat, Textarea } from "@facet/react";
-import { Activity, GripVertical, KanbanSquare, LayoutList, Plus, Rocket, Trash2 } from "lucide-react";
+import { Activity, GripVertical, KanbanSquare, LayoutList, Plus, Trash2 } from "lucide-react";
 import { useToasts } from "../kit";
 
 type St = "todo" | "doing" | "review" | "done";
@@ -36,7 +36,7 @@ export function Sprint({ section, onSection }: { section: string; onSection: (s:
   return (
     <div className="sp">
       <nav className="sp-rail" aria-label="Vistas">
-        <span className="sp-logo" aria-hidden><Rocket size={18} /></span>
+        <span className="sp-logo" aria-hidden>S</span>
         {nav.map(([id, l, Icon]) => <button key={id} type="button" className="sp-rail__b" aria-current={id === cur[0] ? "page" : undefined} onClick={() => onSection(id)} title={l}><Icon size={20} aria-hidden /><span>{l}</span></button>)}
       </nav>
       <div className="sp-main">

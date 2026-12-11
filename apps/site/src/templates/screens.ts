@@ -1,4 +1,4 @@
-import { Activity, AtSign, BarChart3, Blocks, BookOpen, Boxes, CalendarDays, Code2, CreditCard, Flag, FolderOpen, GanttChart, Gauge, Hash, History, Inbox, KanbanSquare, LayoutDashboard, LayoutGrid, LayoutList, LifeBuoy, Lock, Mail, Megaphone, MessageSquare, MessagesSquare, Package, PieChart, Receipt, Send, Settings, ShoppingCart, Sparkles, Star, Store, Table2, Tag, TrendingUp, Truck, Users, type LucideIcon } from "lucide-react";
+import { Activity, AtSign, BarChart3, Blocks, BookOpen, Boxes, CalendarDays, Code2, CreditCard, Flag, FolderOpen, GanttChart, Gauge, Hash, History, Inbox, KanbanSquare, LayoutDashboard, LayoutGrid, LayoutList, LifeBuoy, Lock, Mail, Megaphone, MessageSquare, MessagesSquare, Package, PieChart, Receipt, Send, Settings, ShoppingCart, PanelTop, Star, Store, Table2, Tag, TrendingUp, Truck, Users, type LucideIcon } from "lucide-react";
 
 export type ScreenMeta = { id: string; name: string; desc: string; Icon: LucideIcon };
 export type TemplateMeta = {
@@ -145,7 +145,7 @@ const raw: TemplateMeta[] = [
     id: "folio", family: "lumen", variant: "Folio", name: "Folio", kind: "Portafolio", layout: "Editorial · tipografía grande · casos", thumb: { web: "portada", phone: "proyectos" },
     desc: "Portafolio de estudio estilo Framer/Awwwards: tipografía de gran tamaño, cuadrícula de casos y página de caso.",
     screens: [
-      { id: "portada", name: "Portada", desc: "Manifiesto, casos y clientes.", Icon: Sparkles },
+      { id: "portada", name: "Portada", desc: "Manifiesto, casos y clientes.", Icon: PanelTop },
       { id: "proyectos", name: "Proyectos", desc: "Filtro por disciplina y caso abierto.", Icon: FolderOpen },
       { id: "contacto", name: "Contacto", desc: "Brief con validación.", Icon: Mail },
     ],
@@ -162,7 +162,7 @@ export const families = famOrder.map((id) => ({ id, name: FAMILY_NAMES[id] ?? id
 
 export const templateById = (id?: string) => templates.find((t) => t.id === id) ?? templates[0];
 export const TEMPLATE_ID = templates[0].id;
-export const demoHref = (screen?: string, device: "web" | "movil" = "web", template: string = TEMPLATE_ID) => `#/demo/${template}/${screen ?? templateById(template).screens[0].id}/${device}`;
+export const demoHref = (screen?: string, device: "web" | "movil" = "web", template: string = TEMPLATE_ID) => `/demo/${template}/${screen ?? templateById(template).screens[0].id}/${device}`;
 export const allScreens = templates.flatMap((t) => t.screens.map((s) => ({ ...s, template: t })));
 // iconos sin uso directo aquí pero exportados para las plantillas
 export { CalendarDays, MessageSquare };

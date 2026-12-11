@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { themes } from "@facet/core";
+import { aiGuide, themes } from "@facet/core";
 import { Button, Theme } from "@facet/react";
 import { ArrowRight, Check, Copy, Monitor, Smartphone, Terminal } from "lucide-react";
 import { useCopy, useSite } from "../lib/site";
@@ -66,7 +66,7 @@ function Showcase() {
           </li>
         ))}
       </ul>
-      <p style={{ marginTop: 28 }}><a href="#/plantillas"><Button variant="soft">Ver las {templates.length} variantes <ArrowRight size={16} /></Button></a></p>
+      <p style={{ marginTop: 28 }}><a href="/plantillas"><Button variant="soft">Ver las {templates.length} variantes <ArrowRight size={16} /></Button></a></p>
     </section>
   );
 }
@@ -88,7 +88,32 @@ function Install() {
   );
 }
 
-const SECTIONS = [["sec-worlds", "Plantillas"], ["sec-atlas", "Aplicación"], ["sec-install", "Instalación"]] as const;
+function ForAI() {
+  const { theme } = useSite();
+  const prompt = `Crea [lo que quieres] con Facet.
+1. Ejecuta: npx @zahidhm/facetui init --for "[describe el producto]"
+2. Lee FACET.md y sigue sus pasos.
+3. Al terminar ejecuta: npx @zahidhm/facetui check y corrige hasta que pase.`;
+  return (
+    <section id="sec-ia" className="s-section s-wrap s-install" aria-labelledby="ia">
+      <div>
+        <h2 id="ia" className="fx-display s-h2">Que tu IA lo haga sola.</h2>
+        <p className="s-lead">Pega este mensaje en tu asistente (Claude Code, Cursor, Codex…). Él se encarga del resto.</p>
+        <ol className="s-steps">
+          <li>Elige el tema según tu producto, instala sus fuentes y deja las instrucciones en el proyecto.</li>
+          <li>Construye siguiendo esas instrucciones.</li>
+          <li>Pasa el chequeo anti-genérico y corrige lo que marque.</li>
+        </ol>
+      </div>
+      <div>
+        <Code title="Mensaje para tu IA" code={prompt} />
+        <details className="s-more"><summary>Ver las instrucciones completas</summary><Code title="FACET.md" code={aiGuide(theme)} /></details>
+      </div>
+    </section>
+  );
+}
+
+const SECTIONS = [["sec-worlds", "Plantillas"], ["sec-atlas", "Aplicación"], ["sec-install", "Instalación"], ["sec-ia", "Para tu IA"]] as const;
 
 /** Navegación de la portada: barra adhesiva con la sección actual resaltada y salto suave (sin tocar el hash, que es del router). */
 function LandingNav() {
@@ -107,4 +132,4 @@ function LandingNav() {
   );
 }
 
-export function Landing() { return <><Hero /><LandingNav /><Worlds /><Showcase /><Install /></>; }
+export function Landing() { return <><Hero /><LandingNav /><Worlds /><Showcase /><Install /><ForAI /></>; }

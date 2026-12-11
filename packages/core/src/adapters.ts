@@ -17,7 +17,7 @@ export function vars(t: Theme): Record<string, string> {
     "--fx-blur": x.blur, "--fx-sheen": x.sheen, "--fx-edge": x.edge, "--fx-shadow": x.shadow, "--fx-shadow-sm": x.shadowSm,
     "--fx-btn-shadow": x.btnShadow, "--fx-hover": x.hover, "--fx-lift": x.lift, "--fx-press": x.press,
     "--fx-bg-image": x.bgImage, "--fx-primary-bg": x.primaryBg, "--fx-primary-bd": x.primaryBd, "--fx-island-bg": x.islandBg,
-    "--fx-ease": m.ease, "--fx-dur": m.dur,
+    "--fx-dark": t.scheme === "dark" ? "1" : "0", "--fx-ease": m.ease, "--fx-dur": m.dur,
     "--fx-sw-w": s.sw?.w ?? "44px", "--fx-sw-h": s.sw?.h ?? "26px", "--fx-sw-off": s.sw?.off ?? "1",
   };
 }
@@ -48,10 +48,10 @@ export function antdTheme(t: Theme) {
   };
 }
 
-/** shadcn/ui: variables `:root` con los nombres que esperan sus componentes. */
-export function shadcnCss(t: Theme): string {
+/** shadcn/ui: variables con los nombres que esperan sus componentes. `selector` limita el alcance (por defecto `:root`). */
+export function shadcnCss(t: Theme, selector = ":root"): string {
   const c = t.color;
-  return block(":root", {
+  return block(selector, {
     "--background": c.bg, "--foreground": c.fg, "--card": c.surface, "--card-foreground": c.fg, "--popover": c.surface, "--popover-foreground": c.fg,
     "--primary": c.accent, "--primary-foreground": c.accentFg, "--secondary": c.elevated, "--secondary-foreground": c.fg,
     "--muted": c.elevated, "--muted-foreground": c.muted, "--accent": c.elevated, "--accent-foreground": c.fg,
@@ -63,6 +63,9 @@ export function shadcnCss(t: Theme): string {
 export const tailwindCss = () => `@theme inline {
   --color-fx-bg: var(--fx-bg);
   --color-fx-surface: var(--fx-surface);
+  --color-fx-card: var(--fx-card);
+  --color-fx-field: var(--fx-field);
+  --color-fx-line-strong: var(--fx-line-strong);
   --color-fx-elevated: var(--fx-elevated);
   --color-fx-fg: var(--fx-fg);
   --color-fx-muted: var(--fx-muted);

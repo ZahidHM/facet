@@ -2,10 +2,13 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent as RKeyboa
 import { themes, themeById } from "@facet/core";
 import { Island } from "@facet/react";
 import { ArrowLeft, Monitor, Palette, Smartphone, X, Zap, ZapOff, ChevronDown, Check } from "lucide-react";
-import { useNarrow, useRoute, useSite } from "../lib/site";
+import { navigate, useNarrow, useRoute, useSite } from "../lib/site";
 import { demoHref, templateById, templates } from "../templates";
 
-const KEY = "facet-dock", M = 10, TAP = 6;
+let shown = false; // el aviso sale una vez por carga, no en cada cambio de página
+const KEY = "facet-dock", FROM = "facet-from", M = 10, TAP = 6;
+/** Última página del sitio antes de entrar a una demo: a ahí vuelve «Atrás», sin importar cuántas pantallas o variantes se hayan visto. */
+const origin = () => { try { return sessionStorage.getItem(FROM) || "/plantillas"; } catch { return "/plantillas"; } };
 type Pos = { fx: number; fy: number } | null;
 const read = (): Pos => { try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); return v && typeof v.fx === "number" && typeof v.fy === "number" ? v : null; } catch { return null; } };
 const clamp = (v: number, a: number, b: number) => Math.min(Math.max(v, a), Math.max(a, b));
@@ -26,6 +29,16 @@ export function Dock() {
   const coarse = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches;
 
   const [open, setOpen] = useState(false), [vopen, setVopen] = useState(false);
+  // aviso de bienvenida: en cada carga del sitio la isla brilla y dice para qué sirve; se apaga al tocarla o a los 10 s
+  const [intro, setIntro] = useState(false);
+  const endIntro = useCallback(() => setIntro(false), []);
+  useEffect(() => {
+    if (shown) return;
+    const a = setTimeout(() => { shown = true; setIntro(true); }, 900), b = setTimeout(endIntro, 10900);
+    return () => { clearTimeout(a); clearTimeout(b); };
+  }, [endIntro]);
+  useEffect(() => { if (open) endIntro(); }, [open, endIntro]);
+  useEffect(() => { if (!inDemo) try { sessionStorage.setItem(FROM, location.pathname + location.search); } catch { /* sin almacenamiento */ } }, [inDemo, page, parts]);
   const [pos, setPos] = useState<Pos>(read);
   const [live, setLive] = useState<{ cx: number; cy: number } | null>(null);
   const [vp, setVp] = useState({ w: innerWidth, h: innerHeight });
@@ -96,10 +109,12 @@ export function Dock() {
   };
 
   const Dev = device === "movil" ? Smartphone : Monitor;
-  const toggle = () => { location.hash = demoHref(screen, device === "movil" ? "web" : "movil", tpl); };
-  return (
-    <div className="s-dock" data-moving={live !== null} onPointerDown={onDown} onKeyDown={onKey} onClickCapture={(e) => { if (blockClick.current) { e.preventDefault(); e.stopPropagation(); } }}
+  const toggle = () => { navigate(demoHref(screen, device === "movil" ? "web" : "movil", tpl)); };
+  return (<>
+    <div className="s-dock" data-moving={live !== null} data-intro={intro && !open || undefined} onPointerDown={(e) => { endIntro(); onDown(e); }} onKeyDown={onKey} onClickCapture={(e) => { if (blockClick.current) { e.preventDefault(); e.stopPropagation(); } }}
       style={{ transform: `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0)` }}>
+      {inDemo && !open && <a className="s-back" href={origin()} aria-label="Volver a donde estabas" title="Volver a donde estabas"><ArrowLeft size={18} aria-hidden /></a>}
+      {intro && !open && <p className={"s-dock__tip" + (top > vp.h / 2 ? " s-dock__tip--up" : "")} role="status">{inDemo ? "Tu isla: cambia web/móvil, tema y plantilla. También se arrastra." : "Tu isla: cambia el tema de todo el sitio. Se puede arrastrar."}</p>}
       <Island open={open} onOpenChange={setOpen} width={420} height="auto" compactWidth={cw} onMeasure={setEh} label="Cambiar tema"
         compact={<><Palette size={15} aria-hidden /><b className="s-dock__name">{cur.name}</b></>}
         compactAction={inDemo ? (
@@ -108,14 +123,14 @@ export function Dock() {
         expanded={
           <div className="s-dock__e" style={{ position: "relative" }}>
             <div className="s-dock__head" data-drag title="Arrastra para mover · doble clic para restablecer la posición" onDoubleClick={reset}>
-              {inDemo ? <a className="s-dock__exit" href="#/plantillas" aria-label="Salir de la demo" title="Salir de la demo y volver a las plantillas"><ArrowLeft size={15} aria-hidden /> Salir</a> : <span />}
+              {inDemo ? <a className="s-dock__exit" href={origin()} aria-label="Salir de la demo" title="Salir de la demo y volver a las plantillas"><ArrowLeft size={15} aria-hidden /> Salir</a> : <span />}
               <span className="s-dock__title">{inDemo ? (
                 <span className="s-dock__pick">
                   <button type="button" className="s-dock__sel" aria-haspopup="listbox" aria-expanded={vopen} aria-label={`Plantilla ${templateById(tpl).name}. Cambiar variante`} title="Cambiar de variante de plantilla" onClick={() => setVopen(!vopen)}><b>{templateById(tpl).name}</b><ChevronDown size={14} aria-hidden /></button>
                   {vopen && (
                     <ul className="s-dock__list" role="listbox" aria-label="Variante de la plantilla" onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); setVopen(false); } }}>
                       {fam.map((t) => (
-                        <li key={t.id}><button type="button" role="option" aria-selected={t.id === tpl} autoFocus={t.id === tpl} onClick={() => { setVopen(false); location.hash = demoHref(t.screens.some((x) => x.id === screen) ? screen : t.screens[0].id, device, t.id); }}>
+                        <li key={t.id}><button type="button" role="option" aria-selected={t.id === tpl} autoFocus={t.id === tpl} onClick={() => { setVopen(false); navigate(demoHref(t.screens.some((x) => x.id === screen) ? screen : t.screens[0].id, device, t.id)); }}>
                           <b>{t.name}</b>{t.id === tpl && <Check size={14} aria-hidden />}
                         </button></li>
                       ))}
@@ -131,21 +146,21 @@ export function Dock() {
             {inDemo && (<>
               <p className="s-dock__lbl">Versión</p>
               <div className="s-dock__seg" role="group" aria-label="Versión">
-                <button type="button" title="Ver la versión web" aria-pressed={device === "web"} onClick={() => { location.hash = demoHref(screen, "web", tpl); }}><Monitor size={15} aria-hidden /> Web</button>
-                <button type="button" title="Ver la versión móvil" aria-pressed={device === "movil"} onClick={() => { location.hash = demoHref(screen, "movil", tpl); }}><Smartphone size={15} aria-hidden /> Móvil</button>
+                <button type="button" title="Ver la versión web" aria-pressed={device === "web"} onClick={() => { navigate(demoHref(screen, "web", tpl)); }}><Monitor size={15} aria-hidden /> Web</button>
+                <button type="button" title="Ver la versión móvil" aria-pressed={device === "movil"} onClick={() => { navigate(demoHref(screen, "movil", tpl)); }}><Smartphone size={15} aria-hidden /> Móvil</button>
               </div>
             </>)}
             <p className="s-dock__lbl">Tema</p>
             <div className="s-dock__grid" role="group" aria-label="Temas">
               {themes.map((t) => (
                 <button key={t.id} type="button" title={`Tema ${t.name}`} aria-pressed={t.id === theme} onClick={() => setTheme(t.id)}
-                  style={{ background: t.color.bg, color: t.color.fg, fontFamily: t.font.display, fontWeight: t.font.displayWeight, borderColor: t.color.lineStrong }}>
-                  <i style={{ background: t.color.accent }} /><span>{t.name}</span>
+                  style={{ background: t.color.bg, color: t.color.fg, borderColor: t.color.lineStrong, "--dot": t.color.accent, "--dot2": t.color.accent2 } as React.CSSProperties}>
+                  <i aria-hidden="true" /><span>{t.name}</span>
                 </button>
               ))}
             </div>
           </div>
         } />
     </div>
-  );
+  </>);
 }

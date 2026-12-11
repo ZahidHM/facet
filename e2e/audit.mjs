@@ -115,7 +115,7 @@ for (const kind of ["desktop", "mobile"]) {
     await go(page, "#/demo/atlas/resumen/web");
     for (const [label, hash] of [["Clientes", "clientes"], ["Componentes", "componentes"], ["Ajustes", "ajustes"], ["Resumen", "resumen"]]) {
       await page.locator(".fx-side").getByRole("button", { name: label }).click(); await sleep(300);
-      (page.url().includes(`/${hash}/`) ? ok : fail)(`desktop navegación lateral → ${hash} (${page.url().split("#")[1]})`);
+      (page.url().includes(`/${hash}/`) ? ok : fail)(`desktop navegación lateral → ${hash} (${new URL(page.url()).pathname})`);
     }
     await page.locator(".fx-side").getByRole("button", { name: "Clientes" }).click(); await sleep(300);
     await page.getByLabel("Buscar clientes").last().fill("sofía"); await sleep(200);
@@ -139,7 +139,7 @@ for (const kind of ["desktop", "mobile"]) {
     await page.getByRole("button", { name: "Abrir menú" }).tap(); await sleep(400);
     (await page.locator(".s-sheet").count() ? ok : fail)("móvil menú abre");
     await page.locator(".s-sheet__nav a").filter({ hasText: /^Plantillas/ }).tap(); await sleep(500);
-    (await page.locator(".s-sheet").count() === 0 && page.url().endsWith("#/plantillas") ? ok : fail)("móvil menú navega y se cierra");
+    (await page.locator(".s-sheet").count() === 0 && page.url().endsWith("/plantillas") ? ok : fail)("móvil menú navega y se cierra");
     await go(page, "#/demo/atlas/resumen/movil");
     for (const l of ["Clientes", "Analítica", "Facturación", "Resumen"]) { await page.locator(".fx-tabbar").getByRole("button", { name: l }).tap(); await sleep(300); (page.url().includes("/" + l.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase() + "/") ? ok : fail)(`móvil tab «${l}»`); }
     await go(page, "#/demo/atlas/componentes/movil");

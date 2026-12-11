@@ -29,7 +29,7 @@ check(await page.locator("#s-mega").count() === 1, "hover abre el menú (puntero
 await page.mouse.move(700, 600); await sleep(500);
 check(await page.locator("#s-mega").count() === 0, "al salir con el puntero se cierra");
 await page.getByRole("button", { name: "Explorar" }).click(); await page.locator("#s-mega").getByRole("link", { name: /Navegación/ }).click(); await sleep(500);
-check(page.url().includes("#/componentes/"), `un grupo del menú lleva a su demo (${page.url().split("#")[1]})`);
+check(page.url().includes("/componentes/"), `un grupo del menú lleva a su demo (${new URL(page.url()).pathname})`);
 await page.evaluate(() => scrollTo(0, 400)); await sleep(300);
 check(await page.locator(".s-nav[data-stuck=true]").count() === 1 && (await page.locator(".s-nav").boundingBox()).y === 0, "header sticky con borde al hacer scroll");
 // buscador
@@ -40,7 +40,7 @@ const first = await page.locator(".s-pal__item").first().innerText();
 check(/isla/i.test(first), `buscar «isla» → primer resultado: ${first.split("\n")[0]}`);
 await page.screenshot({ path: OUT + "d-search.png" });
 await page.keyboard.press("Enter"); await sleep(500);
-check(page.url().includes("#/componentes/island") && await page.locator("dialog.s-pal[open]").count() === 0, "Enter abre el resultado y cierra el buscador");
+check(page.url().includes("/componentes/island") && await page.locator("dialog.s-pal[open]").count() === 0, "Enter abre el resultado y cierra el buscador");
 await page.keyboard.press("/"); await sleep(300);
 await page.keyboard.type("usar obsidian"); await sleep(200); await page.keyboard.press("Enter"); await sleep(400);
 check(await page.evaluate(() => document.documentElement.dataset.fxTheme) === "obsidian", "el buscador también aplica temas");
@@ -87,7 +87,7 @@ check(await page.locator(".s-tpl").nth(4).locator(".s-var button").count() === 3
 await page.locator(".s-tpl").nth(4).locator(".s-var button", { hasText: "Dossier" }).click(); await sleep(300);
 check(await page.locator(".s-tpl").nth(4).locator(".s-tpl__screens li").first().innerText().then((t) => /Guía/.test(t)), "…elegir Dossier cambia sus pantallas");
 await page.locator(".s-tpl").nth(4).getByRole("link", { name: "Abrir versión web" }).first().click(); await sleep(500);
-check(page.url().includes("#/demo/dossier/guia/web"), "…y abre esa variante en la demo (" + page.url().split("#")[1] + ")");
+check(page.url().includes("/demo/dossier/guia/web"), "…y abre esa variante en la demo (" + new URL(page.url()).pathname + ")");
 await go(page, "#/plantillas");
 check(await page.locator(".s-tpl").first().locator(".s-tpl__screens li").count() === 7, "…Atlas con sus 7 pantallas dentro");
 await page.screenshot({ path: OUT + "m-plantillas.png", fullPage: true });

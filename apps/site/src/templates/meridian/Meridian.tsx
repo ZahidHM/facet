@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { AreaChart, Avatar, Badge, Button, Field, Input, Modal, Progress, Select, Switch } from "@facet/react";
-import { Blocks, Cloud, CornerDownLeft, CreditCard, Database, Download, GitBranch, LayoutDashboard, Mail, MessageSquare, Plug, Rocket, Search, Users, X, type LucideIcon } from "lucide-react";
+import { Blocks, Cloud, CornerDownLeft, CreditCard, Database, Download, GitBranch, LayoutDashboard, Mail, MessageSquare, Plug, Search, Users, X, type LucideIcon } from "lucide-react";
 import { download, toCsv, useToasts } from "../kit";
 import "./meridian.css";
 
@@ -60,7 +60,7 @@ export function Meridian({ section, onSection }: { section: string; onSection: (
       <div className="mr-main">
         <header className="mr-top"><h1 className="mr-h1">{cur[1]}</h1><span className="fx-spacer" />
           <button type="button" className="mr-find" onClick={() => setPal(true)} aria-label="Buscar o ir a"><Search size={15} aria-hidden /><span>Buscar o ir a…</span><kbd>Ctrl K</kbd></button>
-          <Avatar name="Zoe Vega" online /></header>
+          <Avatar name="Zoe Vega" /></header>
         <main className="mr-body">
           {cur[0] === "panel" && <Panel {...{ live, setLive, rps, p95, errs, log, dep, redeploy }} />}
           {cur[0] === "equipo" && <Equipo {...{ team, setTeam, setInvite, exportTeam, push, note }} />}
@@ -108,7 +108,7 @@ function Panel({ live, setLive, rps, p95, errs, log, dep, redeploy }: { live: bo
         <div className="mr-num">{last.toLocaleString("es-MX")}<small>req/s</small></div>
         <AreaChart data={rps} height={170} label={`Solicitudes por segundo, últimas ${rps.length} lecturas`} />
       </Tile>
-      <Tile cls="mr-t-lat" title="Latencia p95" aside={<Badge tone={p95 < 250 ? "ok" : "warn"} dot>{p95 < 250 ? "Dentro del SLO" : "Cerca del límite"}</Badge>}>
+      <Tile cls="mr-t-lat" title="Latencia p95" aside={<Badge tone={p95 < 250 ? "ok" : "warn"}>{p95 < 250 ? "Dentro del SLO" : "Cerca del límite"}</Badge>}>
         <div className="mr-num">{p95}<small>ms</small></div><Progress value={Math.round((p95 / 300) * 100)} label={`Latencia p95 ${p95} de 300 ms`} />
       </Tile>
       <Tile cls="mr-t-err" title="Errores 5xx" aside={<span className="fx-muted">{err} por minuto</span>}>
@@ -119,8 +119,8 @@ function Panel({ live, setLive, rps, p95, errs, log, dep, redeploy }: { live: bo
       </Tile>
       <Tile cls="mr-t-dep" title="Despliegues">
         <ul className="mr-rows">{DEPLOYS.map(([n, env]) => { const s = dep[n]; return (
-          <li key={n}><Rocket size={16} aria-hidden /><span className="mr-rows__t"><b>{n}</b><small className="fx-muted">{env}</small></span>
-            {s && <Badge tone={s === "Listo" ? "ok" : "warn"} dot>{s}</Badge>}
+          <li key={n}><GitBranch size={16} aria-hidden /><span className="mr-rows__t"><b>{n}</b><small className="fx-muted">{env}</small></span>
+            {s && <Badge tone={s === "Listo" ? "ok" : "warn"}>{s}</Badge>}
             <Button size="sm" variant="outline" loading={s === "Compilando"} onClick={() => redeploy(n)} aria-label={`Redesplegar ${n}`}>Redesplegar</Button></li>); })}</ul>
       </Tile>
       <Tile cls="mr-t-log" title="Actividad reciente">
@@ -144,7 +144,7 @@ function Equipo({ team, setTeam, setInvite, exportTeam, push, note }: { team: Me
       <ul className="mr-list">
         {rows.map((m) => (
           <li key={m.id}><Avatar name={m.name} /><span className="mr-rows__t"><b>{m.name}</b><small className="fx-muted">{m.email}</small></span>
-            {m.pending && <Badge tone="warn" dot>Pendiente</Badge>}
+            {m.pending && <Badge tone="warn">Pendiente</Badge>}
             {m.role === "Propietario" ? <Badge tone="accent">Propietario</Badge>
               : <Select value={m.role} aria-label={`Rol de ${m.name}`} onChange={(e) => { setTeam((t) => t.map((x) => x.id === m.id ? { ...x, role: e.target.value as Role } : x)); push(`${m.name}: ahora es ${e.target.value}`); }}>{ROLES.map((r) => <option key={r}>{r}</option>)}</Select>}
             {m.role !== "Propietario" && <Button size="icon" variant="ghost" aria-label={`Quitar a ${m.name}`} onClick={() => setDel(m)}><X size={16} /></Button>}</li>))}
@@ -191,7 +191,7 @@ function Integraciones({ apps, setApps, push, note }: { apps: App[]; setApps: (f
       <ul className="mr-list">
         {rows.map((a) => (
           <li key={a.id}><span className="mr-ico"><a.Icon size={18} aria-hidden /></span><span className="mr-rows__t"><b>{a.name}</b><small className="fx-muted">{a.desc}</small></span>
-            <Badge tone={a.on ? "ok" : "neutral"} dot>{a.busy ? "Conectando…" : a.on ? "Conectada" : "Sin conectar"}</Badge>
+            <Badge tone={a.on ? "ok" : "neutral"}>{a.busy ? "Conectando…" : a.on ? "Conectada" : "Sin conectar"}</Badge>
             {a.on ? <Button size="sm" variant="outline" onClick={() => setDel(a)} aria-label={`Desconectar ${a.name}`}>Desconectar</Button>
               : <Button size="sm" loading={a.busy} onClick={() => connect(a)} aria-label={`Conectar ${a.name}`}><Plug size={14} /> Conectar</Button>}</li>))}
         {!rows.length && <li className="mr-empty fx-muted">No hay integraciones en esta vista.</li>}

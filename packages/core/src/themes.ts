@@ -24,9 +24,13 @@ export type Theme = {
 const INTER = '"Inter Variable", Inter, system-ui, sans-serif';
 const MONO = '"JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace';
 const SPACE = '"Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif';
-const FRAUNCES = '"Fraunces Variable", Fraunces, Georgia, serif';
+const SERIF4 = '"Source Serif 4 Variable", "Source Serif 4", Georgia, serif';
 const ROBOTO = '"Roboto Flex Variable", Roboto, system-ui, sans-serif';
 const SOURCE = '"Source Sans 3 Variable", "Source Sans 3", system-ui, sans-serif';
+const BRICOLAGE = '"Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif';
+const NEWSREADER = '"Newsreader Variable", Newsreader, Georgia, serif';
+const PLEX = '"IBM Plex Sans Variable", "IBM Plex Sans", system-ui, sans-serif';
+const ARCHIVO = '"Archivo Variable", Archivo, system-ui, sans-serif';
 const GEIST = '"Geist Variable", Geist, system-ui, sans-serif';
 const SPRING = "cubic-bezier(0.22, 1, 0.36, 1)";
 const none = "none";
@@ -40,7 +44,7 @@ export const themes: Theme[] = [
     id: "aurora", name: "Aurora", tagline: "Glass violeta con glow.", scheme: "dark",
     color: { bg: "#090b14", surface: "#111525", elevated: "#191f35", card: "rgba(25,31,53,0.62)", field: "rgba(255,255,255,0.05)", fg: "#f4f5fc", muted: "#9aa2bd", line: "rgba(255,255,255,0.09)", lineStrong: "rgba(255,255,255,0.18)", accent: "#7a55f0", accentFg: "#ffffff", accent2: "#4f8cff", ok: "#35c98a", warn: "#f3b75e", bad: "#f06c83" },
     shape: { rCard: "22px", rCtl: "14px", rPill: "999px", bw: "1px", sw: { w: "44px", h: "26px" } },
-    font: { sans: INTER, display: INTER, mono: MONO, displayWeight: "650", tracking: "-0.025em", labelCase: none, btnTracking: "0" },
+    font: { sans: INTER, display: BRICOLAGE, mono: MONO, displayWeight: "700", tracking: "-0.025em", labelCase: none, btnTracking: "0" },
     density: { ctlH: "40px", pad: "16px", fs: "14px" },
     fx: { blur: "18px", sheen: "linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0) 42%)", edge: "inset 0 1px 0 rgba(255,255,255,0.08)", shadow: "0 1px 2px rgba(0,0,0,.3), 0 18px 40px -16px rgba(0,0,0,.6)", shadowSm: "0 1px 2px rgba(0,0,0,.3), 0 6px 14px -6px rgba(0,0,0,.45)", btnShadow: "0 8px 20px -8px rgba(139,92,246,.55)", hover: "brightness(1.12)", lift: "translateY(-1px)", press: "scale(.97)", bgImage: [blob("139,92,246", .24, 620, "12% 0%"), blob("79,140,255", .18, 520, "92% 8%")].join(", "), primaryBg: "linear-gradient(135deg,#7a55f0,#5b5ee8)", primaryBd: "rgba(255,255,255,.18)", islandBg: "#000" },
     motion: { ease: SPRING, dur: "220ms" },
@@ -49,18 +53,18 @@ export const themes: Theme[] = [
     id: "obsidian", name: "Obsidian", tagline: "Negro OLED, un solo acento ámbar, bordes finos.", scheme: "dark",
     color: { bg: "#000000", surface: "#0a0a0a", elevated: "#151515", card: "#0a0a0a", field: "#0f0f0f", fg: "#ededed", muted: "#9a9a9a", line: "#242424", lineStrong: "#3a3a3a", accent: "#f5a524", accentFg: "#0a0a0a", accent2: "#ffd479", ok: "#3ecf8e", warn: "#f5a524", bad: "#ff6369" },
     shape: { rCard: "12px", rCtl: "8px", rPill: "999px", bw: "1px", sw: { w: "38px", h: "22px" } },
-    font: { sans: INTER, display: INTER, mono: MONO, displayWeight: "600", tracking: "-0.03em", labelCase: none, btnTracking: "0" },
+    font: { sans: INTER, display: ARCHIVO, mono: MONO, displayWeight: "800", tracking: "-0.035em", labelCase: none, btnTracking: "0" },
     density: { ctlH: "36px", pad: "14px", fs: "13.5px" },
     fx: { blur: "0px", sheen: none, edge: none, shadow: none, shadowSm: none, btnShadow: none, hover: "brightness(1.15)", lift: "none", press: "scale(.985)", bgImage: none, primaryBg: "#f5a524", primaryBd: "transparent", islandBg: "#151515" },
     motion: { ease: "cubic-bezier(0.2, 0, 0, 1)", dur: "140ms" },
   },
   {
-    id: "paper", name: "Paper", tagline: "Editorial cálido: serif, crema y tinta.", scheme: "light",
-    color: { bg: "#f6f1e7", surface: "#fffdf8", elevated: "#efe8d8", card: "#fffdf8", field: "#fffdf8", fg: "#1d1a14", muted: "#6b6354", line: "rgba(29,26,20,0.14)", lineStrong: "rgba(29,26,20,0.38)", accent: "#b4411f", accentFg: "#fffdf8", accent2: "#2f5d50", ok: "#276b43", warn: "#8a5a00", bad: "#b3261e" },
-    shape: { rCard: "6px", rCtl: "4px", rPill: "999px", bw: "1px", sw: { w: "40px", h: "22px" } },
-    font: { sans: INTER, display: FRAUNCES, mono: MONO, displayWeight: "500", tracking: "-0.02em", labelCase: none, btnTracking: "0" },
+    id: "paper", name: "Paper", tagline: "Editorial cálido: serif de lectura, crema y tinta azul de bolígrafo.", scheme: "light",
+    color: { bg: "#f6f1e7", surface: "#fffdf8", elevated: "#efe8d8", card: "#fffdf8", field: "#fffdf8", fg: "#1d1a14", muted: "#6b6354", line: "rgba(29,26,20,0.14)", lineStrong: "rgba(29,26,20,0.38)", accent: "#27408b", accentFg: "#fffdf8", accent2: "#2f5d50", ok: "#276b43", warn: "#8a5a00", bad: "#b3261e" },
+    shape: { rCard: "9px", rCtl: "6px", rPill: "999px", bw: "1px", sw: { w: "40px", h: "22px" } },
+    font: { sans: PLEX, display: SERIF4, mono: MONO, displayWeight: "600", tracking: "-0.015em", labelCase: none, btnTracking: "0" },
     density: { ctlH: "40px", pad: "18px", fs: "15px" },
-    fx: { blur: "0px", sheen: none, edge: none, shadow: "0 1px 0 rgba(29,26,20,.06), 0 10px 24px -18px rgba(29,26,20,.35)", shadowSm: "0 1px 0 rgba(29,26,20,.06)", btnShadow: none, hover: "brightness(.94)", lift: none, press: "translateY(1px)", bgImage: none, primaryBg: "#b4411f", primaryBd: "transparent", islandBg: "#1d1a14" },
+    fx: { blur: "0px", sheen: none, edge: none, shadow: "0 1px 0 rgba(29,26,20,.06), 0 10px 24px -18px rgba(29,26,20,.35)", shadowSm: "0 1px 0 rgba(29,26,20,.06)", btnShadow: none, hover: "brightness(.94)", lift: none, press: "translateY(1px)", bgImage: none, primaryBg: "#27408b", primaryBd: "transparent", islandBg: "#1d1a14" },
     motion: { ease: "ease-out", dur: "160ms" },
   },
   {
@@ -94,7 +98,7 @@ export const themes: Theme[] = [
     id: "ledger", name: "Ledger", tagline: "Panel empresarial clásico: barra lateral oscura, contenido claro, denso.", scheme: "light",
     color: { bg: "#f4f6fa", surface: "#ffffff", elevated: "#edf0f6", card: "#ffffff", field: "#ffffff", fg: "#1d273b", muted: "#556178", line: "#e0e5ec", lineStrong: "#aab4c5", accent: "#206bc4", accentFg: "#ffffff", accent2: "#4299e1", ok: "#237a3b", warn: "#9a5b00", bad: "#c62828" },
     shape: { rCard: "6px", rCtl: "4px", rPill: "999px", bw: "1px", sw: { w: "40px", h: "22px" } },
-    font: { sans: SOURCE, display: SOURCE, mono: MONO, displayWeight: "700", tracking: "-0.01em", labelCase: none, btnTracking: "0.01em" },
+    font: { sans: PLEX, display: PLEX, mono: MONO, displayWeight: "600", tracking: "-0.01em", labelCase: none, btnTracking: "0.01em" },
     density: { ctlH: "36px", pad: "14px", fs: "14.5px" },
     fx: { blur: "0px", sheen: none, edge: none, shadow: "0 1px 2px rgba(29,39,59,.06), 0 1px 0 rgba(29,39,59,.04)", shadowSm: "0 1px 2px rgba(29,39,59,.08)", btnShadow: none, hover: "brightness(1.08)", lift: "none", press: "scale(.98)", bgImage: none, primaryBg: "#206bc4", primaryBd: "transparent", islandBg: "#182136" },
     side: { bg: "#182136", fg: "#e9eef8", muted: "#a3b1c9", line: "rgba(255,255,255,0.10)", accent: "#7fb4f3" },
@@ -114,11 +118,13 @@ export const themes: Theme[] = [
     id: "nord", name: "Nord Soft", tagline: "Pasteles fríos, radios amplios y sombras suaves.", scheme: "light",
     color: { bg: "#eef2f7", surface: "#ffffff", elevated: "#e5eaf2", card: "#ffffff", field: "#ffffff", fg: "#2e3440", muted: "#566176", line: "rgba(46,52,64,0.1)", lineStrong: "rgba(46,52,64,0.28)", accent: "#4a6a94", accentFg: "#ffffff", accent2: "#81a1c1", ok: "#2f7a4b", warn: "#8c5a0c", bad: "#b3414f" },
     shape: { rCard: "20px", rCtl: "12px", rPill: "999px", bw: "1px", sw: { w: "44px", h: "26px" } },
-    font: { sans: INTER, display: INTER, mono: MONO, displayWeight: "600", tracking: "-0.02em", labelCase: none, btnTracking: "0" },
+    font: { sans: INTER, display: NEWSREADER, mono: MONO, displayWeight: "500", tracking: "-0.02em", labelCase: none, btnTracking: "0" },
     density: { ctlH: "40px", pad: "18px", fs: "14px" },
     fx: { blur: "0px", sheen: none, edge: none, shadow: "0 1px 2px rgba(46,52,64,.05), 0 14px 32px -16px rgba(46,52,64,.18)", shadowSm: "0 1px 2px rgba(46,52,64,.06), 0 4px 10px -4px rgba(46,52,64,.14)", btnShadow: "0 4px 10px -4px rgba(74,106,148,.5)", hover: "brightness(1.07)", lift: "translateY(-1px)", press: "scale(.98)", bgImage: none, primaryBg: "#4a6a94", primaryBd: "transparent", islandBg: "#2e3440" },
     motion: { ease: SPRING, dur: "220ms" },
   },
 ];
 
-export const themeById = (id: string): Theme => themes.find((t) => t.id === id) ?? themes[0];
+/** Tema por defecto: sobrio y con voz propia (no el glass violeta). */
+export const defaultTheme = "obsidian";
+export const themeById = (id: string): Theme => themes.find((t) => t.id === id) ?? themes.find((t) => t.id === defaultTheme)!;

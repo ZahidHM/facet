@@ -79,7 +79,7 @@ function Queue({ tickets, setTickets, now, push }: { tickets: Ticket[]; setTicke
           {list.length === 0 && <li className="so-none fx-muted">{q ? `Nada coincide con «${q}».` : "No hay tickets en esta vista."}</li>}
           {list.map((x) => { const [s, tone] = sla(x, now); return (
             <li key={x.id}><button type="button" className="so-row" data-on={sel === x.id} onClick={() => pick(x.id)}>
-              <span className="so-row__top"><Badge tone={PRI[x.pri][1]} dot>{x.pri}</Badge><small className="fx-muted">{x.id} · {x.chan}</small></span>
+              <span className="so-row__top"><Badge tone={PRI[x.pri][1]}>{x.pri}</Badge><small className="fx-muted">{x.id} · {x.chan}</small></span>
               <b>{x.subj}</b>
               <span className="so-row__bot"><span className="fx-muted">{CUST[x.cust].name} · {x.agent ?? "Sin asignar"}</span><Badge tone={tone}>{s}</Badge></span>
             </button></li>); })}
@@ -180,7 +180,7 @@ export function Soporte({ section, onSection }: { section: string; onSection: (s
     <div className="so" data-sec={sec}>
       <header className="so-top"><span className="so-brand">Mesa de ayuda</span>
         <nav aria-label="Secciones">{nav.map(([id, l]) => <button key={id} type="button" aria-current={sec === id ? "page" : undefined} onClick={() => onSection(id)}>{l}{id === "cola" && late > 0 && <Badge tone="bad">{late}</Badge>}</button>)}</nav>
-        <span className="fx-spacer" /><Avatar name={ME} size="sm" online /></header>
+        <span className="fx-spacer" /><Avatar name={ME} size="sm" /></header>
       <main className="so-body">{sec === "cola" ? <Queue tickets={tickets} setTickets={setTickets} now={now} push={push} /> : sec === "metricas" ? <Metrics tickets={tickets} now={now} /> : <Base push={push} />}</main>
       <nav className="so-bar" aria-label="Secciones">{nav.map(([id, l, I]) => <button key={id} type="button" aria-current={sec === id ? "page" : undefined} onClick={() => onSection(id)}><I size={22} aria-hidden /><span>{id === "base" ? "Base" : l}</span>{id === "cola" && late > 0 && <i>{late}</i>}</button>)}</nav>
       {view}

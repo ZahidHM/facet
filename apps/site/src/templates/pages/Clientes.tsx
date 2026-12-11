@@ -46,13 +46,13 @@ export function Clientes({ q, setQ, toast }: Ctx) {
             { key: "pick", header: <span className="fx-sr">Seleccionar</span>, render: (r) => <Checkbox label={<span className="fx-sr">Seleccionar {r.name}</span>} checked={picked.includes(r.id)} onChange={() => togglePick(r.id)} /> },
             { key: "name", header: "Cliente", render: (r) => <button type="button" className="t-rowbtn" onClick={() => setSel(r)}><Avatar name={r.name} size="sm" /><span><b>{r.name}</b><br /><span className="fx-muted">{r.email}</span></span></button> },
             { key: "plan", header: "Plan" },
-            { key: "status", header: "Estado", render: (r) => <Badge tone={r.status} dot>{label[r.status]}</Badge> },
+            { key: "status", header: "Estado", render: (r) => <Badge tone={r.status}>{label[r.status]}</Badge> },
             { key: "mrr", header: "MRR", num: true, render: (r) => money(r.mrr) },
           ]} />
         </div>
         <Card className="fx-show-sm">
           <ul className="fx-stack" style={{ listStyle: "none", margin: 0, padding: 0 }}>
-            {shown.map((r) => <li key={r.id}><button type="button" className="t-rowbtn" onClick={() => setSel(r)}><Avatar name={r.name} /><span style={{ minWidth: 0 }}><b>{r.name}</b><br /><span className="fx-muted">{r.plan} · {money(r.mrr)}</span></span><span className="fx-spacer" /><Badge tone={r.status} dot>{label[r.status]}</Badge></button></li>)}
+            {shown.map((r) => <li key={r.id}><button type="button" className="t-rowbtn" onClick={() => setSel(r)}><Avatar name={r.name} /><span style={{ minWidth: 0 }}><b>{r.name}</b><br /><span className="fx-muted">{r.plan} · {money(r.mrr)}</span></span><span className="fx-spacer" /><Badge tone={r.status}>{label[r.status]}</Badge></button></li>)}
           </ul>
         </Card>
       </>}

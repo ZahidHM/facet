@@ -38,7 +38,7 @@ function Family({ f }: { f: (typeof families)[number] }) {
 export function Templates() {
   return (
     <div className="s-wrap s-page">
-      <PageHead title="Plantillas">{families.length} tipos de plantilla con tres variantes cada uno. La variante cambia la estructura, no solo los colores; el tema activo se aplica a todas. Cada una en versión web y móvil.</PageHead>
+      <PageHead eyebrow="Pantallas completas" title="Plantillas" meta={[<><b>{families.length}</b> tipos</>, <><b>3</b> variantes c/u</>, "Web y móvil", "Usan el tema activo"]}>Cada variante cambia la estructura, no solo los colores. Elige una, mírala en web o móvil y ábrela en la demo.</PageHead>
       <div className="s-tpls">{families.map((f) => <Family key={f.id} f={f} />)}</div>
     </div>
   );

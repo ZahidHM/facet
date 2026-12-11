@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button, Card, Checkbox, Field, Input } from "@facet/react";
-import { Github, Mail, Zap } from "lucide-react";
+import { Github, Mail } from "lucide-react";
 
 export function Acceso({ onEnter }: { onEnter: () => void }) {
   const [mode, setMode] = useState<"in" | "up">("in");
@@ -15,7 +15,7 @@ export function Acceso({ onEnter }: { onEnter: () => void }) {
   return (
     <div className="t-auth">
       <section className="t-auth__form">
-        <div className="fx-brand" style={{ padding: 0 }}><span className="fx-brand__mark"><Zap size={15} /></span>Atlas</div>
+        <div className="fx-brand" style={{ padding: 0 }}><span className="fx-brand__mark">A</span>Atlas</div>
         <div className="fx-stack" style={{ maxWidth: 380, width: "100%", margin: "auto" }}>
           <div><h1 className="fx-display fx-h2" style={{ fontSize: "2rem" }}>{mode === "in" ? "Bienvenida de vuelta" : "Crea tu cuenta"}</h1><p className="fx-muted" style={{ marginTop: 6 }}>{mode === "in" ? "Entra para ver tu panel." : "14 días gratis, sin tarjeta."}</p></div>
           <form className="fx-stack" onSubmit={(ev) => { ev.preventDefault(); submit(); }} noValidate>

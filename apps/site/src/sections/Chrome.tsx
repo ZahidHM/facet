@@ -11,16 +11,16 @@ import { SearchPalette } from "./Search";
 const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 const groupFirst = (g: string) => demos.find((d) => d.group === g)?.id ?? "";
 const SHEET = [
-  ["#/componentes", "Componentes", `${demos.length} demos en vivo`, Blocks],
-  ["#/plantillas", "Plantillas", `${families.length} tipos · ${templates.length} variantes · web y móvil`, LayoutTemplate],
-  ["#/temas", "Temas", `${themes.length} temas de diseño`, Palette],
-  ["#/frameworks", "Frameworks", "React, Ant Design, shadcn", Layers],
-  ["#/instalar", "Instalación", "CLI y tokens CSS", Terminal],
+  ["/componentes", "Componentes", `${demos.length} demos en vivo`, Blocks],
+  ["/plantillas", "Plantillas", `${families.length} tipos · ${templates.length} variantes · web y móvil`, LayoutTemplate],
+  ["/temas", "Temas", `${themes.length} temas de diseño`, Palette],
+  ["/frameworks", "Frameworks", "React, Ant Design, shadcn", Layers],
+  ["/instalar", "Instalación", "CLI y tokens CSS", Terminal],
 ] as const;
 
 export function Logo({ tag }: { tag?: boolean }) {
   return (
-    <a href="#/" className="s-logo" aria-label="Facet, inicio">
+    <a href="/" className="s-logo" aria-label="Facet, inicio">
       <Mark />Facet{tag && <small>v0.1</small>}
     </a>
   );
@@ -39,21 +39,20 @@ function ThemeSwatches({ onPick }: { onPick?: () => void }) {
   );
 }
 
-/** Contenido del menú «Explorar»: lo usan el menú de escritorio y la hoja móvil. */
+/** Contenido del menú «Explorar»: tres columnas con título, descripción y conteo. */
 function Explore({ close }: { close: () => void }) {
   return (
-    <div className="s-explore">
-      <section aria-labelledby="ex-c">
-        <h2 id="ex-c"><a href="#/componentes" onClick={close}>Componentes <span>{demos.length}</span></a></h2>
-        <ul>{GROUPS.filter((g) => groupFirst(g)).map((g) => <li key={g}><a href={`#/componentes/${groupFirst(g)}`} onClick={close}>{g}<span>{demos.filter((d) => d.group === g).length}</span></a></li>)}</ul>
-        <a className="s-explore__fx" href="#/componentes/island" onClick={close}>Efectos · Isla dinámica <ArrowRight size={14} aria-hidden /></a>
+    <div className="s-mx">
+      <section aria-labelledby="ex-c" className="s-mx__c">
+        <header><h2 id="ex-c"><a href="/componentes" onClick={close}>Componentes</a></h2><a href="/componentes" onClick={close}>Ver todos <ArrowRight size={13} aria-hidden /></a></header>
+        <ul>{GROUPS.filter((g) => groupFirst(g)).map((g) => <li key={g}><a href={`/componentes/${groupFirst(g)}`} onClick={close}><b>{g}</b><i>{demos.filter((d) => d.group === g).length}</i></a></li>)}</ul>
       </section>
-      <section aria-labelledby="ex-t">
-        <h2 id="ex-t"><a href="#/plantillas" onClick={close}>Plantillas <span>{families.length}</span></a></h2>
-        <ul>{families.map((f) => { const t = f.variants[0], Icon = t.screens[0].Icon; return <li key={f.id}><a href={demoHref(t.thumb.web, "web", t.id)} onClick={close}><Icon size={14} aria-hidden />{f.name}<span>{f.variants.map((v) => v.name).join(" · ")}</span></a></li>; })}</ul>
+      <section aria-labelledby="ex-t" className="s-mx__t">
+        <header><h2 id="ex-t"><a href="/plantillas" onClick={close}>Plantillas</a></h2><a href="/plantillas" onClick={close}>Ver todos <ArrowRight size={13} aria-hidden /></a></header>
+        <ul>{families.map((f) => { const t = f.variants[0]; return <li key={f.id}><a href={demoHref(t.thumb.web, "web", t.id)} onClick={close}><b>{f.name}</b><small>{f.variants.map((v) => v.name).join(" · ")}</small></a></li>; })}</ul>
       </section>
-      <section aria-labelledby="ex-p">
-        <h2 id="ex-p"><a href="#/temas" onClick={close}>Temas <span>{themes.length}</span></a></h2>
+      <section aria-labelledby="ex-p" className="s-mx__p">
+        <header><h2 id="ex-p"><a href="/temas" onClick={close}>Temas</a></h2><a href="/temas" onClick={close}>Ver todos <ArrowRight size={13} aria-hidden /></a></header>
         <ThemeSwatches />
       </section>
     </div>
@@ -86,8 +85,8 @@ export function Nav({ page }: { page: string }) {
           <div onMouseEnter={() => hover(true)}>
             <button type="button" className="s-nav__item" aria-expanded={mega} aria-controls="s-mega" data-active={["componentes", "plantillas", "temas"].includes(page)} onClick={() => setMega(!mega)}>Explorar <ChevronDown size={14} aria-hidden /></button>
           </div>
-          <a className="s-nav__item" href="#/frameworks" aria-current={page === "frameworks" ? "page" : undefined}>Frameworks</a>
-          <a className="s-nav__item" href="#/instalar" aria-current={page === "instalar" ? "page" : undefined}>Instalación</a>
+          <a className="s-nav__item" href="/frameworks" aria-current={page === "frameworks" ? "page" : undefined}>Frameworks</a>
+          <a className="s-nav__item" href="/instalar" aria-current={page === "instalar" ? "page" : undefined}>Instalación</a>
         </nav>
         <button type="button" className="s-find" onClick={() => setFind(true)} aria-label="Buscar"><Search size={16} aria-hidden /><span>Buscar componentes, temas…</span><kbd>{isMac ? "⌘ K" : "Ctrl K"}</kbd></button>
         <a href={demoHref()} className="s-nav__cta"><Button size="sm">Abrir la demo <ArrowRight size={14} /></Button></a>
@@ -129,19 +128,18 @@ export function Footer() {
           <div className="s-foot__try"><span>Probar tema</span><ThemeSwatches /></div>
         </div>
         <nav aria-label="Explorar" className="s-foot__col"><h2>Explorar</h2><ul>
-          <li><a href="#/componentes">Componentes<small>{demos.length}</small></a></li>
-          <li><a href="#/plantillas">Plantillas<small>{families.length}</small></a></li>
-          <li><a href="#/temas">Temas<small>{themes.length}</small></a></li>
-          <li><a href="#/componentes/island">Efectos · Isla dinámica</a></li>
+          <li><a href="/componentes">Componentes<small>{demos.length}</small></a></li>
+          <li><a href="/plantillas">Plantillas<small>{families.length}</small></a></li>
+          <li><a href="/temas">Temas<small>{themes.length}</small></a></li>
         </ul></nav>
         <nav aria-label="Recursos" className="s-foot__col"><h2>Recursos</h2><ul>
-          <li><a href="#/instalar">Instalación y CLI</a></li>
-          <li><a href="#/frameworks">Ant Design y shadcn</a></li>
-          <li><a href="#/instalar">Tokens CSS</a></li>
+          <li><a href="/instalar">Instalación y CLI</a></li>
+          <li><a href="/frameworks">Ant Design y shadcn</a></li>
+          <li><a href="/instalar">Tokens CSS</a></li>
           <li><a href={demoHref()}>Demo en vivo</a></li>
         </ul></nav>
         <nav aria-label="Comunidad" className="s-foot__col"><h2>Comunidad</h2><ul>
-          <li><a href="#/temas">Crear un tema</a></li>
+          <li><a href="/temas">Crear un tema</a></li>
           {soon("Creadores")}{soon("Publicar un recurso")}{soon("Comunidad")}
         </ul></nav>
       </div>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AppShell, Avatar, Badge, Brand, Button, Input, Modal, NavItem, TabBarItem } from "@facet/react";
-import { Bell, BarChart3, Blocks, CheckCheck, CreditCard, LayoutDashboard, LogOut, MoreHorizontal, Search, Settings as Cog, User, Users, Zap } from "lucide-react";
+import { Bell, BarChart3, Blocks, CheckCheck, CreditCard, LayoutDashboard, LogOut, MoreHorizontal, Search, Settings as Cog, User, Users } from "lucide-react";
 import { Acceso } from "./pages/Acceso";
 import { Ajustes } from "./pages/Ajustes";
 import { Analitica } from "./pages/Analitica";
@@ -33,7 +33,7 @@ export function Atlas({ section, onSection }: { section: string; onSection: (s: 
     <>
       <AppShell
         side={<>
-          <Brand mark={<Zap size={15} />}>Atlas</Brand>
+          <Brand mark="A">Atlas</Brand>
           {SECTIONS.map(({ id, label, Icon }) => <NavItem key={id} icon={<Icon />} active={id === cur.id} onClick={() => onSection(id)}>{label}</NavItem>)}
           <span className="fx-spacer" />
           <NavItem icon={<LogOut />} onClick={() => onSection("acceso")}>Salir</NavItem>
@@ -43,13 +43,13 @@ export function Atlas({ section, onSection }: { section: string; onSection: (s: 
           <span className="fx-spacer" />
           <div className="fx-input-wrap fx-hide-sm" style={{ width: 260 }}><Search aria-hidden /><Input value={q} onChange={(e) => { setQ(e.target.value); if (cur.id !== "clientes") onSection("clientes"); }} placeholder="Buscar clientes…" aria-label="Buscar clientes" /></div>
           <Popover label="Notificaciones" trigger={({ toggle }) => (
-            <Button size="icon" variant="ghost" aria-label={`Notificaciones${unread ? `, ${unread} sin leer` : ""}`} onClick={toggle}><Bell size={18} />{unread > 0 && <span className="t-dot" aria-hidden />}</Button>
+            <Button size="icon" variant="ghost" aria-label={`Notificaciones${unread ? `, ${unread} sin leer` : ""}`} onClick={toggle}><Bell size={18} />{unread > 0 && <span className="t-count" aria-hidden>{unread}</span>}</Button>
           )}>{(close) => (
             <div className="t-menu"><b className="t-menu__h">Notificaciones</b>
               {NOTES.map(([t, d], i) => <div key={t} className="t-menu__row" data-unread={i < unread}><b>{t}</b><span className="fx-muted">{d}</span></div>)}
               <Button size="sm" variant="soft" block disabled={!unread} onClick={() => { setUnread(0); push("Todo leído"); close(); }}><CheckCheck size={15} /> Marcar todas como leídas</Button>
             </div>)}</Popover>
-          <Popover label="Cuenta" trigger={({ toggle }) => <button type="button" className="t-avatar-btn" onClick={toggle} aria-label="Menú de cuenta"><Avatar name="Zoe Vega" online /></button>}>{(close) => (
+          <Popover label="Cuenta" trigger={({ toggle }) => <button type="button" className="t-avatar-btn" onClick={toggle} aria-label="Menú de cuenta"><Avatar name="Zoe Vega" /></button>}>{(close) => (
             <div className="t-menu"><div className="t-menu__who"><b>Zoe Vega</b><span className="fx-muted">zoe@empresa.com</span></div>
               <button type="button" className="t-menu__item" onClick={() => { close(); onSection("ajustes"); }}><User size={15} /> Perfil y ajustes</button>
               <button type="button" className="t-menu__item" onClick={() => { close(); onSection("facturacion"); }}><CreditCard size={15} /> Facturación <Badge tone="accent">Pro</Badge></button>

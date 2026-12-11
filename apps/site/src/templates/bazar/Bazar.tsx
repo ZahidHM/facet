@@ -35,7 +35,7 @@ export function Bazar({ section, onSection }: { section: string; onSection: (s: 
       <header className="bz-top">
         <span className="bz-brand"><ShoppingBag size={18} aria-hidden /> Bazar</span>
         <nav className="bz-nav" aria-label="Secciones de Bazar">{nav.map(([id, l, Icon]) => <button key={id} type="button" aria-current={id === cur[0] ? "page" : undefined} onClick={() => onSection(id)}><Icon size={15} aria-hidden /> {l}</button>)}</nav>
-        <span className="fx-spacer" /><Badge tone="ok" dot>Tienda abierta</Badge><Avatar name="Zoe Vega" online />
+        <span className="fx-spacer" /><Badge tone="ok">Tienda abierta</Badge><Avatar name="Zoe Vega" />
       </header>
       <main className="bz-main">
         {cur[0] === "pedidos" && <Pedidos toast={push} />}
@@ -57,7 +57,7 @@ function Pedidos({ toast }: { toast: (t: string) => void }) {
   const advance = (x: Order) => { const next: Status = x.status === "pending" ? "shipped" : "delivered"; setOrders(orders.map((y) => (y.id === x.id ? { ...y, status: next } : y))); toast(`${x.id} marcado como ${LBL[next].toLowerCase()}`); };
   const detail = o && (
     <div className="bz-detail">
-      <div className="fx-row"><h2 className="fx-card__title">Pedido {o.id}</h2><span className="fx-spacer" /><Badge tone={TONE[o.status]} dot>{LBL[o.status]}</Badge></div>
+      <div className="fx-row"><h2 className="fx-card__title">Pedido {o.id}</h2><span className="fx-spacer" /><Badge tone={TONE[o.status]}>{LBL[o.status]}</Badge></div>
       <div className="fx-row"><Avatar name={o.who} /><div><b>{o.who}</b><div className="fx-muted">{o.city} · {o.date}</div></div></div>
       <ul className="bz-items">{o.items.map((i) => <li key={i.n}><span className="bz-thumb" aria-hidden><Box size={16} /></span><span>{i.n}<br /><span className="fx-muted">{i.q} × {money(i.p)}</span></span><b>{money(i.q * i.p)}</b></li>)}</ul>
       <div className="fx-row"><b>Total</b><span className="fx-spacer" /><b className="fx-stat__value" style={{ margin: 0, fontSize: "1.4rem" }}>{money(total(o))}</b></div>
@@ -109,7 +109,7 @@ function Productos({ toast }: { toast: (t: string) => void }) {
           <li key={p.id}><Card>
             <div className="bz-img" aria-hidden><Package size={30} /></div>
             <div className="fx-row"><b className="bz-pname">{p.name}</b><span className="fx-spacer" /><b>{money(p.price)}</b></div>
-            <div className="fx-row"><span className="fx-muted">{p.cat}</span><span className="fx-spacer" />{low && <Badge tone="warn" dot>Stock bajo</Badge>}</div>
+            <div className="fx-row"><span className="fx-muted">{p.cat}</span><span className="fx-spacer" />{low && <Badge tone="warn">Stock bajo</Badge>}</div>
             <div><div className="fx-row" style={{ marginBottom: 6 }}><span className="fx-muted">Inventario</span><span className="fx-spacer" /><b>{p.stock}</b></div><Progress value={Math.round((p.stock / p.max) * 100)} label={`Inventario de ${p.name}`} /></div>
             <div className="fx-row"><span className="fx-muted">{p.on ? "Publicado" : "Borrador"}</span><span className="fx-spacer" /><Switch checked={p.on} onChange={(on) => { setList(list.map((x) => (x.id === p.id ? { ...x, on } : x))); toast(on ? "Producto publicado" : "Producto en borrador"); }} label={`Publicar ${p.name}`} /><Button size="sm" variant="outline" onClick={() => open(p)}>Editar</Button></div>
           </Card></li>); })}

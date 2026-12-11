@@ -28,7 +28,7 @@ export function Facturacion({ toast }: Ctx) {
       <Table<Inv> rows={INV} rowKey={(r) => r.id} columns={[
         { key: "id", header: "Factura" }, { key: "date", header: "Fecha" },
         { key: "total", header: "Total", num: true, render: (r) => money(r.total) },
-        { key: "status", header: "Estado", render: () => <Badge tone="ok" dot>Pagada</Badge> },
+        { key: "status", header: "Estado", render: () => <Badge tone="ok">Pagada</Badge> },
         { key: "dl", header: <span className="fx-sr">Descargar</span>, render: (r) => <Button size="sm" variant="ghost" onClick={() => invoice(r)} aria-label={`Descargar ${r.id}`}><Download size={15} /> CSV</Button> },
       ]} />
       <Modal open={open} onClose={() => setOpen(false)} title="Cambiar de plan" footer={<><Button variant="ghost" onClick={() => setOpen(false)}>Cancelar</Button><Button onClick={apply} disabled={pick === plan}>Confirmar</Button></>}>

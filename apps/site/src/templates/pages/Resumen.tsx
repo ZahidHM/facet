@@ -30,7 +30,7 @@ export function Resumen({ toast }: Ctx) {
         <Stat label="Tickets" value="38" delta={-9} />
       </div>
       <div className="fx-grid-2">
-        <Card title="Ingresos" action={<Badge tone="ok" dot>En vivo</Badge>}><AreaChart label="Ingresos de los últimos 30 días" height={170} data={[18, 22, 20, 28, 26, 33, 31, 40, 38, 47, 44, 52, 49, 58]} /></Card>
+        <Card title="Ingresos" action={<Badge tone="ok">En vivo</Badge>}><AreaChart label="Ingresos de los últimos 30 días" height={170} data={[18, 22, 20, 28, 26, 33, 31, 40, 38, 47, 44, 52, 49, 58]} /></Card>
         <Card title="Objetivo trimestral"><div className="fx-stack" style={{ justifyItems: "center" }}><Donut value={72} label="Objetivo" /><div style={{ width: "100%" }}><div className="fx-row" style={{ marginBottom: 6 }}><span className="fx-muted">Onboarding</span><span className="fx-spacer" /><b>86%</b></div><Progress value={86} label="Onboarding" /></div></div></Card>
       </div>
       <div className="fx-grid-2">
@@ -38,7 +38,7 @@ export function Resumen({ toast }: Ctx) {
           <Table<Order> rows={orders} rowKey={(r) => r.id} columns={[
             { key: "id", header: "Pedido" },
             { key: "who", header: "Cliente", render: (r) => <span className="fx-row"><Avatar name={r.who} size="sm" />{r.who}</span> },
-            { key: "status", header: "Estado", render: (r) => <Badge tone={r.status} dot>{label[r.status]}</Badge> },
+            { key: "status", header: "Estado", render: (r) => <Badge tone={r.status}>{label[r.status]}</Badge> },
             { key: "total", header: "Total", num: true, render: (r) => money(r.total) },
           ]} />
         </div>

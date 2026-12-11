@@ -30,7 +30,7 @@ export function Ajustes({ toast }: Ctx) {
           <Row title="Resumen semanal" desc="Cada lunes a las 9:00."><Switch checked={n.digest} onChange={flip("digest")} label="Resumen semanal" /></Row>
         </Card>) },
       { id: "sec", label: "Seguridad", content: (
-        <Card title="Zona de riesgo" action={<Badge tone="bad" dot>Irreversible</Badge>}>
+        <Card title="Zona de riesgo" action={<Badge tone="bad">Irreversible</Badge>}>
           <p className="fx-muted" style={{ marginBottom: 14 }}>Eliminar tu cuenta borra proyectos, miembros y facturas.</p>
           <Button variant="danger" onClick={() => setDel(true)}>Eliminar cuenta…</Button>
           <Modal open={del} onClose={() => setDel(false)} title="¿Eliminar la cuenta?" footer={<><Button variant="ghost" onClick={() => setDel(false)}>Cancelar</Button><Button variant="danger" onClick={() => { setDel(false); toast("Demostración: no se borró nada"); }}>Sí, eliminar</Button></>}>

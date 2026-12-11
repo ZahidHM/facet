@@ -1,0 +1,8 @@
+/* Base de capas flotantes (useFloat): panel en la capa superior con el lenguaje del tema. */
+.fx-pop { position: fixed; inset: auto; margin: 0; padding: 4px; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; color: var(--fx-fg); background: var(--fx-elevated); border: var(--fx-bw) solid var(--fx-line-strong); border-radius: min(calc(var(--fx-r-ctl) + 4px), 18px); box-shadow: var(--fx-shadow); -webkit-backdrop-filter: blur(var(--fx-blur)); backdrop-filter: blur(var(--fx-blur)); font: 400 var(--fx-fs) / 1.4 var(--fx-font); animation: fx-pop var(--fx-dur) var(--fx-ease); outline: none; }
+.fx-pop:not(:popover-open) { display: none; }
+.fx-pop--card { padding: var(--fx-pad); border-radius: var(--fx-r-card); }
+.fx-pop__item { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 40px; padding: 0 12px; border: 0; border-radius: min(var(--fx-r-ctl), 12px); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; user-select: none; white-space: nowrap; }
+.fx-pop__item[data-active], .fx-pop__item:hover:not([aria-disabled="true"]) { background: color-mix(in oklab, var(--fx-fg) 9%, transparent); }
+.fx-pop__item[aria-disabled="true"] { opacity: .45; cursor: not-allowed; } .fx-pop__item[data-danger] { color: var(--fx-bad); }
+.fx-pop__sep { height: 0; margin: 4px 6px; border: 0; border-top: var(--fx-bw) solid var(--fx-line); } .fx-pop__lbl { margin: 0; padding: 8px 12px 4px; font-size: .75rem; font-weight: 600; color: var(--fx-muted); }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Accordion, Alert, AreaChart, Avatar, Badge, Button, Card, Field, Input, Select, Stat, Switch, Textarea } from "@facet/react";
-import { ArrowRight, Check, CheckCircle2, Menu, Sparkles, X } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, Menu, X } from "lucide-react";
 import { money, useToasts } from "../kit";
 
 const PLANS = [
@@ -23,7 +23,7 @@ export function Lumen({ section, onSection }: { section: string; onSection: (s: 
   return (
     <div className="lm">
       <header className="lm-top">
-        <button type="button" className="lm-brand" onClick={() => go("inicio")}><Sparkles size={18} aria-hidden /> Lumen</button>
+        <button type="button" className="lm-brand" onClick={() => go("inicio")}>Lumen</button>
         <nav className="lm-nav" aria-label="Principal">{nav.map(([id, l]) => <button key={id} type="button" aria-current={id === cur ? "page" : undefined} onClick={() => go(id)}>{l}</button>)}</nav>
         <span className="fx-spacer" />
         <Button size="sm" variant="ghost" className="lm-login" onClick={() => push("Inicio de sesión (demostración)")}>Entrar</Button>
@@ -36,7 +36,7 @@ export function Lumen({ section, onSection }: { section: string; onSection: (s: 
         {cur === "precios" && <Precios toast={push} go={go} />}
         {cur === "contacto" && <Contacto toast={push} />}
       </main>
-      <footer className="lm-foot"><b className="lm-brand"><Sparkles size={16} aria-hidden /> Lumen</b><span className="fx-muted">© 2026 Lumen · Sitio de ejemplo de la plantilla</span><nav aria-label="Pie">{nav.map(([id, l]) => <button key={id} type="button" onClick={() => go(id)}>{l}</button>)}</nav></footer>
+      <footer className="lm-foot"><b className="lm-brand">Lumen</b><span className="fx-muted">© 2026 Lumen · Sitio de ejemplo de la plantilla</span><nav aria-label="Pie">{nav.map(([id, l]) => <button key={id} type="button" onClick={() => go(id)}>{l}</button>)}</nav></footer>
       {view}
     </div>
   );
@@ -48,7 +48,7 @@ function Inicio({ go }: { go: (s: string) => void }) {
     <>
       <section className="lm-hero">
         <div className="lm-hero__t">
-          <Badge tone="accent" dot>Novedad · Informes en tiempo real</Badge>
+          <Badge tone="accent">Novedad · Informes en tiempo real</Badge>
           <h1 className="fx-display lm-h1">Entiende tu negocio sin abrir otra hoja de cálculo.</h1>
           <p className="lm-lead">Lumen reúne tus métricas, tu equipo y tus clientes en un solo lugar, con informes que se actualizan solos.</p>
           <div className="fx-row" style={{ flexWrap: "wrap" }}><Button size="lg" onClick={() => go("precios")}>Ver planes <ArrowRight size={16} /></Button><Button size="lg" variant="outline" onClick={() => go("contacto")}>Hablar con nosotros</Button></div>
@@ -61,7 +61,7 @@ function Inicio({ go }: { go: (s: string) => void }) {
       <section className="lm-sec" aria-labelledby="lm-f"><h2 id="lm-f" className="fx-display lm-h2">Todo lo que necesitas, sin ruido.</h2>
         <div className="lm-bento">
           <Card className="lm-b1" title="Informes que se arman solos"><p className="fx-muted">Elige un periodo y Lumen prepara el resumen con gráficos listos para compartir o descargar.</p></Card>
-          <Card className="lm-b2" title="Tu equipo, en sintonía"><div className="fx-row"><Avatar name="Ana Ruiz" /><Avatar name="Luis Mora" /><Avatar name="Sofía Paz" /><Badge tone="ok" dot>3 en línea</Badge></div></Card>
+          <Card className="lm-b2" title="Tu equipo, en sintonía"><div className="fx-row"><Avatar name="Ana Ruiz" /><Avatar name="Luis Mora" /><Avatar name="Sofía Paz" /><Badge tone="ok">3 en línea</Badge></div></Card>
           <Card className="lm-b3" variant="accent" title="Hecho para móviles"><p>Cada pantalla se adapta al teléfono, no solo se encoge.</p></Card>
           <Card className="lm-b4" title="Seguro desde el primer día"><ul className="lm-list"><li><Check size={15} /> Cifrado en tránsito y en reposo</li><li><Check size={15} /> Roles y permisos</li><li><Check size={15} /> Registro de actividad</li></ul></Card>
         </div>

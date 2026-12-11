@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Theme } from "@facet/react";
 import { ZoomIn } from "lucide-react";
-import { useNarrow, useRoute, useSite } from "../lib/site";
+import { NAV, navigate, useNarrow, useRoute, useSite } from "../lib/site";
 import { Screen, demoHref, templateById } from "../templates";
 
 const WEB_W = 1024; // ancho al que se maqueta la versión web cuando se ve en un teléfono
@@ -20,7 +20,7 @@ function ScaledWeb({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Demo a pantalla completa, fuera del sitio: sin cabecera ni pie. Ruta: #/demo/<plantilla>/<pantalla>/<web|movil>. Los controles viven en la isla. */
+/** Demo a pantalla completa, fuera del sitio: sin cabecera ni pie. Ruta: /demo/<plantilla>/<pantalla>/<web|movil>. Los controles viven en la isla. */
 export function Demo() {
   const { theme } = useSite();
   const { parts } = useRoute();
@@ -31,8 +31,8 @@ export function Demo() {
   // al cambiar de pantalla, fundido corto del navegador (View Transitions); sin él o con movimiento reducido, cambio directo
   const go = (s: string) => {
     const to = demoHref(s, device, tpl.id), calm = document.documentElement.dataset.fxMotion === "reduced";
-    if (!document.startViewTransition || calm) { location.hash = to; return; }
-    document.startViewTransition(() => new Promise<void>((done) => { addEventListener("hashchange", () => setTimeout(done, 40), { once: true }); location.hash = to; }));
+    if (!document.startViewTransition || calm) { navigate(to); return; }
+    document.startViewTransition(() => new Promise<void>((done) => { addEventListener(NAV, () => setTimeout(done, 40), { once: true }); navigate(to); }));
   };
   const screen = (height: string) => <Screen template={tpl.id} section={section} theme={theme} onSection={go} height={height} />;
   if (device === "movil" && !narrow) {

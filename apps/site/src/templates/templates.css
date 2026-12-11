@@ -10,7 +10,7 @@
 .t-menu__row { display: grid; gap: 2px; padding: 8px; border-radius: var(--fx-r-ctl); } .t-menu__row[data-unread="true"] { background: color-mix(in oklab, var(--fx-accent) 10%, transparent); }
 .t-menu__who { display: grid; padding: 8px 8px 10px; border-bottom: var(--fx-bw) solid var(--fx-line); margin-bottom: 4px; }
 .t-menu__item { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 8px; border: 0; background: none; color: inherit; font: inherit; border-radius: var(--fx-r-ctl); cursor: pointer; text-align: left; } .t-menu__item:hover { background: color-mix(in oklab, var(--fx-fg) 7%, transparent); }
-.t-dot { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--fx-bad); box-shadow: 0 0 0 2px var(--fx-bg); }
+.t-count { position: absolute; top: 3px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--fx-bad); color: #fff; font: 700 10px/16px var(--fx-font); text-align: center; box-shadow: 0 0 0 2px var(--fx-bg); }
 .fx-btn { position: relative; }
 .t-avatar-btn { background: none; border: 0; padding: 0; cursor: pointer; border-radius: 50%; display: inline-flex; }
 .t-rowbtn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--fx-r-ctl); } .t-rowbtn:hover b { text-decoration: underline; text-underline-offset: 3px; }

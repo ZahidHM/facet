@@ -116,7 +116,7 @@ function Turnos({ sales, open, setOpen, toast }: { sales: Sale[]; open: boolean;
   return (
     <div className="kk-page">
       <header className="kk-ph"><div><h1 className="fx-display">Turno de Marta</h1><p className="fx-muted">{open ? "Abierto desde las 07:55 con un fondo de " + usd(FLOAT) : "Turno cerrado"}</p></div><span className="fx-spacer" />
-        <Badge tone={open ? "ok" : "neutral"} dot>{open ? "Abierto" : "Cerrado"}</Badge><Button variant="outline" onClick={csv} disabled={!sales.length}><Download size={15} /> CSV</Button>
+        <Badge tone={open ? "ok" : "neutral"}>{open ? "Abierto" : "Cerrado"}</Badge><Button variant="outline" onClick={csv} disabled={!sales.length}><Download size={15} /> CSV</Button>
         {open ? <Button onClick={() => { setCounted(""); setConfirm(true); }}>Cerrar turno</Button> : <Button onClick={() => { setOpen(true); setClosing(null); toast("Turno abierto"); }}>Abrir turno nuevo</Button>}</header>
       {closing && !open && <div className="kk-diff" role="status">Esperado en caja {usd(closing.expected)} · contado {usd(closing.counted)} · <b data-bad={closing.counted !== closing.expected}>{closing.counted === closing.expected ? "cuadra" : `diferencia ${usd(closing.counted - closing.expected)}`}</b></div>}
       <dl className="kk-stats">{stats.map(([l, v]) => <div key={l}><dt className="fx-label">{l}</dt><dd>{v}</dd></div>)}</dl>

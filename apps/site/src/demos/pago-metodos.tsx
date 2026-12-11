@@ -4,7 +4,7 @@ import { Banknote, CreditCard, Landmark, Wallet } from "lucide-react";
 
 export default function Demo() {
   return (
-    <div style={{ maxWidth: 420, marginInline: "auto" }}>
+    <div style={{ width: "100%", maxWidth: 420, marginInline: "auto" }}>
       <MethodPicker defaultValue="card" options={[
         { value: "card", label: "Tarjeta de crédito o débito", hint: "Visa, Mastercard, Amex", icon: <CreditCard /> },
         { value: "wallet", label: "Saldo en billetera", hint: "Disponible: $3,420.00", icon: <Wallet />, badge: "Sin comisión" },

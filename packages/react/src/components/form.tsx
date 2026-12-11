@@ -1,13 +1,15 @@
 import { Children, Fragment, isValidElement, useEffect, useId, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { cx } from "../lib/cx";
 
-export function Field({ label, hint, error, children }: { label: string; hint?: string; error?: string; children: (id: string) => ReactNode }) {
+/** Si pasas `error` (aunque sea undefined) o `hint`, el campo reserva su línea de mensaje: así un error al validar no empuja el formulario. `compact` lo desactiva. */
+export function Field(props: { label: string; hint?: string; error?: string; compact?: boolean; children: (id: string) => ReactNode }) {
+  const { label, hint, error, compact, children } = props, reserve = !compact && ("error" in props || !!hint);
   const id = useId();
   return (
     <div className="fx-field">
       <label className="fx-field__label" htmlFor={id}>{label}</label>
       {children(id)}
-      {error ? <span className="fx-field__err" role="alert">{error}</span> : hint && <span className="fx-field__hint">{hint}</span>}
+      {!reserve && !error && !hint ? null : <span className="fx-field__msg">{error ? <span className="fx-field__err" role="alert">{error}</span> : hint && <span className="fx-field__hint">{hint}</span>}</span>}
     </div>
   );
 }
@@ -56,7 +58,7 @@ export function Select({ className, children, value, defaultValue, onChange, nam
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (open) pop.current?.querySelector<HTMLElement>(`[data-i="${act}"]`)?.scrollIntoView({ block: "nearest" }); }, [open, act]);
 
-  const pick = (i: number) => { const o = opts[i]; if (!o || o.disabled) return; setOwn(o.value); onChange?.({ target: { value: o.value, name } }); setOpen(false); btn.current?.focus(); };
+  const pick = (i: number) => { const o = opts[i]; if (!o || o.disabled) return; setOwn(o.value); onChange?.({ target: { value: o.value, name } }); setOpen(false); btn.current?.focus({ preventScroll: true }); };
   const openAt = () => { setAct(Math.max(0, opts.findIndex((o) => o.value === cur))); setOpen(true); };
   const move = (from: number, d: number) => { for (let i = from + d; i >= 0 && i < opts.length; i += d) if (!opts[i].disabled) return i; return from; };
   const onKey = (e: ReactKeyboardEvent) => {

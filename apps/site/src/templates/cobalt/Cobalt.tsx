@@ -55,7 +55,7 @@ export function Cobalt({ section, onSection }: { section: string; onSection: (s:
           {SUBS[id].map(([k, l]) => <button key={k} type="button" aria-current={k === sub ? "true" : undefined} onClick={() => setSub(k)}>{l}{counts(k) !== undefined && <small>{counts(k)}</small>}</button>)}</nav>
       </div></aside>
       <div className="cb-main">
-        <header className="cb-top"><span className="cb-brand cb-brand--sm" aria-hidden>C</span><h1 className="cb-h1">{cur[1]}</h1><span className="fx-spacer" /><Badge tone="ok" dot>Modo producción</Badge><Avatar name="Zoe Vega" online /></header>
+        <header className="cb-top"><span className="cb-brand cb-brand--sm" aria-hidden>C</span><h1 className="cb-h1">{cur[1]}</h1><span className="fx-spacer" /><Badge tone="ok">Modo producción</Badge><Avatar name="Zoe Vega" /></header>
         <nav className="cb-chips" aria-label={`Submenú de ${cur[1]}`}>{SUBS[id].map(([k, l]) => <button key={k} type="button" aria-pressed={k === sub} onClick={() => setSub(k)}>{l}</button>)}</nav>
         {id === "pagos" && <Pagos key={sub} {...props} />}
         {id === "clientes" && <Clientes key={sub} {...props} />}
@@ -102,13 +102,13 @@ function Pagos({ pays, setPays, sub, push, wide }: P) {
         <div className="fx-table-wrap"><table className="cb-t"><thead><tr>{th("who", "Cliente")}{th("amount", "Importe", "fx-num")}<th>Estado</th><th className="cb-hide">Método</th>{th("date", "Fecha", "cb-hide")}</tr></thead>
           <tbody>{rows.slice(pg * 10, pg * 10 + 10).map((r) => (
             <tr key={r.id} data-on={r.id === sel}><td><button type="button" className="cb-link" onClick={() => { setSel(r.id); }} aria-label={`Ver pago ${r.id} de ${r.who}`}><b>{r.who}</b><small className="fx-muted">{r.id}</small></button></td>
-              <td className="fx-num">{usd(r.amount)}</td><td><Badge tone={TONE[status(r)]} dot>{r.refunded > 0 && r.refunded < r.amount ? "Reembolso parcial" : LBL[status(r)]}</Badge></td><td className="cb-hide">{r.method}</td><td className="cb-hide">{fd(r.date)}</td></tr>))}
+              <td className="fx-num">{usd(r.amount)}</td><td><Badge tone={TONE[status(r)]}>{r.refunded > 0 && r.refunded < r.amount ? "Reembolso parcial" : LBL[status(r)]}</Badge></td><td className="cb-hide">{r.method}</td><td className="cb-hide">{fd(r.date)}</td></tr>))}
             {!rows.length && <tr><td colSpan={5} className="cb-empty fx-muted">Ningún pago coincide. <Button size="sm" variant="soft" onClick={() => setQ("")}>Limpiar búsqueda</Button></td></tr>}</tbody></table></div>
         <div className="cb-pager"><span className="fx-muted">{rows.length ? `${pg * 10 + 1}–${Math.min(rows.length, pg * 10 + 10)} de ${rows.length}` : "0 resultados"}</span><span className="fx-spacer" />
           <Button size="icon" variant="outline" aria-label="Página anterior" disabled={pg === 0} onClick={() => setPage(pg - 1)}><ChevronLeft size={16} /></Button><Button size="icon" variant="outline" aria-label="Página siguiente" disabled={pg >= pages - 1} onClick={() => setPage(pg + 1)}><ChevronRight size={16} /></Button></div>
       </div>
       <Sheet wide={wide} open={!!p} onClose={() => setSel(null)} title={p ? `Pago ${p.id}` : ""}>{p && (
-        <div className="cb-detail"><div className="cb-big">{usd(p.amount)} <Badge tone={TONE[status(p)]} dot>{LBL[status(p)]}</Badge></div>
+        <div className="cb-detail"><div className="cb-big">{usd(p.amount)} <Badge tone={TONE[status(p)]}>{LBL[status(p)]}</Badge></div>
           <dl className="cb-dl"><dt>Cliente</dt><dd>{p.who}</dd><dt>Método</dt><dd>{p.method}</dd><dt>Fecha</dt><dd>{fd(p.date)} 2026</dd><dt>Reembolsado</dt><dd>{usd(p.refunded)}</dd></dl>
           <ol className="cb-time"><li>Pago creado</li><li>{p.base === "fallido" ? "Rechazado por el banco" : p.base === "pendiente" ? "Esperando confirmación" : "Cobro confirmado"}</li>{p.refunded > 0 && <li>Reembolsado {usd(p.refunded)}</li>}</ol>
           <Button disabled={p.base !== "cobrado" || p.refunded >= p.amount} onClick={() => { setAmt(String(p.amount - p.refunded)); setErr(""); setRef(true); }}>Reembolsar</Button>
@@ -132,7 +132,7 @@ function Clientes({ pays, sub, wide }: P) {
         {view === "plan" ? <BarChart data={plans} height={150} label="Gasto acumulado por plan" /> : <>
           <div className="cb-bar"><div className="fx-input-wrap"><Search aria-hidden /><Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar nombre o correo…" aria-label="Buscar clientes" /></div><Select value={by} onChange={(e) => setBy(e.target.value)} aria-label="Ordenar clientes"><option value="spend">Mayor gasto</option><option value="name">Nombre A-Z</option></Select></div>
           <div className="fx-table-wrap"><table className="cb-t"><thead><tr><th>Cliente</th><th>Plan</th><th>Estado</th><th className="fx-num">Gasto neto</th></tr></thead>
-            <tbody>{rows.map((r) => <tr key={r.name} data-on={r.name === sel}><td><button type="button" className="cb-link" onClick={() => setSel(r.name)} aria-label={`Ver cliente ${r.name}`}><b>{r.name}</b><small className="fx-muted">{r.email}</small></button></td><td>{r.plan}</td><td><Badge tone={r.st === "Activo" ? "ok" : r.st === "Moroso" ? "bad" : "neutral"} dot>{r.st}</Badge></td><td className="fx-num">{usd(spend(r.name))}</td></tr>)}
+            <tbody>{rows.map((r) => <tr key={r.name} data-on={r.name === sel}><td><button type="button" className="cb-link" onClick={() => setSel(r.name)} aria-label={`Ver cliente ${r.name}`}><b>{r.name}</b><small className="fx-muted">{r.email}</small></button></td><td>{r.plan}</td><td><Badge tone={r.st === "Activo" ? "ok" : r.st === "Moroso" ? "bad" : "neutral"}>{r.st}</Badge></td><td className="fx-num">{usd(spend(r.name))}</td></tr>)}
               {!rows.length && <tr><td colSpan={4} className="cb-empty fx-muted">No hay clientes con ese filtro.</td></tr>}</tbody></table></div></>}
       </div>
       <Sheet wide={wide} open={!!c} onClose={() => setSel(null)} title={c?.name ?? ""}>{c && (

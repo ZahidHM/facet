@@ -21,10 +21,13 @@ export function App() {
     document.documentElement.style.colorScheme = themeById(theme).scheme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeById(theme).color.bg);
   }, [theme]);
-  // al entrar a una sección (#/componentes/tabs) se desplaza hasta ella y se reajusta cuando fuentes y demos terminan de cargar, salvo que la persona ya haya movido la página
+  // al entrar a una sección (/componentes/tabs) se desplaza hasta ella y se reajusta cuando fuentes y demos terminan de cargar, salvo que la persona ya haya movido la página
   useEffect(() => {
     const el = page !== "demo" && sub ? document.getElementById(sub) : null;
-    if (!el) { window.scrollTo(0, 0); return; }
+    if (!el) {
+      const docs = page === "componentes" && sub ? document.querySelector<HTMLElement>(".s-docs") : null;
+      if (docs) { const t = Math.max(0, docs.getBoundingClientRect().top + scrollY - (innerWidth < 900 ? 117 : 150)); window.scrollTo(0, innerWidth < 900 ? t : Math.min(scrollY, t)); } else window.scrollTo(0, 0); return;
+    }
     let moved = false; const stop = () => { moved = true; };
     addEventListener("wheel", stop, { passive: true }); addEventListener("touchstart", stop, { passive: true }); addEventListener("keydown", stop);
     const go = () => { if (!moved) el.scrollIntoView({ block: "start", behavior: "instant" as ScrollBehavior }); };

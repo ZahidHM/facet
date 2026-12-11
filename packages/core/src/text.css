@@ -1,0 +1,120 @@
+/* ───────── Facet · texto con movimiento (CSS puro; el JS solo reparte letras y escribe variables) ───────── */
+.fx-parts { display: contents; }
+.fx-w { display: inline-block; white-space: nowrap; }
+@property --mr { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
+/* SplitText: entra al verse (data-in) */
+.fx-split .fx-c { display: inline-block; opacity: 0; transform: translateY(.5em); filter: blur(8px); transition: opacity .6s var(--fx-ease), transform .6s var(--fx-ease), filter .6s var(--fx-ease); transition-delay: calc(var(--i) * var(--st, 30ms)); }
+.fx-split[data-in] .fx-c { opacity: 1; transform: none; filter: none; }
+
+/* ScrollFloat / ScrollReveal: --p (0→1) lo escribe el scroll; --t es el avance de cada pieza */
+.fx-sfloat { padding-block: .1em; }
+.fx-sfloat .fx-c { --t: clamp(0, calc(var(--p, 0) * (1 + var(--n) * .1) - var(--i) * .1), 1); display: inline-block; opacity: var(--t); transform-origin: 50% 100%; transform: translateY(calc((1 - var(--t)) * 120%)) scaleY(calc(1 + (1 - var(--t)) * 1.2)); }
+.fx-sreveal { font-size: clamp(1.4rem, 3.2vw, 2.4rem); line-height: 1.25; font-weight: 600; letter-spacing: var(--fx-tracking); }
+.fx-sreveal .fx-c { --t: clamp(0, calc(var(--p, 0) * (var(--n) + 3) - var(--i)), 1); display: inline-block; opacity: calc(.14 + var(--t) * .86); filter: blur(calc((1 - var(--t)) * 4px)); }
+
+/* RotatingText */
+.fx-rotor { position: relative; display: inline-grid; overflow: hidden; vertical-align: bottom; padding-block: .06em; }
+.fx-rotor__w { grid-area: 1 / 1; white-space: nowrap; }
+.fx-rotor__w--out { position: absolute; left: 0; top: .06em; }
+.fx-rotor__w .fx-c { display: inline-block; animation: fx-rin .55s var(--fx-ease) both; animation-delay: calc(var(--i) * 28ms); }
+.fx-rotor__w--out .fx-c { animation-name: fx-rout; }
+@keyframes fx-rin { from { transform: translateY(110%); } }
+@keyframes fx-rout { to { transform: translateY(-110%); } }
+
+/* Cursor de texto (TypingText, TechText) */
+.fx-caret { display: inline-block; width: .08em; height: 1em; margin-left: .08em; vertical-align: -.12em; background: var(--fx-accent); animation: fx-blink 1s steps(1) infinite; }
+.fx-caret--block { width: .55em; height: .9em; margin-left: .25em; vertical-align: -.1em; }
+@keyframes fx-blink { 50% { opacity: 0; } }
+.fx-decr, .fx-scr { font-family: var(--fx-font-mono); }
+.fx-scr { line-height: 1.6; cursor: default; }
+.fx-scr .fx-c { display: inline-block; }
+.fx-scr .fx-c[data-s] { color: var(--fx-accent); }
+
+/* MaskedHeading: linterna de color sobre un título tenue */
+.fx-masked { --mr: 0px; --mx: 50%; --my: 50%; position: relative; display: inline-block; cursor: default; transition: --mr .45s var(--fx-ease); }
+.fx-masked:hover { --mr: 140px; }
+.fx-masked__b { color: color-mix(in oklab, var(--fx-fg) 80%, transparent); }
+@media (pointer: coarse) { .fx-masked__b { color: var(--fx-fg); } }
+.fx-masked__t { position: absolute; inset: 0; background: linear-gradient(100deg, var(--fx-accent), var(--fx-accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-mask: radial-gradient(circle var(--mr) at var(--mx) var(--my), #000 55%, transparent); mask: radial-gradient(circle var(--mr) at var(--mx) var(--my), #000 55%, transparent); }
+
+/* DepthText: capas que se desplazan con --px/--py (−1…1) */
+.fx-depth { --px: .45; --py: -.3; position: relative; display: inline-block; cursor: default; }
+.fx-depth__l { position: absolute; inset: 0; pointer-events: none; transform: translate(calc(var(--px) * var(--k) * -.1em), calc(var(--py) * var(--k) * -.1em)); color: color-mix(in oklab, var(--fx-accent) calc(100% - var(--k) * 11%), var(--fx-bg)); transition: transform .18s ease-out; }
+.fx-depth__f { position: relative; color: var(--fx-fg); }
+
+/* TrueFocus */
+.fx-focus { position: relative; display: inline-block; font-weight: 700; font-size: clamp(1.6rem, 4vw, 3rem); letter-spacing: var(--fx-tracking); line-height: 1.3; }
+.fx-focus__w { filter: blur(5px); opacity: .55; transition: filter .45s var(--fx-ease), opacity .45s var(--fx-ease); }
+.fx-focus__w[data-on] { filter: none; opacity: 1; }
+.fx-focus__f { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); pointer-events: none; transform: translate(var(--x), var(--y)); transition: transform .45s var(--fx-ease), width .45s var(--fx-ease), height .45s var(--fx-ease); }
+.fx-focus__f i { position: absolute; width: .32em; height: .32em; border: 3px solid var(--fx-accent); filter: drop-shadow(0 0 4px var(--fx-accent)); }
+.fx-focus__f i:nth-child(1) { top: -.1em; left: -.14em; border-right: 0; border-bottom: 0; } .fx-focus__f i:nth-child(2) { top: -.1em; right: -.14em; border-left: 0; border-bottom: 0; }
+.fx-focus__f i:nth-child(3) { bottom: -.1em; left: -.14em; border-right: 0; border-top: 0; } .fx-focus__f i:nth-child(4) { bottom: -.1em; right: -.14em; border-left: 0; border-top: 0; }
+
+/* TextCursor: estela de palabras */
+.fx-tcur { position: relative; overflow: hidden; cursor: crosshair; min-height: 180px; display: grid; place-items: center; text-align: center; }
+.fx-tcur__t { position: absolute; z-index: 1; pointer-events: none; white-space: nowrap; font: 700 1.3rem var(--fx-font-display); color: var(--fx-accent); animation: fx-tcur 1.1s var(--fx-ease) forwards; }
+@keyframes fx-tcur { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.6) rotate(var(--r)); } 18% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(var(--r)); } 100% { opacity: 0; transform: translate(-50%, -160%) scale(1.05) rotate(var(--r)); } }
+
+.fx-fuzzy { display: block; max-width: 100%; height: auto; margin-inline: auto; color: var(--fx-fg); font-family: var(--fx-font-display); font-weight: var(--fx-display-weight); cursor: default; }
+
+/* GlitchText: dos copias de color recortadas en franjas */
+.fx-glitch { position: relative; display: inline-block; font-weight: 800; }
+.fx-glitch::before, .fx-glitch::after { content: attr(data-text); position: absolute; inset: 0; pointer-events: none; clip-path: inset(0 0 100% 0); animation: fx-gl1 2.6s steps(1, end) infinite; }
+.fx-glitch::before { color: var(--fx-accent); } .fx-glitch::after { color: var(--fx-accent-2); animation-name: fx-gl2; animation-duration: 2.1s; }
+.fx-glitch--hover::before, .fx-glitch--hover::after { animation-play-state: paused; } .fx-glitch--hover:hover::before, .fx-glitch--hover:hover::after { animation-play-state: running; }
+@keyframes fx-gl1 { 0% { clip-path: inset(20% 0 60% 0); transform: translate(-4px, 0); } 8% { clip-path: inset(62% 0 10% 0); transform: translate(4px, 0); } 16% { clip-path: inset(42% 0 38% 0); transform: translate(-2px, 0); } 24% { clip-path: inset(82% 0 4% 0); transform: translate(3px, 0); } 32% { clip-path: inset(8% 0 72% 0); transform: translate(-3px, 0); } 40%, 100% { clip-path: inset(0 0 100% 0); transform: none; } }
+@keyframes fx-gl2 { 0% { clip-path: inset(70% 0 8% 0); transform: translate(4px, 0); } 10% { clip-path: inset(12% 0 70% 0); transform: translate(-4px, 0); } 20% { clip-path: inset(50% 0 30% 0); transform: translate(2px, 0); } 30% { clip-path: inset(30% 0 52% 0); transform: translate(-3px, 0); } 38%, 100% { clip-path: inset(0 0 100% 0); transform: none; } }
+
+/* GradientText / ShinyText */
+.fx-grad { background: linear-gradient(90deg, var(--fx-accent), var(--fx-accent-2), var(--fx-accent)) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: fx-flow 5s linear infinite; }
+@keyframes fx-flow { to { background-position: -200% 0; } }
+.fx-shiny { background: linear-gradient(100deg, var(--fx-muted) 40%, var(--fx-fg) 50%, var(--fx-muted) 60%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: fx-shim 2.6s linear infinite; }
+
+/* TechText */
+.fx-tech { --c: var(--fx-accent); position: relative; display: inline-flex; flex-direction: column; gap: .4em; padding: .8em 1.3em; overflow: hidden; font: 600 1em var(--fx-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--fx-fg);
+  background: linear-gradient(var(--c), var(--c)) 0 0 / 14px 2px, linear-gradient(var(--c), var(--c)) 0 0 / 2px 14px, linear-gradient(var(--c), var(--c)) 100% 0 / 14px 2px, linear-gradient(var(--c), var(--c)) 100% 0 / 2px 14px,
+    linear-gradient(var(--c), var(--c)) 0 100% / 14px 2px, linear-gradient(var(--c), var(--c)) 0 100% / 2px 14px, linear-gradient(var(--c), var(--c)) 100% 100% / 14px 2px, linear-gradient(var(--c), var(--c)) 100% 100% / 2px 14px; background-repeat: no-repeat; }
+.fx-tech::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent 40%, color-mix(in oklab, var(--c) 26%, transparent) 50%, transparent 60%) 0 0 / 100% 300%; animation: fx-scan 3.2s linear infinite; }
+@keyframes fx-scan { from { background-position: 0 100%; } to { background-position: 0 0; } }
+.fx-tech__l { font-size: .68em; color: var(--fx-muted); letter-spacing: .22em; } .fx-tech__l::before { content: "▸ "; color: var(--c); }
+.fx-tech__t { text-shadow: 0 0 14px color-mix(in oklab, var(--c) 55%, transparent); }
+
+/* TextLoop: cinta */
+.fx-loop { overflow: hidden; font: 700 clamp(1.4rem, 4vw, 2.6rem) var(--fx-font-display); letter-spacing: var(--fx-tracking); -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.fx-loop__t { display: flex; width: max-content; animation: fx-loop var(--dur) linear infinite var(--dir); }
+.fx-loop:hover .fx-loop__t { animation-play-state: paused; }
+.fx-loop__g { display: flex; flex: none; gap: var(--gap); padding-right: var(--gap); }
+.fx-loop__i { display: inline-flex; align-items: center; gap: var(--gap); white-space: nowrap; }
+.fx-loop__i i { font-style: normal; color: var(--fx-accent); }
+@keyframes fx-loop { to { transform: translateX(-50%); } }
+
+/* CurvedLoop (SVG) */
+.fx-curve { display: block; width: 100%; height: auto; overflow: visible; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.fx-curve text { font: var(--fx-display-weight) 64px var(--fx-font-display); letter-spacing: var(--fx-tracking); fill: var(--fx-fg); text-transform: uppercase; }
+
+/* SplitFlap: casillas de dos mitades; la de arriba cae y la de abajo sube */
+.fx-flaps { display: inline-block; font-size: clamp(1.5rem, 5vw, 3.2rem); }
+.fx-flaps__row { display: inline-flex; gap: .1em; padding: .22em; border-radius: .22em; background: color-mix(in oklab, #000 55%, var(--fx-bg)); box-shadow: inset 0 0 0 1px var(--fx-line), 0 .3em .9em color-mix(in oklab, #000 35%, transparent); }
+.fx-flap { position: relative; display: block; width: .68em; height: 1.08em; perspective: 5em; font: 700 1em / 1 var(--fx-font-mono); color: var(--fx-fg); }
+.fx-flap::after { content: ""; position: absolute; z-index: 5; left: 0; right: 0; top: 50%; height: 2px; transform: translateY(-50%); background: color-mix(in oklab, #000 70%, var(--fx-bg)); }
+.fx-flap__h { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; backface-visibility: hidden; }
+.fx-flap__h--t { top: 0; border-radius: .1em .1em 0 0; transform-origin: 50% 100%; background: linear-gradient(color-mix(in oklab, var(--fx-fg) 8%, var(--fx-elevated)), var(--fx-elevated)); }
+.fx-flap__h--b { bottom: 0; border-radius: 0 0 .1em .1em; transform-origin: 50% 0; background: linear-gradient(var(--fx-elevated), color-mix(in oklab, #000 18%, var(--fx-elevated))); }
+.fx-flap__h b { position: absolute; left: 0; right: 0; height: 200%; display: grid; place-items: center; font-weight: inherit; }
+.fx-flap__h--t b { top: 0; } .fx-flap__h--b b { bottom: 0; }
+.fx-flap__fall { z-index: 3; animation: fx-fall calc(var(--d) * .5) ease-in both; }
+.fx-flap__rise { z-index: 3; animation: fx-rise calc(var(--d) * .5) ease-out calc(var(--d) * .5) both; }
+@keyframes fx-fall { to { transform: rotateX(-90deg); } }
+@keyframes fx-rise { from { transform: rotateX(90deg); } }
+
+/* AsciiText */
+.fx-ascii { margin: 0; font: 700 12px / 1 var(--fx-font-mono); letter-spacing: 0; white-space: pre; color: var(--fx-accent); overflow: hidden; text-align: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-fx-motion]) .fx-split .fx-c, html:not([data-fx-motion]) .fx-rotor__w .fx-c { transition-delay: 0s; animation-delay: 0s; }
+  html:not([data-fx-motion]) .fx-loop__t, html:not([data-fx-motion]) .fx-glitch::before, html:not([data-fx-motion]) .fx-glitch::after, html:not([data-fx-motion]) .fx-tech::after { animation: none; }
+  html:not([data-fx-motion]) .fx-grad, html:not([data-fx-motion]) .fx-shiny { animation: none; }
+}

@@ -6,7 +6,7 @@ import { Bell, Check } from "lucide-react";
 export default function Demo() {
   const [show, setShow] = useState(true);
   return (
-    <div style={{ display: "grid", gap: 16, justifyItems: "start", paddingTop: 34 }}>
+    <div style={{ display: "grid", gap: 16, justifyItems: "center", paddingTop: 34 }}>
       <div style={{ display: "flex", gap: 12 }}>
         <Tooltip text="Guardar cambios"><Button variant="outline">Pasa el cursor</Button></Tooltip>
         <Tooltip text="Notificaciones"><Button size="icon" variant="soft" aria-label="Notificaciones"><Bell size={17} /></Button></Tooltip>

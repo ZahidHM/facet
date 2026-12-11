@@ -1,0 +1,35 @@
+/* ───────── Facet · fondos animados (CSS puro; los de canvas solo fijan tamaño) ───────── */
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.fx-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; container-type: size; }
+.fx-bg--cv { width: 100%; height: 100%; }
+.fx-bg i { position: absolute; display: block; }
+@keyframes fx-ang { to { --ang: 360deg; } }
+@keyframes fx-drift { from { transform: translate(-8%, 4%) scale(1) rotate(0deg); } to { transform: translate(12%, -10%) scale(1.25) rotate(25deg); } }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-fx-motion]) .fx-bg, html:not([data-fx-motion]) .fx-bg i, html:not([data-fx-motion]) .fx-bg::after { animation: none !important; }
+}
+.fx-bg--squares::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--fx-accent) 45%, transparent), transparent 55%); animation: fx-pulse 5s ease-in-out infinite alternate; }
+
+/* los fondos de shader son opacos y oscuros: en temas claros se invierten (conservando el tono) para que combinen con el tema */
+.fx-bg--gl { filter: invert(calc(1 - var(--fx-dark, 1))) hue-rotate(calc((1 - var(--fx-dark, 1)) * 180deg)); }
+/* fondos de líneas/haces con alfa: en tema claro usan los colores del tema tal cual, sin la inversión */
+.fx-bg--gl.fx-bg--plain { filter: none; }
+/* capas de fondo combinables: se apilan dentro del mismo contenedor */
+.fx-bg-fade { -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.fx-bg-dim { opacity: var(--fx-bg-dim, .45); }
+.fx-bg-fade--up { -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }

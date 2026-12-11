@@ -2,12 +2,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { themes } from "@facet/core";
 import { Blocks, CornerDownLeft, FileText, LayoutTemplate, Monitor, Palette, Search, Smartphone, type LucideIcon } from "lucide-react";
 import { demos } from "../lib/demos";
-import { useSite } from "../lib/site";
+import { navigate, useSite } from "../lib/site";
 import { allScreens, demoHref } from "../templates";
 
 type Item = { id: string; group: string; label: string; hint?: string; Icon: LucideIcon; run: () => void };
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-const go = (hash: string) => () => { location.hash = hash; };
+const go = (hash: string) => () => { navigate(hash); };
 
 /** Paleta de búsqueda (Ctrl/⌘ K o «/»): componentes, pantallas de la plantilla, temas y páginas. Todo lo que lista existe. */
 export function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -15,12 +15,12 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
   const dlg = useRef<HTMLDialogElement>(null);
   const [q, setQ] = useState(""), [cur, setCur] = useState(0);
   const items = useMemo<Item[]>(() => [
-    ...[["componentes", "Componentes", Blocks], ["plantillas", "Plantillas", LayoutTemplate], ["temas", "Temas", Palette], ["frameworks", "Frameworks", FileText], ["instalar", "Instalación", FileText]].map(([k, l, Icon]) => ({ id: `p-${k}`, group: "Páginas", label: l as string, Icon: Icon as LucideIcon, run: go(`#/${k}`) })),
+    ...[["componentes", "Componentes", Blocks], ["plantillas", "Plantillas", LayoutTemplate], ["temas", "Temas", Palette], ["frameworks", "Frameworks", FileText], ["instalar", "Instalación", FileText]].map(([k, l, Icon]) => ({ id: `p-${k}`, group: "Páginas", label: l as string, Icon: Icon as LucideIcon, run: go(`/${k}`) })),
     ...allScreens.flatMap((s) => [
       { id: `d-${s.template.id}-${s.id}-w`, group: `Plantilla ${s.template.name}`, label: `${s.name} · versión web`, hint: s.desc, Icon: Monitor, run: go(demoHref(s.id, "web", s.template.id)) },
       { id: `d-${s.template.id}-${s.id}-m`, group: `Plantilla ${s.template.name}`, label: `${s.name} · versión móvil`, hint: s.desc, Icon: Smartphone, run: go(demoHref(s.id, "movil", s.template.id)) },
     ]),
-    ...demos.map((d) => ({ id: `c-${d.id}`, group: "Componentes", label: d.title, hint: d.desc, Icon: Blocks, run: go(`#/componentes/${d.id}`) })),
+    ...demos.map((d) => ({ id: `c-${d.id}`, group: "Componentes", label: d.title, hint: d.desc, Icon: Blocks, run: go(`/componentes/${d.id}`) })),
     ...themes.map((t) => ({ id: `t-${t.id}`, group: "Temas", label: `Usar ${t.name}`, hint: t.tagline, Icon: Palette, run: () => setTheme(t.id) })),
   ], [setTheme]);
   const shown = useMemo(() => { const w = norm(q).split(/\s+/).filter(Boolean); return items.filter((i) => w.every((x) => norm(`${i.label} ${i.hint ?? ""} ${i.group}`).includes(x))).slice(0, 30); }, [q, items]);

@@ -2,5 +2,5 @@ export const meta = { title: "SwipeToPay · desliza para pagar", group: "Pagos",
 import { SwipeToPay } from "@facet/react";
 
 export default function Demo() {
-  return <div style={{ maxWidth: 360 }}><SwipeToPay onConfirm={() => new Promise((r) => setTimeout(r, 600))} /></div>;
+  return <div style={{ width: "100%", maxWidth: 360, marginInline: "auto" }}><SwipeToPay onConfirm={() => new Promise((r) => setTimeout(r, 600))} /></div>;
 }
