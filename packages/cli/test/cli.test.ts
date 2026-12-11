@@ -27,7 +27,7 @@ test("init --for elige tema según el uso y crea fonts.css y FACET.md", () => {
   const d = mkdtempSync(join(tmpdir(), "facet-"));
   run(d, "init", "--for", "app de lectura de libros", "--no-install");
   assert.equal(JSON.parse(readFileSync(join(d, "facet.json"), "utf8")).theme, "paper");
-  assert.ok(readFileSync(join(d, "src/facet/fonts.css"), "utf8").includes("@fontsource-variable/source-serif-4"));
+  assert.ok(readFileSync(join(d, "src/facet/fonts.css"), "utf8").includes("@fontsource-variable/literata"));
   assert.ok(readFileSync(join(d, "FACET.md"), "utf8").includes("facetui check"));
 });
 

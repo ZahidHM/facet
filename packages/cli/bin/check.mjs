@@ -23,6 +23,7 @@ function hue(hex) {
 }
 const isPurple = (c) => { const h = hue(c); return h !== null && h >= 245 && h <= 300; };
 const emoji = /\p{Extended_Pictographic}/u;
+const OVERUSED = /^\s*["']?(?:inter|roboto|open sans|dm sans|space grotesk|poppins|montserrat|playfair display|source serif 4|ibm plex (?:sans|serif)|jetbrains mono)(?: variable)?["']?\s*[,;]/i;
 const SYSTEM_ONLY = /^(?:\s*(?:"?(?:inter(?: variable)?|roboto|arial|helvetica(?: neue)?|system-ui|-apple-system|blinkmacsystemfont|segoe ui|sans-serif|ui-sans-serif|open sans)"?)\s*,?)+$/i;
 
 export function check(root, { strict = false } = {}) {
@@ -77,7 +78,7 @@ export function check(root, { strict = false } = {}) {
     const has = (re) => re.test(src);
     if (!has(/<(Aurora|SoftAurora|Plasma|PlasmaWave|Iridescence|Silk|LiquidChrome|Grainient|Galaxy|Prism|Orb|DarkVeil|LightRays|LightPillar|Threads|GradientBlinds|Dither|Hyperspeed|RetroGrid|DotGrid|Particles|LetterGlitch|Lightning|PixelSnow|Ballpit|MatrixRain)\b/)) add("warn", "sin-fondo", "(proyecto)", 0, "Ningún fondo animado del kit: la guía (sección 13) pide al menos uno, en el héroe o en una franja propia.");
     if (!has(/<(SplitText|ScrollFloat|ScrollReveal|RotatingText|TypingText|DecryptedText|ScrambledText|MaskedHeading|DepthText|TrueFocus|TextCursor|FuzzyText|GlitchText|ShinyText|TechText|TextLoop|CurvedLoop|SplitFlap|AsciiText|Counter)\b/)) add("warn", "sin-texto-animado", "(proyecto)", 0, "Ningún efecto de texto del kit (SplitText, RotatingText, Counter…).");
-    if (!has(/<(SpotlightCard|TiltCard|GlareHover|StarBorder|BorderGlow|ClickSpark|Magnet|MagnetLines)\b/)) add("warn", "sin-efectos", "(proyecto)", 0, "Ningún efecto de interacción del kit (Magnet, SpotlightCard, TiltCard…).");
+    if (!has(/<(SpotlightCard|TiltCard|GlareHover|StarBorder|BorderGlow|ClickSpark|Magnet|MagnetLines)\b/)) add("warn", "sin-efectos", "(proyecto)", 0, "Informativo: ningún efecto de interacción del kit. Solo añade uno si suma al producto.");
     if (!files.some((f) => /var\(--fx-bg-image|var\(--fx-shadow|var\(--fx-r-card/.test(readFileSync(f, "utf8")))) add("warn", "tema-sin-explotar", "(proyecto)", 0, "No usas --fx-bg-image, --fx-shadow ni --fx-r-card: sección 14 de la guía (explota los tokens del tema).");
   }
   if (all.italicTag && !all.italicOk) add("warn", "cursiva-falsa", "(proyecto)", 0, "Usas <cite>, <em> o <i> sin cursiva real cargada ni un reset: el navegador inventa una oblicua. Añade `cite, em, i { font-style: normal }` o importa el archivo -italic de la fuente.");

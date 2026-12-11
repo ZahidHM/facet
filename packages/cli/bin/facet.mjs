@@ -27,7 +27,7 @@ const commands = {
     if (!id) {
       const best = forWhat ? suggest(forWhat)[0] : null;
       id = best ? best.theme : "obsidian";
-      console.log(best ? `Tema elegido para «${forWhat}»: ${id} (${best.kind}; coincide con: ${best.hits.join(", ")})` : `Tema por defecto: ${id}. Describe tu producto con --for "…" y elegiré uno según el uso.`);
+      console.log(best ? `Tema elegido para «${forWhat}»: ${id} (${best.kind}; coincide con: ${best.hits.join(", ")})` : `Tema por defecto: ${id}. Es solo un punto de partida: cambia fuentes, color y formas con intención. Describe tu producto con --for "…" y elegiré uno según el uso.`);
     }
     theme(id);
     write(cfgPath, JSON.stringify({ dir, theme: id }, null, 2) + "\n");
@@ -84,7 +84,7 @@ const commands = {
   suggest() {
     const text = args.join(" ") || die('uso: facetui suggest "app para leer libros y subrayar"');
     const r = suggest(text).slice(0, 3);
-    if (!r.length) return console.log("Sin pistas claras. Usa obsidian (sobrio, un acento) o paper (lectura) y ajusta; añade palabras sobre el uso: leer, reservar, contabilidad, chat…");
+    if (!r.length) return console.log("Sin pistas claras. Ningún tema es el por defecto: elige el que mejor encaje con el uso y la luz del producto (o parte de uno y reescribe fuentes, color y formas); añade palabras sobre el uso: leer, reservar, contabilidad, chat…");
     r.forEach((p, i) => console.log(`${i + 1}. ${p.theme} — ${p.kind}\n   Tipografía: ${p.type}\n   Estructura: ${p.structure}\n   Evita: ${p.avoid}\n   (coincide con: ${p.hits.join(", ")})`));
     console.log(`\nUsa: facetui init --theme ${r[0].theme}`);
   },

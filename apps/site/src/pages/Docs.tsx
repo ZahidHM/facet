@@ -34,7 +34,7 @@ export function Docs() {
 
       <h3 className="fx-display s-h3">Preguntas</h3>
       <Accordion items={[
-        { title: "Las fuentes", content: <>Facet no las incluye: declara los nombres en <code>--fx-font*</code>. El sitio usa Inter (la más usada en producto: ~90 M de descargas al mes en npm), Geist, Source Serif 4, JetBrains Mono y Space Grotesk vía <code>@fontsource-variable</code>.</> },
+        { title: "Las fuentes", content: <>Facet no las incluye: declara los nombres en <code>--fx-font*</code>. Los temas parten de Hanken Grotesk, Literata, Instrument Sans, Schibsted Grotesk, Geist y Martian Mono como punto de partida: la guía pide elegir y probar tu propia tipografía para cada producto. Se cargan vía <code>@fontsource-variable</code>.</> },
         { title: "Accesibilidad", content: <>Cada tema pasa contraste AA (4.5:1) para texto, texto atenuado y estados en pruebas automáticas. Los controles usan roles ARIA y respetan <code>prefers-reduced-motion</code>. <Badge tone="warn">Pendiente</Badge> auditoría manual con lector de pantalla.</> },
         { title: "¿Y mi propio tema?", content: <>Añade un objeto a <code>themes.ts</code> y ejecuta <code>npm run build:core</code>.</> },
       ]} />

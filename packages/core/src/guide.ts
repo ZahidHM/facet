@@ -15,20 +15,21 @@ Facet es el sistema (tokens --fx-*, clases fx-*, 9 temas). La identidad la pones
 ## 1. Proceso (en este orden)
 1. Brief en 4 líneas: quién lo usa, dónde y con qué luz/dispositivo, qué quiere terminar, y qué nombre y voz tiene el producto.
 2. Dirección en una frase: el mundo visual, una cosa memorable y qué NO será. Sale del contexto de uso, no de la categoría ("fintech = azul y degradado").
-3. Elige tema y tipografía desde esa dirección (npx @zahidhm/facetui init --for "descripción del producto" o suggest "…" lo propone) (secciones 2 y 11) y, si va a llevar movimiento, el presupuesto de la sección 13 y sobrescribe lo necesario.
-4. Construye la tarea principal de punta a punta antes de decorar.
-5. Verifica con capturas a 390 y 1280 px (sección 10).
+3. Escribe EL MOTIVO OBVIO: la imagen, la metáfora y la tipografía que cualquier IA con este brief haría primero (en un laboratorio, la placa de pocillos sobre papel milimetrado; en una cafetería, el grano de café…). Queda descartado: busca el segundo o tercer mundo visual (instrumento, método, luz, tiempo, oficio, material).
+4. Elige la base desde esa dirección: tema (secciones 2 y 11; npx @zahidhm/facetui suggest "…" solo propone, no decide) y tipografía propia con especímenes (sección 6). El tema es una base de tokens: cambia fuentes, radios, densidad, colores y acento con intención. Si acabas en el tema que sale por defecto, explica por qué en una línea.
+5. Construye la tarea principal de punta a punta antes de decorar.
+6. Verifica con capturas a 390 y 1280 px (sección 10).
 
 ## 2. Temas disponibles (activo: ${theme})
 ${table}
-Ninguno es "el correcto": elige por uso. Cambia radios, densidad y acento en tu CSS; los tokens están para tocarse. No mezcles dos temas en una pantalla.
+Ninguno es "el correcto" ni el valor por defecto de nada: no te ates a obsidian, a paper ni a ningún otro. Elige el más óptimo para el uso y la luz del producto, o parte de uno y reescribe lo que haga falta (colores, fuentes, radios, densidad, acento): los tokens están para tocarse. No mezcles dos temas en una pantalla.
 
 ## 3. Cómo usar Facet según el stack
 - Cualquier framework: importa facet.css y envuelve la app con class="fx-root" data-fx-theme="${theme}". Las clases fx-* funcionan igual en HTML, Vue, Svelte, Astro o Angular.
 - React: npx @zahidhm/facetui add button card input (copia los componentes tipados; "init --react" añade el helper cx).
 - Tailwind v4: npx @zahidhm/facetui export tailwind. shadcn/ui: export shadcn <tema>. Ant Design: export antd <tema>.
 - Fuentes: "init" crea fonts.css con las del tema y las instala si hay package.json; impórtalo junto a facet.css. Si cambias de tipografía, instala la tuya (@fontsource-variable/<nombre>).
-- Clases útiles: fx-btn (+ --primary --soft --outline --ghost --danger --sm --lg --block), fx-input, fx-field, fx-select, fx-check, fx-switch, fx-textarea, fx-card (+ __body __title), fx-modal, fx-table (dentro de fx-table-wrap, con data-label en cada td), fx-tabs--line/--pill/--segmented, fx-badge, fx-alert, fx-toast, fx-progress, fx-skel (carga), fx-num (cifras).
+- Clases útiles: fx-btn (+ --primary --soft --outline --ghost --danger --sm --lg --block), fx-input, fx-field, fx-select, fx-check, fx-switch, fx-textarea, fx-card (+ __body __title), fx-modal, fx-table (dentro de fx-table-wrap, con data-label en cada td), fx-tabs--line/--pill/--segmented, fx-badge, fx-alert, fx-toast, fx-progress, fx-skel (carga). Ojo: fx-num NO es una clase de cifras: es el campo numérico (NumberField) y, dentro de fx-table, solo alinea a la derecha. Para una cifra grande o suelta crea tu propia clase con font-variant-numeric: tabular-nums.
 - Tokens de superficie: --fx-bg (página), --fx-surface (panel), --fx-elevated (por encima), --fx-card, --fx-field; usa esos para alternar bloques en vez de colores sueltos. El navegador trae body { margin: 8px }: ponlo a 0.
 - Tokens: --fx-bg --fx-fg --fx-muted --fx-line --fx-accent --fx-card --fx-field --fx-ok --fx-warn --fx-bad, --fx-r-card --fx-r-ctl, --fx-ctl-h --fx-pad, --fx-font-display --fx-font-sans --fx-font-mono. Lee los tokens (var(--fx-…)) en tu CSS en vez de escribir colores sueltos.
 - El catálogo trae pantallas de pagos y dashboards. Si tu producto es otra cosa (lectura, reservas, cuentas, mapas), usa solo los primitivos (botón, campo, modal, tabla) y diseña el resto tú.
@@ -42,15 +43,24 @@ Ninguno es "el correcto": elige por uso. Cambia radios, densidad y acento en tu 
 ## 5. Formas, personas e iconos
 - Una forma geométrica (círculo, triángulo, rombo…) solo si codifica un dato que el usuario necesita. Como adorno o repetida en cada fila es ruido: en cuentas, horarios y tablas, quítalas.
 - A las personas se las identifica por NOMBRE visible primero (o iniciales + nombre) y un color de apoyo; nunca por una figura o una letra sola (A/B/C/D). Si no cabe el nombre, abrévialo, no lo sustituyas por un símbolo.
-- Iconos de una librería, un solo trazo y peso. Sin emojis ni puntos de estado decorativos.
+- Iconos: una sola familia con un trazo y un peso. Mejor si los dibujas tú en SVG sobre una misma rejilla (24 px, trazo 1.5–2) con la geometría del mundo del producto que una librería genérica. Nunca mezcles familias ni uses emojis ni puntos de estado decorativos.
 - Una metáfora visual (papel, plano, partitura) ayuda si explica la tarea; si no, es disfraz. Úsala en la estructura (márgenes, líneas, jerarquía) antes que en adornos.
+- Imagen propia, hecha por ti. Una landing sin una imagen que solo pueda ser de ESE producto es una plantilla. Crea al menos una ilustración o imagen firma con oficio, sin fotos ni CDN: SVG con varios planos (fondo, cuerpo, detalle), pocos grosores de trazo, construcción sobre una rejilla, detalles pequeños y deliberados (marcas de medida, rótulos, sombras duras de un solo color), todo coloreado con var(--fx-…) o con tu paleta en variables. Si el producto es visual, añade imágenes procedurales con semilla fija (retículas, trazas de datos reales, texturas con feTurbulence, tramados, formas generativas) y no repitas la misma.
+- Vocabulario de formas: elige 3–4 formas propias y un ángulo o curva recurrente y úsalos en botones, recortes (clip-path, mask), divisores de sección y marcos, para que una sección no acabe siempre en una recta horizontal. Cuántas y cuáles lo decides tú según el mundo del producto; lo importante es que se repitan con criterio.
+- Escala: al menos un elemento ilustrado grande que se salga del marco o lo recorte el borde de la sección, y detalles pequeños. Una ilustración pequeña, centrada y flotante es de plantilla. A 390 px recomponla, no solo la encojas.
+- Una forma, un icono o una textura sin función ni intención es ruido: si no sabes qué dice del producto, quítala.
 
-## 6. Tipografía según el contenido
-- Eliges dos familias a lo sumo: una para títulos y una para texto (y mono solo para código/datos). Cárgalas de verdad, con los pesos que uses.
-- Lectura (libros, ensayos, notas): serif de texto pensada para leer (Source Serif 4, Newsreader, Literata) a 17–20 px, interlineado 1.6–1.75, 60–72 caracteres por línea. Títulos con la misma familia, pesos moderados y tamaños medidos. Una serif de display expresiva (Fraunces con ejes wonk/soft) no es para texto ni para titulares enormes.
-- Cursiva: no la uses como recurso de estilo. Para énfasis usa peso o tamaño. Solo úsala cuando el contenido la pide (títulos de obras, citas) y con una fuente que tenga cursiva REAL; si solo cargas el romano el navegador inventa una oblicua falsa y exagerada.
+## 6. Tipografía con identidad
+- Las fuentes que trae el tema son un punto de partida, NO la respuesta. Lo habitual es que no sean la mejor elección para tu producto; si dejas las del tema, justifícalo por escrito con una razón concreta.
+- Familias muy gastadas, no las uses como principal sin una razón de peso: Inter, Roboto, Open Sans, DM Sans, Space Grotesk, Poppins, Montserrat, Playfair Display, Source Serif 4, IBM Plex Sans/Serif, JetBrains Mono, Fraunces con ajustes por defecto, Bricolage Grotesque en 700.
+- Proceso (antes de maquetar): (1) describe la voz del producto con 3 adjetivos tipográficos ("seca, de laboratorio, con calor"); (2) preselecciona 4–6 familias candidatas de @fontsource / @fontsource-variable con carácter; (3) monta una página de especímenes con el titular real, un párrafo real, cifras y "ñ ¿ ¡ á é í ó ú" en cada candidata, y mírala en captura; (4) elige UNA pareja (display + texto; mono solo si hay datos) o UNA familia con ejes; (5) anota en una línea por qué.
+- La identidad tipográfica se nota en el titular: forma de las letras, contraste, ancho, ritmo; no solo en el peso. Explora display con ejes (ancho, óptico), grotescas con rarezas, mono con carácter, serifs de rótulo o de transición y combinaciones poco obvias (grotesca ancha + sans de texto, mono para rótulos).
+- Lectura larga (libros, ensayos, notas): una serif pensada para leer (Literata, Newsreader u otra con carácter) a 17–20 px, interlineado 1.6–1.75, 60–72 caracteres por línea; titulares con pesos moderados. Una serif de display expresiva no es para texto.
+- Cursiva: no la uses como recurso de estilo; para énfasis usa peso o tamaño. Solo cuando el contenido la pide, con una fuente que tenga cursiva REAL: si solo cargas el romano el navegador inventa una oblicua falsa.
 - Display: títulos de sección máx. 6rem (un titular de cartel en el héroe puede llegar a 10rem o 20vw si es una o dos palabras), tracking no menor a -0.04em. Cifras con tabular-nums. Mayúsculas solo en etiquetas muy cortas.
-- Prueba la tipografía con el texto real, a 390 y 1280 px, y fíjate en cómo rompen las líneas (text-wrap: balance en titulares).
+- No repitas la familia principal de otra landing que ya hayas hecho (en este repo o en esta conversación): si ya usaste una grotesca ancha, la siguiente busca otro carácter (serif de rótulo, mono, condensada…). Las familias que aparecen en esta guía son ejemplos, no una lista cerrada.
+- Debe cubrir español completo y cifras tabulares; instala solo los pesos que uses (@fontsource-variable/<nombre>). Máximo dos familias más una mono.
+- Prueba con el texto real, a 390 y 1280 px, mirando cómo rompen las líneas (text-wrap: balance en titulares).
 
 ## 7. Color, forma y composición
 - Neutros con un matiz (no grises puros) y UN acento que signifique algo (acción, estado). Evita morado/azul por defecto. Elige claro u oscuro por la escena de uso (calle de día, mesa de noche), no por categoría.
@@ -95,18 +105,26 @@ ${recipes}
 - Estado. Antes: punto de color junto al texto. Después: la palabra del estado ("Pagada", "Pendiente") con el color como refuerzo.
 
 ## 13. Componentes con movimiento: texto, efectos y fondos
-Instálalos con \`npx @zahidhm/facetui add text effects bg-aurora\` (cada fondo es su propio archivo; los de WebGL traen \`shader\`). Úsalos: una landing sin ellos es una plantilla (mínimos abajo), pero no pongas diez. Son React, dependen solo de los tokens --fx-* (cambian con el tema) y respetan prefers-reduced-motion.
+Instálalos con \`npx @zahidhm/facetui add text effects bg-aurora\` (cada fondo es su propio archivo; los de WebGL traen \`shader\`). Úsalos donde sumen (criterio abajo), no pongas diez. Son React, dependen solo de los tokens --fx-* (cambian con el tema) y respetan prefers-reduced-motion.
 
-### Mínimos y máximos (una landing sin componentes también es genérica)
-Un sistema de diseño se demuestra usándolo. Una landing que solo lleva texto, botones y una tabla se ve como cualquier plantilla aunque el tema sea bueno. Cada landing debe incluir, como MÍNIMO:
-- 1 fondo animado de la lista, a pantalla completa del bloque héroe o de una franja a sangre propia (cierre, prueba, demo), elegido por el mundo del producto (tabla "Fondo según el mundo"). Si el héroe es un objeto o plano grande, el fondo va en la franja siguiente o en el cierre.
-- 2 efectos de texto DISTINTOS en secciones distintas (por ejemplo SplitText o MaskedHeading en el titular del héroe, y RotatingText, ScrollReveal, TrueFocus, Counter o TextLoop en otra parte).
-- 3 efectos de interacción repartidos (Magnet en la acción principal, SpotlightCard/TiltCard/GlareHover/BorderGlow/StarBorder en tarjetas, ClickSpark, MagnetLines…).
-- 3 primitivos de UI del kit usados con intención (Tabs para alternar vistas o planes, Accordion para preguntas, Table, Progress, Badge, Avatar, Modal para el paso de reserva o contacto, Tooltip, charts…), no 3 botones.
-MÁXIMOS (esto es lo que evita el ruido):
-- Fondos: UN fondo principal animado por franja (los de shader/canvas son costosos) y, si quieres más riqueza, una segunda capa BARATA encima (DotGrid, RetroGrid, una rejilla o ruido en CSS, con la clase fx-bg-dim) o un degradado con fx-bg-fade. Dos shaders a la vez solapados: no. Varias franjas con fondos DISTINTOS en la misma página sí (el de cada franja se pausa al salir de pantalla). Nunca detrás de formularios, tablas ni texto largo: ahí va un velo o el color del tema.
+### Criterio, no cuotas
+Una landing se demuestra con lo que dice de SU producto, no con cuántos efectos lleva. No hay mínimos obligatorios de fondos, efectos de texto o de interacción: cada pieza debe poder responder "qué dice esto de este producto". Si no responde, no va. Los avisos sin-fondo, sin-efectos y sin-texto-animado del check son informativos.
+- Los fondos animados SÍ se recomiendan y dan vida cuando se adaptan: usa los colores del producto (no los del shader por defecto), una franja concreta, intensidad que deje el texto a 4.5:1. Pruébalo; consérvalo si suma, quítalo si es decoración.
+- Tienes libertad para crear fondos nuevos (canvas 2D, WebGL, SVG animado, CSS) cuando los del kit no encajan con el mundo del producto: es mejor un fondo propio bien hecho que uno del kit puesto por cumplir. "Bien hecho" significa: usa la paleta del producto, pausa fuera de pantalla, respeta prefers-reduced-motion, en táctil se simplifica y no baja de 60 fps en un portátil normal.
+- Interacción con el puntero (luz, estela, deformación): sigue al puntero con interpolación (lerp con requestAnimationFrame, factor 0.08–0.15) y nunca asignes la posición directa en cada evento; sin esa suavidad se ve a tirones. La respuesta debe notarse: la luz o el cambio debe subir claramente de intensidad cerca del puntero (el doble de brillo local, no un 5 %) y decaer sin cortes al salir. Calcula con delta de tiempo para que vaya igual a 60 y a 144 Hz.
+- Fondos del kit: UN fondo principal animado por franja (los de shader/canvas son costosos) y, si quieres riqueza, una segunda capa BARATA encima (DotGrid, RetroGrid, una rejilla o ruido en CSS, con la clase fx-bg-dim) o un degradado con fx-bg-fade. Dos shaders solapados: no. Varias franjas con fondos DISTINTOS sí (el de cada franja se pausa al salir de pantalla). Nunca detrás de formularios, tablas ni texto largo: ahí va un velo o el color del tema.
 - Ningún efecto de texto sobre párrafos de lectura larga; ningún efecto de cursor en móvil como único camino.
+- MaskedHeading deja el título gris en reposo (usa degradado): sobrescríbelo con color sólido de --fx-fg o no lo uses. Los revelados por scroll (ScrollFloat, ScrollReveal) pueden dejar el texto a medias; comprueba que se lee entero.
 - Que el efecto refuerce el mensaje: SplitText en un titular concreto, no en todos los títulos. Reparte, no repitas.
+
+### Fondos y animaciones: comprueba que funcionan, no que existen
+Un fondo o una animación que da tirones, no reacciona o salta al repetirse es peor que ninguno. Antes de entregar, para CADA fondo y animación propios (y los del kit que hayas configurado):
+1. Reacción al puntero: en una captura con el puntero quieto lejos y otra con el puntero encima (page.mouse.move en Playwright), el cambio de luz o forma debe ser claramente visible (compara las dos imágenes). Si apenas se nota, sube la intensidad o el radio.
+2. Fluidez: mide los fotogramas con requestAnimationFrame durante 2 s moviendo el puntero (page.evaluate: guarda performance.now() en cada frame y calcula el percentil 95 de la diferencia). Debe quedar por debajo de ~24 ms. Si no, baja resolución o capas, usa transform/opacity en vez de repintar, y no actualices estado de React en cada pointermove (escribe en variables CSS o en un ref).
+3. Bucles sin salto: en animaciones CSS de stroke-dashoffset, el desplazamiento final debe ser EXACTAMENTE el periodo del patrón (guion + hueco); si cambias el dasharray de un trazo, cambia también su periodo, o al reiniciar el bucle salta. En animateMotion o keyframes, el objeto no debe aparecer ni desaparecer de golpe: entra y sale con opacidad o escala, y con rotate=\"0\" salvo que el trazado sea muy suave (rotate=\"auto\" gira de golpe en las curvas).
+4. Dónde se pausa: fuera de pantalla, con prefers-reduced-motion y en táctil (versión estática o simplificada).
+5. Mira la animación unos segundos reales (varios ciclos), no solo una captura: los saltos aparecen al reiniciar el ciclo.
+En NOTAS.md deja escrito qué mediste y qué no pudiste medir.
 
 ### Qué componente para qué intención
 - Titular que entra: SplitText (por palabras si el titular es largo), MaskedHeading (revelado con máscara, editorial), ScrollFloat (el titular sube al hacer scroll).
@@ -172,7 +190,7 @@ La estructura por defecto («titular a la izquierda, fondo animado a la derecha,
 4. Mapa o plano: el producto se explica sobre un plano hecho con HTML/SVG (cuarteles, salas, mesas) clicable; el resto es texto breve alrededor.
 5. Conversación: el producto es un diálogo (chat, pedido por mensaje); la página se lee como esa conversación.
 6. Cartel tipográfico: un titular enorme que ocupa el ancho (con SplitText o MaskedHeading) y casi nada más arriba; el contenido debajo en columnas asimétricas.
-- El fondo principal va detrás de un único bloque a la vez (puedes sumarle una capa ligera; ver «Un fondo es una capa»). Si el héroe ya es un objeto o plano grande, ponlo en la franja siguiente o en el cierre, pero ponlo.
+- El fondo principal va detrás de un único bloque a la vez (puedes sumarle una capa ligera; ver «Un fondo es una capa»). Si el héroe ya es un objeto o plano grande, el fondo puede ir en la franja siguiente o en el cierre, o no ir si no suma.
 - Evita por defecto: la cinta de nombres o categorías (solo con datos reales que el cliente reconozca), la rejilla de 3 tarjetas con icono, «cómo funciona en 3 pasos» y las métricas sobre el héroe.
 - Variación de superficie en temas muy planos (obsidian, emerald): alterna bloques con el color de fondo, el color de superficie (--fx-surface) y un bloque a sangre con otro matiz; no dejes toda la página en un solo negro.
 - Cada bloque, en cualquier tema, tiene una razón de ser; si lo borras y no se pierde nada, bórralo.
@@ -199,6 +217,16 @@ La estructura por defecto («titular a la izquierda, fondo animado a la derecha,
 - Se pueden combinar capas: apílalas dentro del mismo contenedor (la de abajo, el fondo principal; la de arriba, una cuadrícula o puntos con className=\"fx-bg-dim\", o fx-bg-fade (hacia abajo) o fx-bg-fade fx-bg-fade--up (hacia arriba) para que el fondo se disuelva hacia la siguiente sección). Solo UNA de las capas puede ser de shader; las demás, CSS o canvas ligero.
 - Varias franjas con fondos distintos (héroe con uno, cierre con otro) dan ritmo; no repitas el mismo fondo en dos franjas.
 
+### Texto dentro de ilustraciones y SVG: nada encima de nada
+En los planos, diagramas e ilustraciones con rótulos es donde más se encima el texto (una etiqueta sobre un canal, un número tapando un icono, dos rótulos pisándose al cambiar de ancho). Reglas:
+- Cada rótulo tiene su zona despejada: colócalo en un hueco del dibujo, o fuera con una línea guía corta. Con paint-order: stroke y un halo del color del fondo (stroke: var(--fx-bg); stroke-width: 3–4px) el texto se separa del dibujo, pero NO sustituye a dejar el hueco.
+- Los elementos animados (una pieza que viaja, un destello) no pasan por debajo de un rótulo: recorre su trayecto completo y comprueba que no cruza ninguna etiqueta, o desvía el trayecto.
+- A 390 px recompón el dibujo: otro viewBox o una versión vertical con sus propios rótulos. Un texto de 16 px en un viewBox de 1600 se renderiza a 4 px y no se lee. El texto final debe medir ≥ 11–12 px en pantalla.
+- Comprobación obligatoria con Playwright a 390, 768 y 1280 px (y de nuevo a mitad de una animación): recorre todos los <text> de cada <svg>, calcula getBoundingClientRect() y falla si dos rótulos se solapan o si un rótulo solapa una forma que no sea el fondo. Ejemplo:
+  const r = await page.evaluate(() => [...document.querySelectorAll("svg")].flatMap((svg) => { const t = [...svg.querySelectorAll("text")].map((e) => [e.textContent.trim(), e.getBoundingClientRect()]); const o = []; for (let i = 0; i < t.length; i++) for (let j = i + 1; j < t.length; j++) { const a = t[i][1], b = t[j][1]; if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1) o.push([t[i][0], t[j][0]]); } return o; }));
+  Para texto contra formas: usa document.elementsFromPoint(x, y) en el centro y las esquinas de cada rótulo y mira qué elementos no-fondo quedan debajo.
+- Mira también la captura a ojo: la comprobación automática no ve un texto que pisa un trazo fino o una forma animada.
+
 ### Sin cosas encimadas
 - Nada se superpone por accidente: dos textos, un botón sobre un título, una tarjeta tapando un dato, un badge pisando una cifra. Solo se solapa lo que es una decisión de composición (una ficha sobre un plano, un número que sobresale de un bloque) y entonces lo haces con z-index explícito, margen calculado y comprobado a 390 y a 1280.
 - No uses márgenes negativos ni position: absolute para "colocar" texto en el flujo; usa grid o flex con gap.
@@ -222,13 +250,13 @@ La estructura por defecto («titular a la izquierda, fondo animado a la derecha,
 - Cada pieza ya trae su teclado, su foco y su versión móvil: no la envuelvas en otra tarjeta ni le pongas un estilo propio encima.
 
 ### Gráficos y datos: usa los del kit, no los inventes
-- Nunca dibujes tus propias gráficas en SVG a mano (curvas "de montaña", rectángulos que marcan un rango, barras con divs): parecen inventadas y no se pueden leer ni explorar. Usa AreaChart, BarChart, Donut, ParticleChart y Stat, que ya traen los colores y el radio del tema.
+- Para series y comparaciones corrientes usa AreaChart, BarChart, Donut, ParticleChart y Stat (traen colores, radio, teclado y cursor). No simules gráficas con curvas "de montaña" ni barras de divs. Si el gráfico ES la imagen del producto (un espectro, una traza, un mapa de calor), puedes dibujarlo en SVG con tus datos reales, con ejes y unidades rotulados, valores reales y una tabla equivalente oculta para lectores de pantalla.
 - Un gráfico de panel de pagos (Stripe, Mercury, Revolut) NO es solo una línea: lleva eje X con fechas u horas, valores formateados (\`format\`: €, m, %), cursor con valor al pasar el puntero o tocar, un rango destacado y anotaciones de los puntos que importan. En AreaChart: \`labels\`, \`format\`, \`yTicks\`, \`smooth\`, \`band={{ from, to, label }}\` (franja: Black Friday, ventana elegida, horario) y \`marks={[{ at, label }]}\` (récord, pleamar, hoy, pago). Pásalo con datos reales del producto, con el mismo formato que usa el texto de al lado.
 - Cada cifra grande que acompaña a una serie va en Stat (con \`delta\`) y, si hay tendencia, un AreaChart pequeño en su \`footer\`. Una serie que cambia con un selector (rango, ventana, cliente) se rehace entera, no solo el título.
 - Si una variable no cabe en ningún gráfico del kit, preséntala como tabla o lista con Progress; no como dibujo.
 
 ### Imágenes de borrador y números animados
-- Mientras no haya fotos reales usa Picture (\`<Picture scene="peaks|dunes|sea|hills|city|arches" seed={n} label="…" />\`): ilustraciones SVG hechas solo con tokens, así cambian de paleta con cada tema. Un \`seed\` distinto da otra imagen; usa escenas distintas en una misma galería y no inventes tus propios SVG, ni cajas grises, ni un <img> roto. Con fotos reales, pon la tuya y deja Picture como respaldo. Siempre con \`label\` descriptivo.
+- Mientras no haya fotos reales usa Picture (\`<Picture scene="peaks|dunes|sea|hills|city|arches" seed={n} label="…" />\`), útil como imagen temporal y relleno secundario. También puedes usar imágenes reales si las hay (fotos del usuario, assets del proyecto). Con imágenes reales o temporales trátalas con oficio: recorte intencionado, máscara con tus formas, duotono o tinte con la paleta, grano; nunca un rectángulo pegado. Si no hay imágenes reales, la imagen principal de la landing la dibujas tú (sección 5) en vez de dejar solo Picture, que es genérico. Nada de cajas grises ni un <img> roto. Con fotos reales, pon la tuya y deja Picture como respaldo. Siempre con \`label\` descriptivo.
 - No estilices por etiqueta dentro de un bloque que contiene componentes (\`.kpis span\`, \`.kpis b\`, \`.card div\`): esas reglas también alcanzan las piezas internas del componente (Counter, Badge, Tabs…) y lo rompen (números del contador atascados a medio rodar). Usa clases propias (\`.kpi__label\`) o el selector hijo directo (\`.kpis > div > span\`).
 - Counter (números que ruedan) fija su alto a 1em y alinea todo arriba: si lo pones dentro de un bloque con otro tamaño de letra, ponle el tamaño al propio Counter (\`--fx-counter-size\` o \`font-size\` en su clase), no al contenedor, y comprueba en 390 px y en escritorio que cifras, puntos y símbolo (€, %) quedan en la misma línea base.
 
@@ -255,7 +283,7 @@ La estructura por defecto («titular a la izquierda, fondo animado a la derecha,
 
 ## 14. Explota el tema: la identidad sale de sus tokens, no de colores sueltos
 Cada tema trae más que una paleta: fuente de display y su peso, radios, densidad, sombras, desenfoque, brillo de borde (sheen), una imagen de fondo (--fx-bg-image) y un color primario propio. Si tu página solo usa --fx-bg y --fx-accent, estás usando el 20 % del tema y se verá igual que otra con otro color.
-- Todo texto grande lleva la clase fx-display (fuente, peso y tracking del tema). Los rótulos pequeños, --fx-label-case y --fx-font-mono. No definas tus propias fuentes si el tema ya tiene una con carácter; cambia la del tema en un único sitio si hace falta.
+- Todo texto grande lleva la clase fx-display (fuente, peso y tracking del tema). Los rótulos pequeños, --fx-label-case y --fx-font-mono. Define tus fuentes ELEGIDAS (sección 6) sobrescribiendo --fx-font-display, --fx-font-sans y --fx-font-mono en un único sitio, y deja que el resto herede.
 - Radios SIEMPRE con var(--fx-r-card), var(--fx-r-ctl) y var(--fx-r-pill): la forma del tema (contenida en paper, amplia en tonal y nord) es parte de su identidad. Tarjetas, imágenes, planos, campos y botones comparten el mismo vocabulario de radios.
 - Profundidad con --fx-shadow, --fx-shadow-sm, --fx-blur y --fx-sheen: usa fx-card y fx-island tal cual para recibir ese tratamiento (cristal en liquid/aurora, plano en obsidian/emerald, suave en nord). Cuando hagas tus propias superficies, hereda esos tokens.
 - Aplica --fx-bg-image al fondo de la página o de las franjas (background: var(--fx-bg-image), var(--fx-bg)): en aurora, mesh y liquid es la mitad del tema.
